@@ -121,7 +121,10 @@ jobs:
         if: github.event_name != 'push'
         env: { E: "${{ needs.gate.outputs.episode }}", C: "${{ needs.gate.outputs.cut }}", GH_TOKEN: "${{ github.token }}", TAG: "${{ needs.gate.outputs.tag }}" }
         run: |
-          python -m worldlab.qc.check "$E" "$C"
+          if ! python -m worldlab.qc.check "$E" "$C"; then
+            gh release create "$TAG-rejected-$GITHUB_RUN_ID" --draft --target "$GITHUB_SHA" --title "REJECTED by quality gate: $E / $C" --notes-file "runs/$E/qc.json" "runs/$E/${E}_${C}.mp4"
+            exit 1
+          fi
           gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "$E / $C @ $(date -u +%Y-%m-%dT%H:%M:%SZ)" --notes "Automatic production. Quality gate passed. Not published to YouTube." "runs/$E/${E}_${C}.mp4" "runs/$E/${E}_${C}.srt"
 
   record:

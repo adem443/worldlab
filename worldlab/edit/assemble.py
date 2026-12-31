@@ -75,6 +75,7 @@ def _frame(job):
     a = grade(a, t, n)
     if C["transitions"].get(sh["id"]) == "flash" and u < .22: a = a + (1 - u / .22) ** 2 * np.array([.55, .30, .12], np.float32)
     end = tl["duration"]; a = a * np.clip((end - t) / .45, 0, 1) if t > end - .45 else a; a = a * min(1, (n + 2) / 6)
+    if C["hud"].get(sh["id"]): yy, xx = np.ogrid[0:H, 0:W]; a = a * (1 - .34 * np.clip(1 - ((xx / (W * .30)) ** 2 + (yy / (H * .34)) ** 2), 0, 1))[..., None]      # soft shade keeps the counters readable on bright skies
     im = Image.fromarray((a.clip(0, 1) * 255).astype(np.uint8)).convert("RGBA"); ov = Image.new("RGBA", (W, H)); ac = tuple(C["accent"]); sp = C["hud"].get(sh["id"])
     if sp: hud(ov, L, u, st, sp, float(np.clip(u / .35, 0, 1) if sp.get("in", 1) else 1), ac)
     for o in C["cards"]:
