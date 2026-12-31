@@ -17,6 +17,6 @@
 | `experiments/<bölüm>` | kural seti, çekimler, senaryo |
 
 ## Otomatik üretim
-Her gece 23:00'ten (TR) sonraki ilk tetik `catalog/episodes.json`'daki sıradaki hazır bölümü 16 makinede üretir ve videoyu **Releases**'a taslak olarak koyar. YouTube'a yükleme yapılmaz. Elle başlatma: Actions → worldlab-video → Run workflow. `smoke/…` dalına yapılan push küçük bir uçtan uca deneme çalıştırır.
+Her gece 23:00'ten (TR) sonraki ilk tetik `catalog/episodes.json`'daki sıradaki hazır bölümü 20 makinede üretir ve videoyu **Releases**'a taslak olarak koyar. YouTube'a yükleme yapılmaz. Elle başlatma: Actions → worldlab-video → Run workflow. `smoke/…` dalına yapılan push küçük bir uçtan uca deneme çalıştırır.
 
 Yeni bölüm = yeni `rules.json` + `shots.py` + senaryo. Henüz yok: YouTube yükleme, performans analizi, thumbnail/metadata, Shorts, otomatik senaryo yazımı.

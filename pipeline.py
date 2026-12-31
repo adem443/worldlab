@@ -24,7 +24,7 @@ def main():
     if todo("voice", "audio/voice.wav", "audio/timeline.json"):
         from worldlab.audio import voice; voice.synth(spec, run / "audio")
     if todo("score", "audio/mix_raw.wav"):
-        from worldlab.audio import score; score.mix(run / "audio")
+        from worldlab.audio import score; score.mix(run / "audio", spec)
     if STAGES.index(a.until) < STAGES.index("render"): return
     print("[render] resumes per frame", flush=True)
     if mod("worldlab.render.run_episode"): sys.exit("render failed")

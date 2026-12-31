@@ -67,7 +67,7 @@ def hud(im, sh, u, st, spec, alpha, accent):
 def _frame(job):
     n, cfg = job; C, tl, st, src, (W, H), step = cfg; fps = 30; t = n / fps; sh = next(s for s in tl["shots"][::-1] if t >= s["start"] - 1e-6); u = t - sh["start"]; i = tl["shots"].index(sh); L = sh["end"] - sh["start"]
     def load(s, k):
-        k = max(0, k); p = Path(src) / s["id"] / f"{k // step * step:05d}.png"; im = Image.open(p).convert("RGB")
+        k = max(0, k); p = Path(src) / s["id"] / f"{k // step * step:05d}.jpg"; p = p if p.exists() else p.with_suffix(".png"); im = Image.open(p).convert("RGB")
         if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
         return np.asarray(im, np.float32) / 255
     k = n - round(sh["start"] * fps); a = load(sh, k); D = 10

@@ -43,7 +43,7 @@ jobs:
           bash ci_save.sh
       - id: s
         run: |
-          if [ "$SMOKE" = true ]; then echo 'shards=[0,1]' >> "$GITHUB_OUTPUT"; else echo "shards=[$(seq -s, 0 15)]" >> "$GITHUB_OUTPUT"; fi
+          if [ "$SMOKE" = true ]; then echo 'shards=[0,1]' >> "$GITHUB_OUTPUT"; else echo "shards=[$(seq -s, 0 19)]" >> "$GITHUB_OUTPUT"; fi
 
   prepare:
     needs: gate
@@ -65,10 +65,10 @@ jobs:
   render:
     needs: [gate, prepare]
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 20
       matrix:
         shard: ${{ fromJSON(needs.gate.outputs.shards) }}
     steps:
@@ -91,7 +91,7 @@ jobs:
   finish:
     needs: [gate, prepare, render]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -101,6 +101,7 @@ jobs:
       - run: |
           sudo apt-get update -qq || true
           sudo apt-get install -y --no-install-recommends ffmpeg
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup; df -h .
           bash setup.sh
       - uses: actions/download-artifact@v4
         with: { name: run-base, path: runs }

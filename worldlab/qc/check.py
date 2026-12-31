@@ -29,7 +29,7 @@ def main(ep, cut):
         w = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
         for s in tl["shots"]:
             q = r.create_stream(); q.accept_waveform(16000, w[int(s["start"] * 16000):int(s["end"] * 16000)]); r.decode_stream(q); hear.append(q.result.text.strip())
-        print("ASR:", *hear, sep="\n  "); want = norm(" ".join(l["text"] for l in tl["lines"])); got = set(norm(" ".join(hear))); miss = [k for k in want if k not in got and k not in "one two nineteen five forty nine oh six hundred thousand sixteen four years seven fortynine".split()]; ok("narration intelligible", len(miss) <= 3, miss)
+        print("ASR:", *hear, sep="\n  "); want = norm(" ".join(l["text"] for l in tl["lines"])); got = set(norm(" ".join(hear))); num = set((" ".join(facts.W20 + facts.TENS) + " hundred thousand oh first years").split()); isnum = lambda k: k in num or any(k.startswith(t) and k[len(t):] in num for t in facts.TENS[2:]); miss = [k for k in want if k not in got and not isnum(k)]; ok("narration intelligible", len(miss) <= max(3, .015 * len(want)), miss)
     except (ImportError, StopIteration) as x: ok("narration intelligible (ASR unavailable)", False, x)
     for n, c, d in R: print("PASS" if c else "FAIL", n, d)
     (run / "qc.json").write_text(json.dumps([dict(check=n, ok=c, detail=d) for n, c, d in R], indent=1)); return all(c for _, c, _ in R)

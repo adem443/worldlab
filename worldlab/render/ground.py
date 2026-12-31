@@ -11,6 +11,7 @@ from .island import grid_mesh, add_attr
 
 
 class Ground:
+    hole = None          # (x, y, r): keep grass away from a close-up
     def __init__(self, world, cell, mode="beach", seed=5, grass=9000, clear=26.0):
         self.w, self.mode, self.rng = world, mode, np.random.default_rng(seed)
         self.r0, self.c0 = (cell[0] + .5) * 4, (cell[1] + .5) * 4; self.clear = clear
@@ -32,7 +33,7 @@ class Ground:
         self._flora(grass)
 
     def _n(self, x, y, wl):
-        return ndi.map_coordinates(self.nz, [np.asarray(y) / wl * 80 % 511, np.asarray(x) / wl * 80 % 511], order=1, mode="wrap")
+        return ndi.map_coordinates(self.nz, [np.asarray(y) / wl * 80 + 210, np.asarray(x) / wl * 80 + 230], order=1, mode="mirror")      # mirror: no seam
 
     def world_h(self, x, y):
         cm = self.w.cell_m; return ndi.map_coordinates(self.w.height, [self.r0 - np.asarray(y) / cm, self.c0 + np.asarray(x) / cm], order=1, mode="nearest")
@@ -58,17 +59,18 @@ class Ground:
         def ring(n, r0, r1, ymin=-1e9):
             a = r.uniform(0, 6.283, n * 4); d = np.sqrt(r.uniform(r0 ** 2, r1 ** 2, n * 4)); p = np.c_[np.cos(a) * d, np.sin(a) * d + 8]; z = self.h(p[:, 0], p[:, 1]); return p[(z > 1.55) & (p[:, 1] > ymin)][:n], None
         # forest belt; in the "stumps" set the near forest has been felled
-        trees = [A.tree_broad(i) for i in range(5)] + [A.tree_palm(i) for i in range(5)]; inner = self.clear if beach else self.clear * 2.1
+        trees = [A.tree_broad(i) for i in range(5)] + [A.tree_palm(i) for i in range(5)]; inner = self.clear * 2.1 if self.mode == "stumps" else self.clear
         p, _ = ring(1100, inner, 230); d = np.hypot(p[:, 0], p[:, 1] - 8); near = p[:, 1] + 6 * np.sin(p[:, 0] / 47) < 22
         kind = np.where(near & beach & (r.random(len(p)) < .85), r.integers(5, 10, len(p)), r.integers(0, 5, len(p))); keep = r.random(len(p)) < np.clip((d - inner) / 30 + .35, 0, 1); p, kind = p[keep], kind[keep]
         z = self.h(p[:, 0], p[:, 1]); self.trees = Scatter("gtrees", np.c_[p, z], kind, asset_collection("gt", trees), r.uniform(.8, 1.45, len(p)), r.uniform(0, 6.28, len(p)))
         q = r.uniform(-3200, 3200, (26000, 2)); d = np.hypot(q[:, 0], q[:, 1]); z = self.world_h(q[:, 0], q[:, 1]); ok = (d > 225) & (z > 8) & (z < 560); q, z, d = q[ok], z[ok], d[ok]; z = np.where(d < 400, np.maximum(self.h(q[:, 0], q[:, 1]) * (d < 400), z - 4), z - 4)
         Scatter("ftrees", np.c_[q, z], r.integers(0, 9, len(q)), asset_collection("ft", [A.mini_tree(i) for i in range(9)]), r.uniform(11, 20, len(q)), r.uniform(0, 6.28, len(q)), ["fire"])
         p, _ = ring(ng, 5, 60); path = np.exp(-(np.hypot(p[:, 0], p[:, 1] - 8) / (self.clear * .62)) ** 4); p = p[r.random(len(p)) > path * (1.3 if beach else .8)]
+        if self.hole: p = p[np.hypot(p[:, 0] - self.hole[0], p[:, 1] - self.hole[1]) > self.hole[2]]
         Scatter("grass", np.c_[p, self.h(p[:, 0], p[:, 1])], r.integers(0, 6, len(p)), asset_collection("gr", [A.grass(i) for i in range(6)]), r.uniform(.8, 1.9, len(p)), r.uniform(0, 6.28, len(p)))
         fr = ["fruit_r", "fruit_o", None, "fruit_y", "fruit_p", None]; p, _ = ring(240, self.clear * .72, 80); Scatter("bush", np.c_[p, self.h(p[:, 0], p[:, 1])], r.integers(0, 6, len(p)), asset_collection("bu", [A.bush(i, f) for i, f in enumerate(fr)]), r.uniform(.8, 1.7, len(p)), r.uniform(0, 6.28, len(p)))
         p, _ = ring(90, 9, 90); Scatter("rock", np.c_[p, self.h(p[:, 0], p[:, 1])], r.integers(0, 4, len(p)), asset_collection("rk", [A.rock(i) for i in range(4)]), r.uniform(.25, 1.4, len(p)), r.uniform(0, 6.28, len(p)))
-        if not beach:
+        if self.mode == "stumps":
             p, _ = ring(420, 6, self.clear * 2.4); p = p[np.abs(p[:, 0]) + r.normal(0, 1, len(p)) > 3.0]; Scatter("stump", np.c_[p, self.h(p[:, 0], p[:, 1])], r.integers(0, 5, len(p)), asset_collection("st", [A.stump(i) for i in range(5)]), r.uniform(.8, 1.5, len(p)), r.uniform(0, 6.28, len(p)))
 
     def put(self, me, x, y, rot=0, s=1.0, dz=0):

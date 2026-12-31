@@ -3,7 +3,8 @@
  "voice": "am_michael",
  "speed": 0.98,
  "fps": 30,
- "tail": 2.0,
+ "tail": 2.2,
+ "score": "long",
  "claims": [
   "founders == 100",
   "children0 == 24",
@@ -26,7 +27,6 @@
   "sum(400 <= y < 500 for y in war_years) == 7 and sum(500 <= y < 600 for y in war_years) == 32",
   "forest_low_year == 674 and .2 < forest_min < .205 and 14400 < pop[674] < 14900",
   "tech['replant'] == 708",
-  "forest[800] / forest_min > 1.9 and 21000 <= pop[800] < 21500 and pop[800] == max(pop[:801])",
   "'writing' not in tech and 'tally' in tech",
   "wars == 131 and 7000 < wars_dead < 7500",
   "plagues == 11 and 18000 < plagues_dead < 19000 and plague_year == 906",
@@ -35,7 +35,32 @@
   "founder_lines == 65 and founder_lines_100 == 65",
   "world_final[0] < 2500 and 39000 < world_final[-1] < 40000",
   "world_first_war[0] == 219 and world_first_war[-1] == 551",
-  "islands == 16 and islands_war == 16"
+  "islands == 16 and islands_war == 16",
+  "forest[517] < .28 and len([y for y in fires if y < 517]) == 2",
+  "pop[905] > .99 * peak_pop",
+  "villages[150] == 5",
+  "war_years[-1] == 997",
+  "forest[517] < .28 and len([y for y in fires if y < 517]) == 2",
+  "pop[905] > .99 * peak_pop",
+  "villages[150] == 5",
+  "war_years[-1] == 997",
+  "home_pop[100] == 236 and home_pop[300] == 57",
+  "rivalry_max == 5 and most_wars == 16 and war_villages == 33",
+  "storms[942] == 333 and max(storms.values()) == 333",
+  "tech['ritual'] == 437 and tech_need['ritual'] == 'conflict'",
+  "tech['council'] == 609 and tech_need['council'] == 'conflict'",
+  "world_techs[0] == 10 and world_techs[-1] == 21",
+  "pop[800] - min(pop[674], 14635) > 6000 and 21000 <= pop[800] < 21500 and forest[800] / forest_min > 1.9",
+  "forest[517] < .28 and len([y for y in fires if y < 517]) == 2",
+  "pop[905] > .99 * peak_pop",
+  "villages[150] == 5",
+  "war_years[-1] == 997",
+  "home_pop[100] == 236 and home_pop[300] == 57",
+  "rivalry_max == 5 and most_wars == 16 and war_villages == 33",
+  "storms[942] == 333 and max(storms.values()) == 333",
+  "tech['ritual'] == 437 and tech_need['ritual'] == 'conflict'",
+  "tech['council'] == 609 and tech_need['council'] == 'conflict'",
+  "world_techs[0] == 10 and world_techs[-1] == 21"
  ],
  "shots": [
   {
@@ -47,8 +72,7 @@
     "One island.",
     "And food that never runs out."
    ],
-   "chapter": "Cold open",
-   "visual": "reuse teaser s1"
+   "mood": "open"
   },
   {
    "id": "s2",
@@ -58,8 +82,7 @@
     "I removed hunger from a simulated world,",
     "and let it run for a thousand years."
    ],
-   "chapter": "Cold open",
-   "visual": "reuse teaser s2"
+   "mood": "open"
   },
   {
    "id": "s3",
@@ -69,8 +92,7 @@
     "For two centuries, they simply grew.",
     "One village became seven."
    ],
-   "chapter": "Cold open",
-   "visual": "reuse teaser s3"
+   "mood": "open"
   },
   {
    "id": "s4",
@@ -81,8 +103,7 @@
     "Not over food.",
     "Over wood."
    ],
-   "chapter": "Cold open",
-   "visual": "reuse teaser s4"
+   "mood": "open"
   },
   {
    "id": "s5",
@@ -92,8 +113,7 @@
     "By year five forty-nine,",
     "three quarters of the forest was gone."
    ],
-   "chapter": "Cold open",
-   "visual": "reuse teaser s5"
+   "mood": "open"
   },
   {
    "id": "s6",
@@ -103,8 +123,7 @@
     "In nine oh six, a single plague",
     "killed more than four thousand people."
    ],
-   "chapter": "Cold open",
-   "visual": "reuse teaser s6"
+   "mood": "open"
   },
   {
    "id": "s7",
@@ -115,458 +134,1851 @@
     "Nobody ever went hungry.",
     "And war came to every single one."
    ],
-   "chapter": "Cold open",
-   "visual": "reuse teaser s7"
+   "mood": "open"
   },
   {
-   "id": "f01",
-   "chapter": "The rules",
-   "visual": "ground beach, day; slow orbit around fruit baskets and fish racks",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f01a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
     "Here are the rules.",
-    "Every person in this world is an individual. They age. They fall in love, or at least, they have children. They get sick. And they die.",
-    "But nobody in this world can starve. Food is infinite. I switched hunger off completely."
-   ]
+    "Every person in this world is an individual. They age."
+   ],
+   "mood": "calm",
+   "amb": "village"
   },
   {
-   "id": "f02",
-   "chapter": "The rules",
-   "visual": "macro: axe in a stump, stacked logs, clear stream",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f01b",
+   "pre": 0.25,
+   "post": 0.25,
+   "say": [
+    "They fall in love, or at least, they have children.",
+    "They get sick. And they die."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "f01c",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "But nobody in this world can starve.",
+    "Food is infinite. I switched hunger off completely."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "f02a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
     "Everything else is still limited.",
-    "Wood runs out. Space runs out. Disease spreads. And neighbors can lose patience with each other.",
-    "I chose those rules. I did not choose what happens next."
-   ]
+    "Wood runs out. Space runs out."
+   ],
+   "mood": "tense",
+   "amb": "forest"
   },
   {
-   "id": "f03",
-   "chapter": "The first village",
-   "visual": "ground beach, morning; children running past huts",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f02b",
+   "pre": 0.25,
+   "post": 0.25,
    "say": [
-    "Of the first hundred people, twenty-four are children.",
-    "They land on the southwest coast, beside a river, and build a single village."
-   ]
+    "Disease spreads. And neighbors can lose patience with each other."
+   ],
+   "mood": "tense",
+   "amb": "forest"
   },
   {
-   "id": "f04",
-   "chapter": "The first village",
-   "visual": "time-lapse of one village, seasons and day/night passing",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f02c",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "Ten years in, there are a hundred and thirty-eight of them.",
-    "You might expect a population explosion. Free food. No predators. An empty island.",
-    "It doesn't come. By year fifty, there are only a hundred and sixty-six."
-   ]
+    "I chose those rules.",
+    "I did not choose what happens next."
+   ],
+   "mood": "tense",
+   "amb": "forest"
   },
   {
-   "id": "f05",
-   "chapter": "The first village",
-   "visual": "quiet dusk, elders at a fire, burial mounds on a hill",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "g09a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "Because food was never the only thing keeping people alive.",
-    "Babies still die. Fevers still spread. Old age still comes for everyone."
-   ]
+    "They can learn, too.",
+    "When a need becomes painful enough, somebody may find an answer."
+   ],
+   "mood": "hope",
+   "amb": "village"
   },
   {
-   "id": "f06",
-   "chapter": "The first village",
-   "visual": "potter at a kiln, rows of pots drying",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "g09b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "Nobody tells them which one."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "f03a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Of the first hundred people, twenty-four are children."
+   ],
+   "mood": "hope",
+   "amb": "beach"
+  },
+  {
+   "id": "f03b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "They land on the southwest coast, beside a river,",
+    "and build a single village."
+   ],
+   "mood": "hope",
+   "amb": "beach"
+  },
+  {
+   "id": "f04a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Ten years in, there are a hundred and thirty-eight of them."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "f04b",
+   "pre": 0.25,
+   "post": 0.25,
+   "say": [
+    "You might expect a population explosion.",
+    "Free food. No predators. An empty island."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "f04c",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "It doesn't come.",
+    "By year fifty, there are only a hundred and sixty-six."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "f05a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Because food was never the only thing keeping people alive."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "f05b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "Babies still die. Fevers still spread.",
+    "Old age still comes for everyone."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "f06a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
     "In year thirty-seven, someone makes the first invention in this world's history.",
-    "It isn't a weapon. It isn't a tool for farming. Nobody needs farming.",
-    "It's pottery. And they made it, as far as the model can tell, because they had time to play."
-   ]
+    "It isn't a weapon."
+   ],
+   "mood": "hope",
+   "amb": "village"
   },
   {
-   "id": "f07",
-   "chapter": "The hidden shortage",
-   "visual": "tree falls; the clearing around the village grows ring by ring",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f06b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "It's pottery.",
+    "And in the model, it came from people who had time to play."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "f07a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
     "But look at the edge of the village.",
-    "Every house needs wood. Every fire needs wood. And people only walk so far to get it."
-   ]
+    "Every house needs wood. Every fire needs wood."
+   ],
+   "mood": "tense",
+   "amb": "axes"
   },
   {
-   "id": "f08",
-   "chapter": "The hidden shortage",
-   "visual": "aerial over village zero, bare circle inside untouched forest",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f07b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "By year one hundred, more than ninety-seven percent of the island's forest is still standing.",
-    "But around this one village, the trees are gone.",
+    "And people only walk so far to get it."
+   ],
+   "mood": "tense",
+   "amb": "axes"
+  },
+  {
+   "id": "f08a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "By year one hundred, more than ninety-seven percent of the island's forest is still standing."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "f08b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "But within reach of this one village, the wood is running short.",
     "They are surrounded by plenty, and running out."
-   ]
+   ],
+   "mood": "tense",
+   "amb": "wind"
   },
   {
-   "id": "f09",
-   "chapter": "Leaving home",
-   "visual": "line of forty-three walkers with baskets on a ridge at sunrise",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f09a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "So in year one hundred and nine, forty-three people pack up and leave.",
-    "It is the first migration in their history. The very next year, another group follows."
-   ]
+    "So in year one hundred and nine, forty-three people pack up and leave."
+   ],
+   "mood": "hope",
+   "amb": "walk"
   },
   {
-   "id": "f10",
-   "chapter": "Leaving home",
-   "visual": "map-like aerial, new villages lighting up one after another",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f09b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "One village becomes three. Then five. Then seven.",
-    "Each one starts the same way. Fresh forest. Fresh water. A new beginning.",
+    "It is the first migration in their history.",
+    "The very next year, another group follows."
+   ],
+   "mood": "hope",
+   "amb": "walk"
+  },
+  {
+   "id": "f10a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "One village becomes three. Then five. Then seven."
+   ],
+   "mood": "hope",
+   "amb": "wind"
+  },
+  {
+   "id": "f10b",
+   "pre": 0.25,
+   "post": 0.25,
+   "say": [
+    "Each one starts the same way.",
+    "Fresh forest. Fresh water. A new beginning."
+   ],
+   "mood": "hope",
+   "amb": "wind"
+  },
+  {
+   "id": "f10c",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
     "And each one starts cutting."
-   ]
+   ],
+   "mood": "hope",
+   "amb": "wind"
   },
   {
-   "id": "f11",
-   "chapter": "The first war",
-   "visual": "dusk, two villages on facing hills, smoke rising",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f11a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "By year two hundred and nineteen, village number five has almost no wood left within reach.",
+    "By year two hundred and nineteen, one of the new villages has almost no wood left within reach."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "f11b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
     "It has forty-one people. Its neighbor has eighty-four.",
     "And one night, they fight."
-   ]
+   ],
+   "mood": "dread",
+   "amb": "night"
   },
   {
-   "id": "f12",
-   "chapter": "The first war",
-   "visual": "torches crossing the stump field, seen from far above",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f12a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "Three people die.",
-    "That's all. Three. In a world where nobody has ever missed a meal.",
-    "The next year, it happens again. Eight more."
-   ]
+    "Three people die. That's all. Three.",
+    "In a world where nobody has ever missed a meal."
+   ],
+   "mood": "dread",
+   "amb": "fire"
   },
   {
-   "id": "f13",
-   "chapter": "The long peace",
-   "visual": "morning mist over the stump field, grass returning",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f12b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "The next year, it happens again.",
+    "Eight more."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "f13a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
     "And then, something I did not expect.",
-    "Silence. For one hundred and sixty-four years, nobody fights at all."
-   ]
+    "Silence."
+   ],
+   "mood": "calm",
+   "amb": "morning"
   },
   {
-   "id": "f14",
-   "chapter": "The long peace",
-   "visual": "boats leaving a small harbour, first sails of hide",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f13b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "Not because they learned peace. Because they could still leave.",
-    "As long as there was an empty valley somewhere, an angry village could simply become two calm ones."
-   ]
+    "For one hundred and sixty-four years, nobody fights at all."
+   ],
+   "mood": "calm",
+   "amb": "morning"
   },
   {
-   "id": "f15",
-   "chapter": "The long peace",
-   "visual": "stonemasons raising the first stone house",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f14a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "They learn to build in stone. They build rafts.",
-    "By year three hundred, there are seventeen villages, and nearly thirteen hundred people."
-   ]
+    "Not because they learned peace. Because they could still leave."
+   ],
+   "mood": "hope",
+   "amb": "beach"
   },
   {
-   "id": "f16",
-   "chapter": "The long peace",
-   "visual": "storm surge hits coastal huts; rain, wind, bending palms",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f14b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "The island hits back, now and then. In year three hundred and ninety, a storm tears along the coast and kills fifty-seven.",
+    "As long as there was an empty valley somewhere,",
+    "an angry village could simply become two calm ones."
+   ],
+   "mood": "hope",
+   "amb": "beach"
+  },
+  {
+   "id": "f15a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "They learn to build in stone. They build rafts."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "f15b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "By year three hundred, there are seventeen villages,",
+    "and nearly thirteen hundred people."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "g01a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "But the first village, the place where it all began, is fading.",
+    "In year one hundred, it was home to two hundred and thirty-six people."
+   ],
+   "mood": "sad",
+   "amb": "wind"
+  },
+  {
+   "id": "g01b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "Two centuries later, only fifty-seven are left.",
+    "The wood was gone, so the children were gone, too."
+   ],
+   "mood": "sad",
+   "amb": "wind"
+  },
+  {
+   "id": "f16a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "The island hits back, now and then.",
+    "In year three hundred and ninety, a storm tears along the coast and kills fifty-seven."
+   ],
+   "mood": "dread",
+   "amb": "storm"
+  },
+  {
+   "id": "f16b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
     "But the villages rebuild. And they keep spreading."
-   ]
+   ],
+   "mood": "dread",
+   "amb": "storm"
   },
   {
-   "id": "f17",
-   "chapter": "A full island",
-   "visual": "aerial, last green valley being settled",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f17a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "Until they run out of island.",
-    "In year five hundred and seventeen, the thirty-third village is founded. It is the last one. There will never be another."
-   ]
+    "Until they run out of island."
+   ],
+   "mood": "tense",
+   "amb": "wind"
   },
   {
-   "id": "f18",
-   "chapter": "A full island",
-   "visual": "fast cuts: axes, carts, bare hills",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f17b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "From that moment, every shortage has nowhere to go.",
-    "The forest drops below half. Then below a third. Wildfires take whole hillsides in a single season."
-   ]
+    "In year five hundred and seventeen, the thirty-third village is founded.",
+    "It is the last one. There will never be another."
+   ],
+   "mood": "tense",
+   "amb": "wind"
   },
   {
-   "id": "f19",
-   "chapter": "The bad centuries",
-   "visual": "crowded village lane, laundry, smoke, animals, close bodies",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f18a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "And now, there are enough people, living close enough together, for something new.",
-    "In year four fifty-one, the first great epidemic arrives. Twenty-seven villages. Six hundred and thirty-four dead."
-   ]
+    "From that moment, every shortage has nowhere to go."
+   ],
+   "mood": "tense",
+   "amb": "axes"
   },
   {
-   "id": "f20",
-   "chapter": "The bad centuries",
-   "visual": "night lane, doors marked, one lantern moving",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f18b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "Then another, in five eighteen. Another, in five eighty.",
+    "And by then, almost three quarters of the forest is already gone.",
+    "Two great wildfires have stripped whole hillsides bare."
+   ],
+   "mood": "tense",
+   "amb": "axes"
+  },
+  {
+   "id": "g03a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Under that pressure, they find something unexpected. Ritual.",
+    "Shared songs. Shared fires."
+   ],
+   "mood": "hope",
+   "amb": "night"
+  },
+  {
+   "id": "g03b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "In the model, it appears where people are already in conflict.",
+    "A way to feel like one group again."
+   ],
+   "mood": "hope",
+   "amb": "night"
+  },
+  {
+   "id": "f19a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "The crowding had already brought something new.",
+    "For the first time, enough people lived close enough together."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "f19b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "In year four fifty-one, the first great epidemic arrived.",
+    "Twenty-seven villages. Six hundred and thirty-four dead."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "f20a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Then another, in five eighteen. Another, in five eighty."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "f20b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
     "In year six forty-six, a single outbreak kills one in every five people alive."
-   ]
+   ],
+   "mood": "sad",
+   "amb": "night"
   },
   {
-   "id": "f21",
-   "chapter": "The bad centuries",
-   "visual": "healer grinding herbs; covered well; trench being dug",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f21a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "So they fight back the only way they can.",
-    "Herbal medicine. Covered wells. And in year five twenty-nine, something remarkable: sewers.",
-    "None of it came from genius falling out of the sky. Each one appeared where people were suffering."
-   ]
+    "So they fight back, the only way they can.",
+    "Herbal medicine."
+   ],
+   "mood": "hope",
+   "amb": "village"
   },
   {
-   "id": "f22",
-   "chapter": "The bad centuries",
-   "visual": "two palisaded towns, embers drifting between them",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f21b",
+   "pre": 0.25,
+   "post": 0.25,
+   "say": [
+    "Covered wells.",
+    "And in year five twenty-nine, something remarkable. Sewers."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "f21c",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "None of it fell out of the sky.",
+    "Each one appeared in a place where people were suffering."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "f22a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
     "But the wars are back, too.",
-    "Seven of them in the fifth century of the experiment's count. Thirty-two in the next.",
-    "They are no longer fights between dozens. They are fights between hundreds."
-   ]
+    "Seven of them between year four hundred and five hundred. Thirty-two in the century after."
+   ],
+   "mood": "dread",
+   "amb": "fire"
   },
   {
-   "id": "f23",
-   "chapter": "The bottom",
-   "visual": "the barest aerial: brown hills, last forest on the mountain",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f22b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "Year six hundred and seventy-four.",
-    "Fourteen and a half thousand people. And one fifth of the forest."
-   ]
+    "They are no longer fights between dozens.",
+    "They are fights between towns of hundreds."
+   ],
+   "mood": "dread",
+   "amb": "fire"
   },
   {
-   "id": "f24",
-   "chapter": "The bottom",
-   "visual": "single old tree on a ridge, wind",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "g02a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "This is the lowest point the island ever reaches.",
-    "If you had stopped the simulation here, you would call it a story about collapse."
-   ]
+    "Some neighbors cannot stop.",
+    "Two towns go to war with each other five separate times."
+   ],
+   "mood": "dread",
+   "amb": "wind"
   },
   {
-   "id": "f25",
-   "chapter": "The turn",
-   "visual": "hands pressing a seedling into dark soil, extreme close-up",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "g02b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "One town alone is dragged into sixteen different wars.",
+    "And by the end, not one of the thirty-three has stayed out of it."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "g05a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "In year six hundred and nine, after generations of fighting,"
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "g05b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "they finally build something to stop it. Councils.",
+    "It helps. It does not end the wars."
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "f23a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Year six hundred and seventy-four."
+   ],
+   "mood": "sad",
+   "amb": "wind"
+  },
+  {
+   "id": "f23b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "Fourteen and a half thousand people.",
+    "And one fifth of the forest."
+   ],
+   "mood": "sad",
+   "amb": "wind"
+  },
+  {
+   "id": "f24a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "This is the lowest point the island ever reaches."
+   ],
+   "mood": "sad",
+   "amb": "wind"
+  },
+  {
+   "id": "f24b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "If you had stopped the simulation here,",
+    "you would call it a story about collapse."
+   ],
+   "mood": "sad",
+   "amb": "wind"
+  },
+  {
+   "id": "f25a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
     "But you would have stopped thirty-four years too early.",
-    "Because in year seven hundred and eight, in one crowded village, someone does something no one has done in seven centuries.",
+    "Because in year seven hundred and eight, in one crowded town,"
+   ],
+   "mood": "hope",
+   "amb": "morning"
+  },
+  {
+   "id": "f25b",
+   "pre": 0.25,
+   "post": 0.25,
+   "say": [
+    "someone does something no one has done in seven centuries."
+   ],
+   "mood": "hope",
+   "amb": "morning"
+  },
+  {
+   "id": "f25c",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
     "They plant a tree."
-   ]
+   ],
+   "mood": "hope",
+   "amb": "morning"
   },
   {
-   "id": "f26",
-   "chapter": "The turn",
-   "visual": "time-lapse, green spreading back from village to village",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f26a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "The idea travels. Village to village, trader to trader.",
-    "And slowly, the island turns green again. By year eight hundred, the forest has almost doubled.",
-    "With more people living on it than ever before."
-   ]
+    "The idea travels. Village to village, trader to trader."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
   },
   {
-   "id": "f27",
-   "chapter": "The turn",
-   "visual": "harbour town at golden hour, sails, market",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f26b",
+   "pre": 0.25,
+   "post": 0.25,
    "say": [
-    "Twenty-one thousand of them. Stone houses. Sailing boats. Councils that settle arguments before they become funerals."
-   ]
+    "And slowly, the island turns green again."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
   },
   {
-   "id": "f28",
-   "chapter": "What never came",
-   "visual": "empty desk by a window, tally marks on a wall",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f26c",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "By year eight hundred, the forest has almost doubled,",
+    "with six thousand more people living beside it."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
+  },
+  {
+   "id": "f27a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Twenty-one thousand of them.",
+    "Stone houses. Sailing boats."
+   ],
+   "mood": "wonder",
+   "amb": "harbour"
+  },
+  {
+   "id": "f27b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "And councils that try to settle arguments before they become funerals."
+   ],
+   "mood": "wonder",
+   "amb": "harbour"
+  },
+  {
+   "id": "f28a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
     "And yet, something is missing.",
-    "In a thousand years, these people never invent writing.",
-    "They count. They carve tally marks. But nobody ever writes down a name, a law, or a warning."
-   ]
+    "In a thousand years, these people never invent writing."
+   ],
+   "mood": "sad",
+   "amb": "room"
   },
   {
-   "id": "f29",
-   "chapter": "What never came",
-   "visual": "torches carried down the same road, matched to the first war shot",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f28b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "So nothing is remembered for long. And the wars never stop.",
-    "By the end, there have been one hundred and thirty-one of them. More than seven thousand dead."
-   ]
+    "They count. They carve tally marks.",
+    "But nobody ever writes down a name, a law, or a warning."
+   ],
+   "mood": "sad",
+   "amb": "room"
   },
   {
-   "id": "f30",
-   "chapter": "What never came",
-   "visual": "night city, windows fading, slow",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f29a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "Disease was worse. Eleven great epidemics. More than eighteen thousand lives.",
-    "The deadliest came in nine oh six, when the island was at its richest."
-   ]
+    "And the wars never stop."
+   ],
+   "mood": "dread",
+   "amb": "fire"
   },
   {
-   "id": "f31",
-   "chapter": "The end",
-   "visual": "sunrise, forge glow, first iron blade held up",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f29b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "In year nine hundred and eighty-six, they finally discover iron.",
+    "By the end, there have been one hundred and thirty-one of them.",
+    "More than seven thousand dead."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "f30a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Disease was worse.",
+    "Eleven great epidemics. More than eighteen thousand lives."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "f30b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "The deadliest came in nine oh six,",
+    "when the island was almost at its fullest."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "g04a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Even near the end, the island is not finished with them.",
+    "In year nine forty-two, a single storm kills three hundred and thirty-three."
+   ],
+   "mood": "dread",
+   "amb": "storm"
+  },
+  {
+   "id": "g04b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "They bury their dead, and rebuild. Again."
+   ],
+   "mood": "dread",
+   "amb": "storm"
+  },
+  {
+   "id": "f31a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "In year nine hundred and eighty-six, they finally discover iron."
+   ],
+   "mood": "hope",
+   "amb": "forge"
+  },
+  {
+   "id": "f31b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
     "Fourteen years later, I stop the clock."
-   ]
+   ],
+   "mood": "hope",
+   "amb": "forge"
   },
   {
-   "id": "f32",
-   "chapter": "The end",
-   "visual": "grand aerial of the finished island, slow full orbit",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f32a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "Year one thousand.",
-    "Twenty-three thousand, four hundred and fifty-three people. Thirty-three towns. Forty-nine generations."
-   ]
+    "Year one thousand."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
   },
   {
-   "id": "f33",
-   "chapter": "The end",
-   "visual": "dissolve from modern square back to the first hundred on the beach",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f32b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "Of the original hundred, I can find a genetic trace of only sixty-five.",
-    "The other thirty-five vanished from the bloodline within the first century. In a world of endless food, a third of the founders simply left nothing behind."
-   ]
+    "Twenty-three thousand, four hundred and fifty-three people.",
+    "Thirty-three towns. Forty-nine generations."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
   },
   {
-   "id": "f34",
-   "chapter": "Sixteen worlds",
-   "visual": "sixteen small islands on a dark sea, each with its own light",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f33a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "But was this just one unlucky island?",
+    "Of the original hundred, I can find a genetic marker from only sixty-five."
+   ],
+   "mood": "sad",
+   "amb": "beach"
+  },
+  {
+   "id": "f33b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "The other thirty-five vanished from the bloodline within the first century.",
+    "In a world of endless food, a third of the founders left no trace at all."
+   ],
+   "mood": "sad",
+   "amb": "beach"
+  },
+  {
+   "id": "f34a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "But was this just one unlucky island?"
+   ],
+   "mood": "tense",
+   "amb": "sea"
+  },
+  {
+   "id": "f34b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
     "I ran it again. Sixteen islands. Same rules. Different luck."
-   ]
+   ],
+   "mood": "tense",
+   "amb": "sea"
   },
   {
-   "id": "f35",
-   "chapter": "Sixteen worlds",
-   "visual": "islands grow at different speeds, counters differ",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f35a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "One ended with barely two thousand people. Another, with almost forty thousand.",
-    "On one, the first war came in year two nineteen. On another, it took five hundred and fifty-one years."
-   ]
+    "One ended with barely two thousand people. Another, with almost forty thousand."
+   ],
+   "mood": "tense",
+   "amb": "sea"
   },
   {
-   "id": "f36",
-   "chapter": "Sixteen worlds",
-   "visual": "all sixteen lit by small red sparks, then calm",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f35b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "But it came. On all sixteen."
-   ]
+    "On one, the first war came in year two nineteen.",
+    "On another, it took five hundred and fifty-one years."
+   ],
+   "mood": "tense",
+   "amb": "sea"
   },
   {
-   "id": "f37",
-   "chapter": "The answer",
-   "visual": "ground beach at dusk, empty baskets still full of fruit",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "g06a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "Now, this is a model. I gave these people the ability to fight. A different set of rules could tell a different story.",
-    "But I never told them when. And I never told them why."
-   ]
+    "One world made only ten inventions in a thousand years.",
+    "Another made twenty-one."
+   ],
+   "mood": "tense",
+   "amb": "sea"
   },
   {
-   "id": "f38",
-   "chapter": "The answer",
-   "visual": "two children, one from each village, sharing fruit by a log pile",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "g06b",
+   "pre": 0.25,
+   "post": 1.15,
    "say": [
-    "We tend to think that if everyone had enough to eat, there would be nothing left to fight about.",
+    "Different people. Different disasters. Different histories."
+   ],
+   "mood": "tense",
+   "amb": "sea"
+  },
+  {
+   "id": "f36a",
+   "pre": 0.6,
+   "post": 1.15,
+   "say": [
+    "But it came.",
+    "On all sixteen."
+   ],
+   "mood": "dread",
+   "amb": "sea"
+  },
+  {
+   "id": "f37a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "Now, this is a model.",
+    "I gave these people the ability to fight, and I let shortages make them angry."
+   ],
+   "mood": "calm",
+   "amb": "beach"
+  },
+  {
+   "id": "f37b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
+    "A different set of rules could tell a different story.",
+    "But I never told them when, or where, or who."
+   ],
+   "mood": "calm",
+   "amb": "beach"
+  },
+  {
+   "id": "f38a",
+   "pre": 0.6,
+   "post": 0.25,
+   "say": [
+    "We tend to think that if everyone had enough to eat,",
+    "there would be nothing left to fight about."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "f38b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
     "These people had enough to eat, every single day, for a thousand years."
-   ]
+   ],
+   "mood": "calm",
+   "amb": "village"
   },
   {
-   "id": "f39",
-   "chapter": "The answer",
-   "visual": "slow pull away from the island into night, one fire left",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f39a",
+   "pre": 0.6,
+   "post": 1.15,
    "say": [
     "They just found the next thing that wasn't infinite."
-   ]
+   ],
+   "mood": "sad",
+   "amb": "sea"
   },
   {
-   "id": "f40",
-   "chapter": "Next",
-   "visual": "dark sea, a second island fades in, frozen",
-   "pre": 0.4,
-   "post": 0.6,
+   "id": "f40a",
+   "pre": 0.6,
+   "post": 0.25,
    "say": [
-    "Next time, I keep the island. I keep the people.",
+    "Next time, I keep the island. I keep the people."
+   ],
+   "mood": "dread",
+   "amb": "sea"
+  },
+  {
+   "id": "f40b",
+   "pre": 0.25,
+   "post": 1.15,
+   "say": [
     "And I take away the war."
-   ]
+   ],
+   "mood": "dread",
+   "amb": "sea"
   }
- ]
+ ],
+ "edit": {
+  "accent": [
+   255,
+   196,
+   92
+  ],
+  "transitions": {
+   "s3": "dissolve",
+   "s5": "flash",
+   "s6": "dissolve",
+   "s7": "dissolve",
+   "f01a": "dissolve",
+   "g09a": "dissolve",
+   "f03a": "dissolve",
+   "f04a": "dissolve",
+   "f06a": "dissolve",
+   "f09a": "dissolve",
+   "f10a": "dissolve",
+   "f13a": "dissolve",
+   "f14a": "dissolve",
+   "f15a": "dissolve",
+   "g03a": "dissolve",
+   "f21a": "dissolve",
+   "g05a": "dissolve",
+   "f25a": "dissolve",
+   "f26a": "dissolve",
+   "f27a": "dissolve",
+   "f31a": "dissolve",
+   "f32a": "dissolve",
+   "f37a": "dissolve",
+   "f38a": "dissolve"
+  },
+  "hud": {
+   "s1": {
+    "years": [
+     0,
+     0
+    ]
+   },
+   "s3": {
+    "years": [
+     0,
+     200
+    ],
+    "t0": 0.3,
+    "t1": 1.467
+   },
+   "s4": {
+    "years": [
+     219,
+     219
+    ]
+   },
+   "s5": {
+    "years": [
+     219,
+     549
+    ],
+    "t0": 0.1,
+    "t1": 1.067
+   },
+   "s6": {
+    "years": [
+     906,
+     906
+    ]
+   },
+   "s7": {
+    "years": [
+     1000,
+     1000
+    ]
+   },
+   "f01a": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f01b": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f01c": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f02a": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f02b": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f02c": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g09a": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g09b": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f03a": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f03b": {
+    "years": [
+     0,
+     0
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f04a": {
+    "years": [
+     0,
+     10
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f04b": {
+    "years": [
+     10,
+     20
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f04c": {
+    "years": [
+     20,
+     50
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f05a": {
+    "years": [
+     50,
+     50
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f05b": {
+    "years": [
+     50,
+     50
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f06a": {
+    "years": [
+     37,
+     37
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f06b": {
+    "years": [
+     37,
+     37
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f07a": {
+    "years": [
+     60,
+     60
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f07b": {
+    "years": [
+     60,
+     60
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f08a": {
+    "years": [
+     100,
+     100
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f08b": {
+    "years": [
+     100,
+     100
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f09a": {
+    "years": [
+     109,
+     109
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f09b": {
+    "years": [
+     109,
+     109
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f10a": {
+    "years": [
+     109,
+     130
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f10b": {
+    "years": [
+     130,
+     200
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f10c": {
+    "years": [
+     200,
+     205
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f11a": {
+    "years": [
+     219,
+     219
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f11b": {
+    "years": [
+     219,
+     219
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f12a": {
+    "years": [
+     219,
+     219
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f12b": {
+    "years": [
+     220,
+     220
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f13a": {
+    "years": [
+     221,
+     221
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f13b": {
+    "years": [
+     222,
+     383
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f14a": {
+    "years": [
+     272,
+     272
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f14b": {
+    "years": [
+     272,
+     272
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f15a": {
+    "years": [
+     250,
+     250
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f15b": {
+    "years": [
+     272,
+     300
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g01a": {
+    "years": [
+     100,
+     300
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g01b": {
+    "years": [
+     300,
+     300
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f16a": {
+    "years": [
+     390,
+     390
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f16b": {
+    "years": [
+     391,
+     440
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f17a": {
+    "years": [
+     440,
+     516
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f17b": {
+    "years": [
+     517,
+     517
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f18a": {
+    "years": [
+     517,
+     517
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f18b": {
+    "years": [
+     517,
+     517
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g03a": {
+    "years": [
+     437,
+     437
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g03b": {
+    "years": [
+     437,
+     437
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f19a": {
+    "years": [
+     451,
+     451
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f19b": {
+    "years": [
+     451,
+     451
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f20a": {
+    "years": [
+     518,
+     518
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f20b": {
+    "years": [
+     646,
+     646
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f21a": {
+    "years": [
+     458,
+     458
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f21b": {
+    "years": [
+     488,
+     488
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f21c": {
+    "years": [
+     529,
+     529
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f22a": {
+    "years": [
+     500,
+     599
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f22b": {
+    "years": [
+     599,
+     599
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g02a": {
+    "years": [
+     599,
+     599
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g02b": {
+    "years": [
+     600,
+     609
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g05a": {
+    "years": [
+     609,
+     609
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g05b": {
+    "years": [
+     609,
+     609
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f23a": {
+    "years": [
+     600,
+     674
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f23b": {
+    "years": [
+     674,
+     674
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f24a": {
+    "years": [
+     674,
+     674
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f24b": {
+    "years": [
+     674,
+     674
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f25a": {
+    "years": [
+     708,
+     708
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f25b": {
+    "years": [
+     708,
+     708
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f25c": {
+    "years": [
+     708,
+     708
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f26a": {
+    "years": [
+     708,
+     740
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f26b": {
+    "years": [
+     740,
+     780
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f26c": {
+    "years": [
+     780,
+     800
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f27a": {
+    "years": [
+     800,
+     800
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f27b": {
+    "years": [
+     800,
+     800
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f28a": {
+    "years": [
+     850,
+     850
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f28b": {
+    "years": [
+     850,
+     850
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f29a": {
+    "years": [
+     900,
+     900
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f29b": {
+    "years": [
+     997,
+     997
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f30a": {
+    "years": [
+     905,
+     905
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f30b": {
+    "years": [
+     906,
+     906
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g04a": {
+    "years": [
+     942,
+     942
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "g04b": {
+    "years": [
+     943,
+     985
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f31a": {
+    "years": [
+     986,
+     986
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f31b": {
+    "years": [
+     986,
+     1000
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f32a": {
+    "years": [
+     1000,
+     1000
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "f32b": {
+    "years": [
+     1000,
+     1000
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   }
+  },
+  "cards": [
+   {
+    "shot": "s2",
+    "from": 0.4,
+    "to": 5.3,
+    "text": "A digital experiment. Results depend on the model’s assumptions.",
+    "x": 0.5,
+    "y": 0.075,
+    "anchor": "ms",
+    "size": 30,
+    "w": 500
+   },
+   {
+    "shot": "f33a",
+    "text": "65 of 100 founders left a genetic marker",
+    "from": 0.4,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.12,
+    "anchor": "ms",
+    "size": 40,
+    "w": 650
+   },
+   {
+    "shot": "f34b",
+    "text": "16 ISLANDS  ·  SAME RULES  ·  DIFFERENT SEEDS",
+    "from": 0.4,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.1,
+    "anchor": "ms",
+    "size": 34,
+    "w": 650
+   },
+   {
+    "shot": "f36a",
+    "text": "WAR: 16 OF 16",
+    "from": 1.0,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.12,
+    "anchor": "ms",
+    "size": 56,
+    "w": 650
+   },
+   {
+    "shot": "f40b",
+    "text": "NEXT: THE SAME ISLAND, WITHOUT WAR",
+    "from": 0.6,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.12,
+    "anchor": "ms",
+    "size": 40,
+    "w": 650
+   }
+  ]
+ }
 }

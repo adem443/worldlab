@@ -28,7 +28,7 @@ def decide(cat, failures, now, manual=False):
 
 
 def main():
-    if os.environ.get("GITHUB_EVENT_NAME") == "push": q, why = ("pilot_island", "teaser"), "smoke test"
+    if os.environ.get("GITHUB_EVENT_NAME") == "push": q, why = ("pilot_island", "full" if "full" in os.environ.get("GITHUB_REF_NAME", "") else "teaser"), "smoke test"
     else:
         r = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/worldlab.yml/runs?status=failure&per_page=30", "--jq", ".workflow_runs[].run_started_at"], check=True, capture_output=True, text=True)
         q, why = decide(db.load(), [dt(x) for x in r.stdout.split()], datetime.now(timezone.utc), os.environ.get("GITHUB_EVENT_NAME") != "schedule")

@@ -127,11 +127,72 @@ def pilot(tl, lines):
     return mu, fx
 
 
-def mix(audio: Path, cue=pilot):
+# ------------------------------------------------------------------ long form: one musical block per scene, harmony by mood
+MOOD = dict(  # chord roots/shapes (midi), layers, seconds per chord
+    calm=([(50, 57, 62, 66), (47, 54, 62, 66), (43, 55, 59, 62), (45, 57, 61, 64)], "pad piano", 4.6), hope=([(43, 55, 59, 62), (50, 57, 62, 66), (52, 59, 64, 67), (48, 55, 60, 64)], "pad piano pluck", 4.0),
+    wonder=([(43, 55, 62, 67, 71), (50, 57, 62, 66, 69), (48, 55, 60, 64, 67), (45, 57, 61, 64, 69)], "pad piano low", 4.4), tense=([(38, 50, 53, 57), (46, 53, 58, 62), (43, 50, 55, 58), (45, 52, 57, 61)], "pad pluck pulse", 3.8),
+    sad=([(46, 53, 57, 62), (41, 53, 57, 60), (43, 50, 58, 62), (45, 52, 57, 60)], "pad piano bell", 5.2), dread=([(38, 45, 50, 53), (39, 46, 51, 55), (38, 45, 50, 53), (36, 43, 48, 51)], "pad low pulse trem", 3.6))
+
+
+def ambience(k, d, s):
+    return dict(village=lambda: [(birds(d, s, max(3, int(d))), .4), (murmur(d, s, 14), .10), (wind(d, s), .12)], forest=lambda: [(birds(d, s, max(4, int(d * 1.3))), .5), (wind(d, s), .2)], beach=lambda: [(sea(d, s), .35), (murmur(d, s, 14), .10), (birds(d, s, 4), .3)],
+                night=lambda: [(crickets(d, s), .7), (fire(d, s, 12), .4), (wind(d, s, 300), .2)], axes=lambda: [(wind(d, s), .2), (birds(d, s, 3), .3), (chops(d, s), .5)], wind=lambda: [(wind(d, s), .4), (sea(d, s), .14)], walk=lambda: [(steps(d, s), .45), (birds(d, s, 6), .35), (wind(d, s), .2)],
+                fire=lambda: [(fire(d, s, 22), .7), (wind(d, s, 300), .3), (murmur(d, s, 30, (110, 300), 1.3), .16)], morning=lambda: [(birds(d, s, int(d * 1.6)), .55), (wind(d, s), .22)], build=lambda: [(chops(d, s, 900, 4200), .4), (murmur(d, s, 14), .12), (birds(d, s, 5), .3)],
+                storm=lambda: [(filt(fades(noise_bed(d, s)), 900, 9000), .16), (wind(d, s, 700), .9), (sea(d, s), .8), (thunder(d, s), 1.0)], crowd=lambda: [(murmur(d, s, 40), .34), (birds(d, s, 4), .2)], birds=lambda: [(birds(d, s, int(d * 1.4)), .5), (sea(d, s), .2)],
+                harbour=lambda: [(sea(d, s), .5), (murmur(d, s, 24), .2), (birds(d, s, 8), .4)], room=lambda: [(wind(d, s, 260), .35), (birds(d, s, 2), .2)], forge=lambda: [(fire(d, s, 30), .8), (anvil(d, s), .30)], sea=lambda: [(sea(d, s), .3), (wind(d, s, 300), .3)])[k]()
+
+
+def hits(d, seed, f, gap):
+    g = np.random.default_rng(seed); x = np.zeros((int(d * SR), 2)); t = .5
+    while t < d - .6: y = f(g); i = int(t * SR); n = min(len(y), len(x) - i); p = g.uniform(.2, .8); x[i:i + n] += y[:n, None] * [p, 1 - p]; t += g.uniform(*gap)
+    return x
+def chops(d, s, lo=500, hi=2600): return hits(d, s, lambda g: bp(g.normal(size=int(.12 * SR)), lo, hi) * np.exp(-T(.12) * 55) * g.uniform(.5, 1), (.45, .9))
+def steps(d, s): return hits(d, s, lambda g: bp(g.normal(size=int(.08 * SR)), 200, 1100) * np.exp(-T(.08) * 60) * g.uniform(.3, .7), (.09, .2))
+def anvil(d, s): return hits(d, s, lambda g: sum(np.sin(2 * np.pi * f * T(.9)) * np.exp(-T(.9) * k) for f, k in ((1870, 6), (2930, 8), (4410, 11))) * .3, (.9, 1.3))
+def thunder(d, s): return hits(max(d, 2), s, lambda g: bp(np.cumsum(g.normal(size=int(3 * SR))) * .02, 30, 160) * np.exp(-T(3) * 1.3) * np.minimum(1, T(3) / .05), (3, 5))[:int(d * SR)]
+
+
+def long(tl, lines, spec):
+    """Cold open keeps its hand-made cue; then every scene gets a block that follows its own length and mood."""
+    n0 = next(i for i, s in enumerate(spec["shots"]) if s["mood"] != "open"); T0 = tl["shots"][n0]["start"]; mu, fx = Bus(tl["duration"]), Bus(tl["duration"])
+    a, b = pilot(dict(shots=tl["shots"][:n0], duration=T0), lines); mu.b[:len(a.b)] += a.b; fx.b[:len(b.b)] += b.b * .9; B = []
+    for sh, sp in zip(tl["shots"][n0:], spec["shots"][n0:]):
+        k = sh["id"][:3]
+        if B and B[-1][0] == k: B[-1][2] = sh["end"]
+        else: B.append([k, sh["start"], sh["end"], sp["mood"], sp["amb"]])
+    kept = 0
+    for q, (k, t, e, mood, amb) in enumerate(B):
+        d = e - t; P, lay, bar = MOOD[mood]; kept = kept + 1 if q and B[q - 1][3] == mood else 0; n = max(1, round(d / bar)); c = d / n; nxt = B[q + 1][3] if q + 1 < len(B) else None; key = (0, 0, 2, -3, 0, 5, 2, -2)[q * 8 // len(B)]
+        for x, g in ambience(amb, d + .5, 40 + q): fx.add(x, max(t - .15, 0), g * .8)
+        for i in range(n):
+            ch = [m + key for m in P[(i + kept * n) % 4]]; u = t + i * c
+            mu.add(strings(ch, c, dict(dread=800, sad=800, tense=1100, calm=1200, hope=1600, wonder=2000)[mood], .9 if i else 1.2, 1.3, q * 9 + i), u, .85)
+            if "low" in lay: mu.add(drum(42, 2.4, .35, i), u, .7 if i % 2 == 0 else .4)
+            if "bell" in lay and i % 2 == 0: mu.add(bell(ch[1] + 12, 5), u + .1, .28)
+            if "piano" in lay:
+                r = np.random.default_rng(q * 31 + i); m = [ch[-1] + 12, ch[-2] + 12, ch[1] + 12, ch[-1] + 12, ch[-3] + 24 if len(ch) > 3 else ch[-1]]
+                for j in range(4 if mood != "sad" else 3): mu.add(piano(m[(j + int(r.integers(2))) % 5], 3.2, .6), u + j * c / (4 if mood != "sad" else 3) + .03, .34, (-1) ** j * .3)
+            if "pluck" in lay:
+                w = round(c / .42)
+                for j in range(w): mu.add(pluck(ch[(0, 2, 1, 3)[j % 4] % len(ch)] + 12, .7), u + j * c / w, .13 if mood == "hope" else .17, (-1) ** j * .45)
+            if "pulse" in lay:
+                w = round(c / .84)
+                for j in range(w): mu.add(drum(56, .6, .6, j), u + j * c / w, .28 if mood == "tense" else .42, (-1) ** j * .2)
+            if "trem" in lay: mu.add(strings([ch[2] + 12, ch[2] + 13], c, 1500, .6, .4, i), u, .30)
+        if nxt == "dread" and mood != "dread": fx.add(swell(1.6, q), e - 1.6, .35)
+        elif nxt in ("wonder", "hope") and mood in ("sad", "dread"): fx.add(swell(1.2, q, 800, 7000), e - 1.2, .14)
+        if mood == "dread" and (q == 0 or B[q - 1][3] != "dread"): mu.add(drum(36, 3.2, .6), t, 1.3)
+    e = tl["duration"]; mu.add(drum(34, 4, .5), e - 2.9, 1.4); mu.add(strings([38, 45, 50, 53, 57], 1.2, 900, .1, 1.5), e - 2.9, 1.1)
+    # level each half minute so quiet and loud moods stay within a few dB of each other
+    w = int(20 * SR); r = np.array([np.sqrt((mu.b[i:i + w] ** 2).mean() + 1e-9) for i in range(0, len(mu.b), w // 2)]); g = (np.median(r) / np.maximum(r, np.median(r) * .3)) ** .5; mu.b *= np.interp(np.arange(len(mu.b)), np.arange(len(r)) * (w // 2) + w // 4, g)[:, None]; return mu, fx
+
+
+def mix(audio: Path, spec=None):
+    cue = (lambda tl, L: long(tl, L, spec)) if (spec or {}).get("score") == "long" else pilot
     tl = json.loads((audio / "timeline.json").read_text()); v, _ = sf.read(audio / "voice.wav"); mu, fx = cue(tl, tl["lines"]); n = int(tl["duration"] * SR)
     m = mu.b + .32 * reverb(mu.b); e = fx.b + .12 * reverb(fx.b, 1.6, 10); m, e = m[:n], e[:n]; v = np.pad(v, (0, max(0, n - len(v))))[:n]
-    v = bp(v, 75, None); v = v + .22 * bp(v, 2600, 6500, 1); env = np.sqrt(np.convolve(v ** 2, np.ones(2400) / 2400, "same")); v = v * (np.maximum(env, 1e-4) / .11).clip(.3, 4) ** -.28
-    on = np.convolve((env > .012).astype(float), np.hanning(int(.45 * SR)) / np.hanning(int(.45 * SR)).sum(), "same").clip(0, 1); duck = 1 - .52 * on      # music breathes around the voice
+    v = bp(v, 75, None); v = v + .22 * bp(v, 2600, 6500, 1); env = np.sqrt(np.maximum(fftconvolve(v ** 2, np.ones(2400) / 2400, "same"), 0)); v = v * (np.maximum(env, 1e-4) / .11).clip(.3, 4) ** -.28
+    on = fftconvolve((env > .012).astype(float), np.hanning(int(.45 * SR)) / np.hanning(int(.45 * SR)).sum(), "same").clip(0, 1); duck = 1 - .52 * on      # music breathes around the voice
     m *= .115 / (np.sqrt((m ** 2).mean()) + 1e-9); e *= .030 / (np.sqrt((e ** 2).mean()) + 1e-9)
     y = np.stack([v, v], 1) * 1.05 + .035 * reverb(np.stack([v, v], 1), 1.1, 12)[:n] + (m * .62 + e) * duck[:, None]; k = int(.7 * SR); y[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; y = np.tanh(y * 1.1) / 1.1
     sf.write(audio / "mix_raw.wav", y, SR); return tl

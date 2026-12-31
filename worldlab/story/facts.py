@@ -37,6 +37,10 @@ def load(sim: Path):
              forest_q_year=next(e["year"] for e in ev if e["kind"] == "forest" and e["remaining"] == .25), forest_min=min(s["forest"] for s in st),
              plague_year=pl["year"], plague_dead=pl["killed"], plague_share=pl["killed"] / pl["before"], islands=len(unl), islands_war=sum(r["wars"] > 0 for r in unl), islands_alive=sum(r["survived"] for r in unl))
     P = [x["pop"] for x in st]; ep = [e for e in ev if e["kind"] == "epidemic"]; kill = lambda k: sum(e["killed"] for e in ev if e["kind"] == k)
+    import numpy as np
+    from collections import Counter
+    sn = np.load(sim / "snaps.npz"); inv = Counter(w[k] for w in wars for k in "ab")
+    f.update(home_pop={int(y): round(float(sn[f"S{y}"][0][3])) for y in sn["years"]}, rivalry_max=max(Counter(tuple(sorted((w["a"], w["b"]))) for w in wars).values()), most_wars=max(inv.values()), world_techs=sorted(r["techs"] for r in unl))
     f.update(pop=P, villages=[x["settlements"] for x in st], forest=[x["forest"] for x in st], tech={e["tech"]: e["year"] for e in ev if e["kind"] == "discovery"}, tech_need={e["tech"]: e["need"] for e in ev if e["kind"] == "discovery"},
              generations=st[-1]["gen"], founder_lines=[x["founder_lines"] for x in st if x["founder_lines"]][-1], founder_lines_100=st[100]["founder_lines"], plagues=len(ep), plagues_dead=kill("epidemic"), storms_dead=kill("storm"),
              plague_years={e["year"]: (e["killed"], e["before"], e["towns"]) for e in ep}, war_years=[w["year"] for w in wars], fires=[e["year"] for e in ev if e["kind"] == "wildfire"], storms={e["year"]: e["killed"] for e in ev if e["kind"] == "storm"},

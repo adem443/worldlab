@@ -322,6 +322,9 @@ class Person:
         elif x == "run": g = [.95 * s(w * 1.6), -.95 * s(w * 1.6)]; a = [-.95 * s(w * 1.6), .95 * s(w * 1.6)]; z = .07 * abs(math.cos(w * 1.6)); lean = .20
         elif x == "spear": a = [-.95 + .10 * s(w * .45), -.35]; g = [-.22, .22]; lean = .10 + .04 * s(w * .3)
         elif x == "charge": a = [-1.45 + .2 * s(w), -.5 * s(w * 1.5)]; g = [.9 * s(w * 1.5), -.9 * s(w * 1.5)]; z = .06 * abs(math.cos(w * 1.5)); lean = .26
+        elif x == "chop": u = (w * .16) % 1; v = 1 - (1 - u / .7) ** 2 if u < .7 else 1 - ((u - .7) / .3) ** 2; a = [-.55 - 1.9 * v, -.50 - 1.9 * v]; g = [-.18, .22]; lean = .30 - .28 * v; out = [.28, -.28]
+        elif x == "plant": g = [-1.5, -1.3]; a = [-1.0 + .10 * s(w * .3), -.95 + .10 * s(w * .3 + 1)]; z = -.60; lean = .55 + .03 * s(w * .2)
+        elif x == "talk": a = [-.55 + .35 * s(w * .45), -.2 + .15 * s(w * .3 + 2)]; lean = .03 * s(w * .3)
         else: a = [.05 * s(w * .18), -.05 * s(w * .18)]; lean = .015 * s(w * .2)
         self.root.location = self.loc + Vector((0, 0, z * self.k)); self.root.rotation_euler = (0, 0, self.face + (.10 * s(w * .11) if x in ("idle", "sit") else 0))
         self.body.rotation_euler = (0, lean, 0); sh = Vector((1.27 * s(lean), 0, 1.27 * math.cos(lean)))
@@ -331,7 +334,7 @@ class Person:
             if x == "carry": self.item.location = (.44, 0, .92); self.item.rotation_euler = (0, 0, 0)
             else:
                 q = Matrix.Rotation(a[0] + lean, 4, "Y") @ Vector((.055, 0, -.56)); self.item.location = Vector((sh.x, self.arm[0].location.y - .03, sh.z)) + q
-                self.item.rotation_euler = (0, .10 if x == "spear" else .75, 0)
+                self.item.rotation_euler = (0, .10 if x == "spear" else a[0] + 2.2 if x == "chop" else .75, 0)
 
 
 def log_pile(seed=0):
@@ -348,3 +351,99 @@ def spear():
 
 def torch_mesh():
     b = Build(0); b.tube([(0, 0, -.35), (0, 0, .45)], [.02, .03], 0, 7); b.ico((0, 0, .50), .065, 1, 2, (1, 1, 1.2), .3); return b.mesh("torch", [mat("timber"), mat("ember")])
+
+
+# ------------------------------------------------------------------ full-episode props
+def axe():
+    b = Build(0); b.tube([(0, 0, -.18), (0, 0, .62)], [.02, .017], 0, 7); b.poly([(-.03, -.03, .5), (-.03, .03, .5), (-.03, .03, .62), (-.03, -.03, .62), (.17, 0, .43), (.17, 0, .68)], [(0, 1, 2, 3), (0, 4, 1), (2, 5, 3), (0, 3, 5, 4), (1, 4, 5, 2)], 1); return b.mesh("axe", [mat("timber"), mat("stone")])
+
+
+def pot(seed):
+    b = Build(seed); r = b.rng; k = r.uniform(.8, 1.2); w = r.uniform(.8, 1.15); pr = [(0, .10), (.05, .15), (.16, .21 * w), (.28, .20 * w), (.36, .12), (.41, .10), (.44, .135)]
+    b.tube([(0, 0, z * k) for z, _ in pr], [q * k for _, q in pr], 0, 28); b.tube([(0, 0, .435 * k), (0, 0, .445 * k)], [.105 * k] * 2, 1, 24); z = .22 * k
+    b.tube([(math.cos(a) * .213 * w * k, math.sin(a) * .213 * w * k, z) for a in np.linspace(0, 6.283, 29)], [.008] * 29, 2, 5); return b.mesh("pot", [mat(["#b0623a", "#8f4a2c", "#c58a5a"][seed % 3]), mat("char"), mat("cloth")])
+
+
+def kiln():
+    b = Build(4); v = b.ico((0, 0, .1), 1.0, 0, 4, (1, 1, 1.15), .10, 2.5); b.tube([(0, 0, 1.0), (0, 0, 1.55)], [.30, .24], 0, 14); b.box((0, -.96, .28), (.62, .30, .56), 1); b.box((0, -1.115, .26), (.44, .02, .42), 2)
+    for i in range(13): a = i / 13 * 6.283; b.ico((math.cos(a) * 1.05, math.sin(a) * 1.05, .05), .17, 3, 2, (1, 1, .8), .3, seed=i)
+    return b.mesh("kiln", [mat("#a5734c"), mat("rock"), mat("ember"), mat("rock")])
+
+
+def mound(seed=0):
+    b = Build(seed); b.ico((0, 0, 0), 1, 0, 3, (.95, .48, .32), .10, 2, seed=seed)
+    for i in range(12): a = i / 12 * 6.283; b.ico((math.cos(a) * 1.0, math.sin(a) * .54, .04), .12, 1, 2, (1, 1, .75), .3, seed=i + seed)
+    b.box((-1.02, 0, .32), (.14, .34, .75), 1); return b.mesh("mound", [mat("#6d5a3c"), mat("rock")])
+
+
+def well():
+    b = Build(1)
+    for k in range(4):
+        for i in range(14): a = (i + .5 * (k % 2)) / 14 * 6.283; b.ico((math.cos(a) * .8, math.sin(a) * .8, .1 + k * .2), .17, 0, 2, (1.05, 1.05, .72), .25, seed=i + k * 14)
+    b.tube([(0, 0, .55), (0, 0, .56)], [.7, .7], 3, 24)
+    for x in (-.95, .95): b.tube([(x, 0, -.1), (x, 0, 2.0)], [.07, .06], 1, 8)
+    b.tube([(-1.05, 0, 1.55), (1.05, 0, 1.55)], [.05, .05], 1, 8); b.tube([(0, 0, 1.55), (0, 0, .95)], [.012] * 2, 1, 5); b.tube([(0, 0, .75), (0, 0, .98)], [.11, .14], 1, 12)
+    b.poly([(-1.3, -.85, 1.85), (1.3, -.85, 1.85), (1.3, 0, 2.55), (-1.3, 0, 2.55), (-1.3, .85, 1.85), (1.3, .85, 1.85)], [(0, 1, 2, 3), (3, 2, 5, 4)], 2); return b.mesh("well", [mat("stone"), mat("timber"), mat("thatch"), mat("#1b3a44")])
+
+
+def wall_part(seed, w=3.0, h=1.5):
+    """Dry-stone wall, blocks laid in courses."""
+    b = Build(seed); r = b.rng; z = 0
+    while z < h:
+        x = -w / 2; dz = r.uniform(.20, .28)
+        while x < w / 2:
+            dx = min(r.uniform(.28, .55), w / 2 - x + .1); v = b.box((x + dx / 2, 0, z + dz / 2), (dx - .02, .42 + r.uniform(-.03, .05), dz - .02), int(r.integers(2)))
+            for p in v: p.co += Vector(r.normal(0, .008, 3))
+            x += dx
+        z += dz
+    return b.mesh("wall", [mat("stone"), mat("stone_warm")])
+
+
+def tally_wall():
+    b = Build(6); r = b.rng; b.box((0, .12, 1.3), (5.2, .24, 2.9), 0)
+    for row in range(5):
+        x = -1.9 + r.uniform(-.1, .1)
+        for g in range(int(r.integers(5, 8))):
+            z = 1.95 - row * .30
+            for k in range(4): b.box((x + k * .065, -.004, z + r.normal(0, .008)), (.016, .014, .20 + r.normal(0, .015)), 1, 0)
+            q = b.box((0, 0, 0), (.30, .015, .016), 1); M_ = Matrix.Translation((x + .10, -.005, z)) @ Matrix.Rotation(-.55, 4, "Y")
+            for p in q: p.co = M_ @ p.co
+            x += .52
+    return b.mesh("tally", [mat("stone_warm"), mat("char")])
+
+
+def seedling():
+    b = Build(3); b.tube([(0, 0, -.02), (.01, 0, .10), (0, .01, .22)], [.008, .007, .004], 0, 7)
+    for i, (z, a, L) in enumerate(((.10, .3, .10), (.13, 3.4, .11), (.18, 1.7, .10), (.20, 4.9, .10), (.22, .9, .075), (.225, 3.9, .07))):
+        c, s = math.cos(a), math.sin(a); q = lambda u, v, w: (c * u - s * v, s * u + c * v, z + w); b.poly([q(0, 0, 0), q(L * .45, L * .27, L * .35), q(L, 0, L * .30), q(L * .45, -L * .27, L * .35), q(L * .45, 0, L * .27)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], 1, True)
+    return b.mesh("seedling", [mat("leaf"), mat("leaf_warm")])
+
+
+def soil():
+    b = Build(5); r = b.rng; b.ico((0, 0, -.03), .34, 0, 5, (1.1, 1, .28), .16, 7)
+    for i in range(130): a = r.uniform(0, 6.283); d = .5 * math.sqrt(r.random()); b.ico((math.cos(a) * d, math.sin(a) * d, max(0, .065 - .22 * d)), r.uniform(.008, .024), 0, 1, (1, 1, .8), .3, seed=i)
+    return b.mesh("soil", [mat("#3a2817")])
+
+
+def sailboat(seed=0):
+    b = Build(seed); n = 13; L = []
+    for i in range(n):
+        t = i / (n - 1) * 2 - 1; w = .85 * (1 - abs(t) ** 2.6); z = .55 * abs(t) ** 2.4; L.append([(t * 3.6, -w, .75 + z), (t * 3.4, -w * .72, .1 + z), (t * 3.2, 0, z - .12), (t * 3.4, w * .72, .1 + z), (t * 3.6, w, .75 + z)])
+    b.poly([p for s in L for p in s], [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for i in range(n - 1) for j in range(4)], 0, True); b.box((0, 0, .5), (4.6, 1.2, .06), 1); b.tube([(.2, 0, .3), (.2, 0, 5.2)], [.08, .05], 1, 8); b.tube([(.2, -1.75, 4.6), (.2, 1.75, 4.6)], [.045] * 2, 1, 6)
+    m = 9; P = [(.2 + .55 * math.sin(math.pi * v / (m - 1)) * math.sin(math.pi * (u + .6) / (m + .2)), (u / (m - 1) - .5) * (3.3 - .5 * v / (m - 1)), 4.55 - 3.3 * v / (m - 1)) for v in range(m) for u in range(m)]
+    b.poly(P, [(v * m + u, v * m + u + 1, (v + 1) * m + u + 1, (v + 1) * m + u) for v in range(m - 1) for u in range(m - 1)], 2, True); return b.mesh("sailboat", [mat("timber"), mat("timber_dark"), mat(["cloth", "#b5532f", "#d9a566"][seed % 3])])
+
+
+def raft():
+    b = Build(2); r = b.rng
+    for i in range(9): y = (i - 4) * .27; q = r.uniform(1.9, 2.15); b.tube([(-q, y, .12), (q, y, .12)], [.135, .125], 0, 9)
+    for x in (-1.3, 0, 1.3): b.tube([(x, -1.2, .27), (x, 1.2, .27)], [.05] * 2, 1, 6)
+    return b.mesh("raft", [mat("bark_pale"), mat("rope")])
+
+
+def blade():
+    b = Build(1); b.poly([(-.035, 0, 0), (0, -.008, 0), (.035, 0, 0), (0, .008, 0), (-.03, 0, .62), (0, -.007, .62), (.03, 0, .62), (0, .007, .62), (0, 0, .80)], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 8), (5, 6, 8), (6, 7, 8), (7, 4, 8)], 0); b.box((0, 0, -.01), (.16, .035, .03), 1); b.tube([(0, 0, -.16), (0, 0, 0)], [.018, .018], 1, 8); return b.mesh("blade", [glow("hotiron", "ff6a1a", 2.2), mat("timber_dark")])
+
+
+def anvil():
+    b = Build(1); b.tube([(0, 0, -.1), (0, 0, .55)], [.30, .27], 0, 14); b.box((0, 0, .66), (.62, .26, .22), 1); return b.mesh("anvil", [mat("bark"), mat("#4a4a4e")])

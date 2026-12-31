@@ -3,6 +3,7 @@ import math, os, time
 from pathlib import Path
 import bpy, bmesh
 import numpy as np
+from PIL import Image
 from mathutils import Vector, noise
 
 UP = Vector((0, 0, 1))
@@ -282,10 +283,10 @@ def render_frames(out: Path, frames, update, budget_s=None):
     """Resumable: finished frames are skipped, partial files never count."""
     out = Path(out); out.mkdir(parents=True, exist_ok=True); s = bpy.context.scene; t0 = time.time()
     for f in frames:
-        dst = out / f"{f:05d}.png"
-        if dst.exists(): continue
+        dst = out / f"{f:05d}.jpg"           # visually lossless 4:4:4; a long episode as PNG would not fit on a CI disk
+        if dst.exists() or dst.with_suffix(".png").exists(): continue
         if budget_s and time.time() - t0 > budget_s: return False
         s.frame_current = f; s.cycles.seed = 7; update(f)
         s.render.filepath = str(out / f"tmp_{os.getpid()}.png")
-        bpy.ops.render.render(write_still=True); os.replace(s.render.filepath, dst)
+        bpy.ops.render.render(write_still=True); Image.open(s.render.filepath).convert("RGB").save(tmp := s.render.filepath[:-4] + ".jpg", quality=96, subsampling=0); os.replace(tmp, dst); os.remove(s.render.filepath)
     return True
