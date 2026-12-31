@@ -8,8 +8,8 @@ API kanal adını, kullanıcı adını ve profil resmini değiştiremiyor. Bu ad
 3. **Kanal doğrulama:** youtube.com/verify adresinde telefon numaranla doğrula. Özel kapak ve 15 dakikadan uzun video için gerekir.
 4. **Ülke:** gerçek ikamet ülken. Ödeme ve kimlik bilgilerin de gerçek olmalı.
 
-## 2. YouTube bağlantısı kurulunca kodun yapacağı
-`python -m brand.src.youtube_setup --apply`: banner, açıklama, anahtar kelimeler, dil, filigran ve 6 oynatma listesi. Bağlı kanalın adı Othercosm değilse hiçbir şeye dokunmaz. Gereken üç GitHub gizli anahtarı: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Anahtarları sohbete yapıştırma.
+## 2. Yayın elle yapılıyor
+Kanal sahibi videoları kendisi yükler ve planlar. Her bölüm için hazır paket teslim edilir: video, altyazı, kapak, başlık, açıklama ve etiketler. Banner, filigran, anahtar kelimeler ve oynatma listeleri de Studio'dan elle eklenir; metinleri `channel.json` içinde. YouTube bağlantısı ve gizli anahtar gerekmez. `youtube_setup.py`, `upload.py` ve `channel.yml` bu yüzden kullanılmıyor; kendiliğinden çalışmazlar.
 
 ## 3. Studio'da elle bakılacak ayarlar
 | Ayar | Değer |
