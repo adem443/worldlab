@@ -1,0 +1,1244 @@
+{
+ "note": "Titles and angles are questions, never results. Scripts are written only after the simulation has run.",
+ "next_review_at": 5,
+ "reviews": [],
+ "episodes": [
+  {
+   "no": 1,
+   "order": 1,
+   "slug": "pilot_island",
+   "category": "civilization",
+   "title": "I Gave 100 Humans an Island With Unlimited Food and Simulated 1,000 Years",
+   "question": "If nobody can starve, what do people run out of first?",
+   "rule_change": "Hunger is switched off; wood, space, disease and conflict stay limited.",
+   "control": "Same 16 islands with limited food",
+   "measures": "population, forest cover, wars, epidemics, inventions",
+   "themes": [
+    "scarcity",
+    "war",
+    "environment"
+   ],
+   "engine": "civ",
+   "status": "preparing",
+   "youtube_id": null,
+   "history": [
+    [
+     "2026-12-31T14:22:26Z",
+     "full",
+     "preparing"
+    ]
+   ],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "preparing",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Why would people who are never hungry fight?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "How many of the first 100 left a trace after 1,000 years?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "order": 2,
+   "slug": "no_war",
+   "category": "civilization",
+   "title": "I Removed War From Human Nature and Simulated 1,000 Years",
+   "question": "Does a world without war end up bigger, or just crowded?",
+   "rule_change": "The conflict mechanism is off; everything else matches episode 1.",
+   "control": "Episode 1 worlds, same seeds",
+   "measures": "population, disease deaths, forest, inventions",
+   "themes": [
+    "war",
+    "disease"
+   ],
+   "engine": "civ",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Same island, same people, no war: which one is bigger?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "What kills people when nobody fights?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "order": 3,
+   "slug": "two_islands",
+   "category": "civilization",
+   "title": "I Gave Two Islands Identical People. Only One Had Forests.",
+   "question": "How much of a civilization is people, and how much is land?",
+   "rule_change": "Cloned founders on two islands that differ only in tree cover.",
+   "control": "The clone island",
+   "measures": "years to first village split, inventions, survival",
+   "themes": [
+    "scarcity",
+    "environment"
+   ],
+   "engine": "civ",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Two copies of the same person, two islands",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Can a civilization grow without wood?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "order": 4,
+   "slug": "perfect_memory",
+   "category": "civilization",
+   "title": "I Simulated a Civilization That Never Forgets Anything",
+   "question": "Is progress limited by ideas, or by losing them?",
+   "rule_change": "Knowledge can never be lost when its last teacher dies.",
+   "control": "Same seeds with normal forgetting, and with fast forgetting",
+   "measures": "inventions over time, inventions lost and re-invented",
+   "themes": [
+    "knowledge"
+   ],
+   "engine": "civ",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "What happens when the last teacher dies?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "The invention that kept disappearing",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "order": 5,
+   "slug": "last_humans",
+   "category": "civilization",
+   "title": "How Few Humans Could Restart Civilization?",
+   "question": "What is the smallest founding group that still survives?",
+   "rule_change": "Founding group size varies from 2 to 200, many runs each.",
+   "control": "The 200-founder runs",
+   "measures": "survival rate, inbreeding, inventions",
+   "themes": [
+    "survival",
+    "genetics"
+   ],
+   "engine": "civ",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Two people, one island, 1,000 years",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "The group size where luck stops mattering",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "order": 6,
+   "slug": "plague_clock",
+   "category": "civilization",
+   "title": "I Released a Plague Every 50 Years for 1,000 Years",
+   "question": "Do repeated plagues break a civilization or train it?",
+   "rule_change": "An outbreak is seeded on a fixed 50-year clock.",
+   "control": "Same seeds with natural outbreaks only",
+   "measures": "deaths per wave, medicine and sanitation, recovery time",
+   "themes": [
+    "disease",
+    "knowledge"
+   ],
+   "engine": "civ",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Plague number one against plague number twenty",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "The invention that arrives after the funerals",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "order": 7,
+   "slug": "no_elders",
+   "category": "civilization",
+   "title": "I Simulated a World Where Nobody Lives Past 40",
+   "question": "What do old people actually do for a civilization?",
+   "rule_change": "Everyone dies by 40; births and food are unchanged.",
+   "control": "Same seeds with normal ageing",
+   "measures": "knowledge kept, population, conflict",
+   "themes": [
+    "knowledge",
+    "survival"
+   ],
+   "engine": "civ",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "A world with no grandparents",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Who teaches when everyone is young?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "order": 8,
+   "slug": "closed_city",
+   "category": "civilization",
+   "title": "I Built One City That Refused All Contact for 1,000 Years",
+   "question": "Is isolation safer, or just slower?",
+   "rule_change": "One settlement blocks trade, migration and visitors.",
+   "control": "The same settlement with open borders",
+   "measures": "plague deaths, inventions, population against neighbours",
+   "themes": [
+    "isolation",
+    "disease",
+    "knowledge"
+   ],
+   "engine": "civ",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "The city that closed its gates before the plague",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "What does a sealed city miss?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "order": 9,
+   "slug": "three_rulers",
+   "category": "civilization",
+   "title": "One King, One Council, or Nobody: I Ran All Three for 1,000 Years",
+   "question": "Does the way decisions are made change who survives?",
+   "rule_change": "Three rule systems on cloned islands: single leader, council, no authority.",
+   "control": "The no-authority clone",
+   "measures": "wars, resource use, inequality, recovery after shocks",
+   "themes": [
+    "politics",
+    "war"
+   ],
+   "engine": "civ",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "The same crisis under a king, a council and nobody",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "What does one bad king cost?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "order": 10,
+   "slug": "volcano",
+   "category": "civilization",
+   "title": "I Put a Civilization on an Active Volcano",
+   "question": "Do people leave danger, or learn to live with it?",
+   "rule_change": "Fertile volcanic soil with random deadly eruptions.",
+   "control": "The same island with a dead volcano",
+   "measures": "settlement distance, deaths, return time after eruptions",
+   "themes": [
+    "disaster",
+    "environment"
+   ],
+   "engine": "civ",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "They know it erupts. Do they move back?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "The richest soil on the deadliest mountain",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "order": 11,
+   "slug": "first_hunger",
+   "category": "evolution",
+   "title": "I Gave 1,000 Digital Cells One Goal: Eat",
+   "question": "What appears first when eating is the only rule?",
+   "rule_change": "Mutating cells with movement, size and sensing genes; no designed species.",
+   "control": "Same world without mutation",
+   "measures": "trait change, number of lineages, food use",
+   "themes": [
+    "origin",
+    "adaptation"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "1,000 identical cells. How long until they are strangers?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "One cell's family tree",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 12,
+   "order": 12,
+   "slug": "first_predator",
+   "category": "evolution",
+   "title": "I Added One Predator to a World That Had Never Known Fear",
+   "question": "How does life change after the first hunter?",
+   "rule_change": "One lineage gains the ability to eat others.",
+   "control": "The same world without the predator",
+   "measures": "speed, armour, group size, extinctions",
+   "themes": [
+    "predation",
+    "adaptation"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "The first hunt",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Run, hide or grow armour?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 13,
+   "order": 13,
+   "slug": "dark_ocean",
+   "category": "evolution",
+   "title": "I Evolved Life in Total Darkness",
+   "question": "When eyes are useless, what replaces them?",
+   "rule_change": "No light; vision costs energy and gives nothing, other senses are available.",
+   "control": "The same ocean with light",
+   "measures": "senses kept and lost, hunting success",
+   "themes": [
+    "senses",
+    "adaptation"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "What happens to eyes nobody uses?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "A hunt in complete darkness",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 14,
+   "order": 14,
+   "slug": "island_giants",
+   "category": "evolution",
+   "title": "I Put the Same Animal on 50 Islands",
+   "question": "Do small islands make giants or dwarfs?",
+   "rule_change": "One ancestor, 50 islands of different size and food supply.",
+   "control": "A mainland population",
+   "measures": "body size, survival, divergence between islands",
+   "themes": [
+    "isolation",
+    "adaptation"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Same animal, 50 islands: spot the relatives",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "The smallest island",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 15,
+   "order": 15,
+   "slug": "selfish_gene",
+   "category": "evolution",
+   "title": "I Mixed Helpers and Cheaters and Let Evolution Decide",
+   "question": "Can kindness survive when cheating pays?",
+   "rule_change": "Sharing is a heritable gene with a real cost.",
+   "control": "Populations with no contact between groups",
+   "measures": "share of helpers, group survival",
+   "themes": [
+    "cooperation"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "One cheater in a village of helpers",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "When does helping pay?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 16,
+   "order": 16,
+   "slug": "parasite",
+   "category": "evolution",
+   "title": "I Let a Parasite Evolve Alongside Its Host",
+   "question": "Does a parasite evolve to kill, or to stay?",
+   "rule_change": "Host and parasite both mutate and depend on each other.",
+   "control": "The host evolving alone",
+   "measures": "deadliness, resistance, population swings",
+   "themes": [
+    "disease",
+    "predation"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Why would a parasite spare its host?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "An arms race in 60 seconds",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 17,
+   "order": 17,
+   "slug": "ice_age",
+   "category": "evolution",
+   "title": "I Froze a Living World 20 Times",
+   "question": "Which matters more: how cold it gets, or how fast?",
+   "rule_change": "The same cooling delivered slowly or suddenly.",
+   "control": "A stable climate",
+   "measures": "extinctions, trait change, recovery time",
+   "themes": [
+    "climate",
+    "extinction"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Same ice age, two speeds",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Who is still here after winter 20?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 18,
+   "order": 18,
+   "slug": "no_ageing",
+   "category": "evolution",
+   "title": "I Simulated Animals That Never Grow Old",
+   "question": "If ageing is optional, does evolution keep it?",
+   "rule_change": "Ageing is a heritable trait that can switch off.",
+   "control": "Populations with fixed ageing",
+   "measures": "share of ageless animals, adaptation speed",
+   "themes": [
+    "genetics",
+    "adaptation"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Immortal parents against mortal children",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Would evolution choose to die?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 19,
+   "order": 19,
+   "slug": "five_extinctions",
+   "category": "evolution",
+   "title": "I Wiped Out 95% of Life. Five Times.",
+   "question": "Does life rebuild the same way after every disaster?",
+   "rule_change": "Five mass extinctions with different causes at random survivors.",
+   "control": "The same world without extinctions",
+   "measures": "recovery time, body plans that return",
+   "themes": [
+    "extinction",
+    "disaster"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "What does the last 5% become?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Rewind evolution: same result?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 20,
+   "order": 20,
+   "slug": "costly_brains",
+   "category": "evolution",
+   "title": "I Let Creatures Grow Bigger Brains. There Was a Price.",
+   "question": "When is being smart worth the energy?",
+   "rule_change": "Tiny neural-network brains can grow, and every neuron costs food.",
+   "control": "Creatures with fixed brains",
+   "measures": "brain size, food found, survival in rich and poor worlds",
+   "themes": [
+    "intelligence",
+    "adaptation"
+   ],
+   "engine": "evo",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Smart and hungry, or simple and full?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Watch a brain with 10 neurons solve a maze",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 21,
+   "order": 21,
+   "slug": "low_gravity",
+   "category": "worlds",
+   "title": "I Rebuilt Civilization on a Planet With a Third of Our Gravity",
+   "question": "What do cities look like when weight barely matters?",
+   "rule_change": "Low gravity changes building, carrying, storms and bodies.",
+   "control": "The same map with Earth gravity",
+   "measures": "city height, trade range, survival",
+   "themes": [
+    "planet",
+    "technology"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "How tall can a house get?",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "A storm in low gravity",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 22,
+   "order": 22,
+   "slug": "eternal_day",
+   "category": "worlds",
+   "title": "I Simulated a Planet Where the Sun Never Moves",
+   "question": "Can a civilization live on the line between fire and ice?",
+   "rule_change": "A tidally locked world with one permanent twilight ring.",
+   "control": "The same planet with days",
+   "measures": "settled area, trade, conflict over the ring",
+   "themes": [
+    "planet",
+    "climate"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "One side burns, one side freezes",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "A city that has never seen night",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 23,
+   "order": 23,
+   "slug": "no_land",
+   "category": "worlds",
+   "title": "I Gave Humans a Planet With No Land",
+   "question": "What does a civilization become if it can never stop floating?",
+   "rule_change": "No islands: floating settlements, currents and storms.",
+   "control": "An archipelago planet",
+   "measures": "raft size, survival, knowledge kept",
+   "themes": [
+    "planet",
+    "survival"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "The first house on an endless ocean",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "What do you build with when there is no wood?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 24,
+   "order": 24,
+   "slug": "long_winter",
+   "category": "worlds",
+   "title": "I Simulated a World Where Winter Lasts 100 Years",
+   "question": "Can people plan for a winter nobody alive has seen?",
+   "rule_change": "An orbit with 100-year seasons.",
+   "control": "The same world with one-year seasons",
+   "measures": "stores, survival, knowledge kept between winters",
+   "themes": [
+    "climate",
+    "knowledge"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Your grandmother's warning",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "The last harvest before a 100-year winter",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 25,
+   "order": 25,
+   "slug": "two_suns",
+   "category": "worlds",
+   "title": "I Put a Civilization Under Two Suns",
+   "question": "What happens when the climate has no pattern?",
+   "rule_change": "Two suns create irregular heat and cold.",
+   "control": "The same planet with one sun",
+   "measures": "farming success, migration, calendars",
+   "themes": [
+    "planet",
+    "climate"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "A day with no night, then a year with no summer",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Can you farm without seasons?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 26,
+   "order": 26,
+   "slug": "mars_colony",
+   "category": "worlds",
+   "title": "I Left 200 People on Mars and Cut Contact With Earth",
+   "question": "What fails first: machines, supplies or people?",
+   "rule_change": "A closed colony with real limits on spare parts, air and food.",
+   "control": "The same colony with resupply",
+   "measures": "system failures, population, repair skills",
+   "themes": [
+    "space",
+    "scarcity"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "The part nobody can make on Mars",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Day one without Earth",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 27,
+   "order": 27,
+   "slug": "generation_ship",
+   "category": "worlds",
+   "title": "I Locked 1,000 People in a Starship for 500 Years",
+   "question": "Do the great-grandchildren still want to arrive?",
+   "rule_change": "A closed ship; goals and skills pass between generations imperfectly.",
+   "control": "Ships with different crew sizes",
+   "measures": "skills kept, genetics, unrest, arrival",
+   "themes": [
+    "space",
+    "knowledge",
+    "genetics"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "Born on the ship, dead before arrival",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "The job nobody remembers how to do",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 28,
+   "order": 28,
+   "slug": "rising_sea",
+   "category": "worlds",
+   "title": "I Raised the Ocean Every Year for 300 Years",
+   "question": "Where does everyone go when the coast keeps moving?",
+   "rule_change": "Sea level rises steadily under a populated world.",
+   "control": "The same world with a stable sea",
+   "measures": "migration, conflict, cities lost and moved",
+   "themes": [
+    "climate",
+    "migration"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "One coastal city, 300 years of water",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "The last street above water",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 29,
+   "order": 29,
+   "slug": "robot_workers",
+   "category": "worlds",
+   "title": "I Gave a City Unlimited Robot Workers",
+   "question": "If nobody has to work, what is still scarce?",
+   "rule_change": "Labour becomes free; land, energy and status do not.",
+   "control": "The same city with human labour only",
+   "measures": "prices, inequality, skills, population",
+   "themes": [
+    "technology",
+    "scarcity"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "The first day nobody has to work",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "What costs more when work is free?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  },
+  {
+   "no": 30,
+   "order": 30,
+   "slug": "last_city",
+   "category": "worlds",
+   "title": "I Simulated the Last City on a Dying Planet",
+   "question": "What does a city give up first in order to survive?",
+   "rule_change": "Every resource falls a little each year and there is nowhere else to go.",
+   "control": "The same city with a planned early shutdown of districts",
+   "measures": "population, districts closed, survival time",
+   "themes": [
+    "survival",
+    "scarcity"
+   ],
+   "engine": "world",
+   "status": "planned",
+   "youtube_id": null,
+   "history": [],
+   "cuts": [
+    {
+     "id": "full",
+     "kind": "long",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short1",
+     "kind": "short",
+     "angle": "The last light in the last city",
+     "status": "planned",
+     "youtube_id": null
+    },
+    {
+     "id": "short2",
+     "kind": "short",
+     "angle": "Which district would you switch off first?",
+     "status": "planned",
+     "youtube_id": null
+    }
+   ]
+  }
+ ]
+}

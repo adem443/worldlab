@@ -1,0 +1,572 @@
+{
+ "title": "I Gave 100 Humans an Island With Unlimited Food and Simulated 1,000 Years",
+ "voice": "am_michael",
+ "speed": 0.98,
+ "fps": 30,
+ "tail": 2.0,
+ "claims": [
+  "founders == 100",
+  "children0 == 24",
+  "pop[10] == 138",
+  "pop[50] == 166",
+  "tech['ceramics'] == 37 and tech_need['ceramics'] == 'play' and min(tech.values()) == 37",
+  "forest[100] > .97",
+  "first_founding['year'] == 109 and first_founding['settlers'] == 43",
+  "villages[110] == 3 and villages[200] == 7",
+  "war_years[0] == 219 and war_dead == 3 and war_years[1] == 220",
+  "war_years[2] - war_years[1] == 164",
+  "villages[300] == 17 and 1250 < pop[300] < 1300",
+  "tech['masonry'] < 300 and tech['rafts'] < 300",
+  "storms[390] == 57",
+  "last_founding == 517 and founded_total == 33",
+  "plague_years[451][0] == 634 and plague_years[451][2] == 27",
+  "518 in plague_years and 580 in plague_years",
+  "0.2 < plague_years[646][0] / plague_years[646][1] < .22",
+  "tech['sewers'] == 529 and tech_need['sewers'] == 'disease'",
+  "sum(400 <= y < 500 for y in war_years) == 7 and sum(500 <= y < 600 for y in war_years) == 32",
+  "forest_low_year == 674 and .2 < forest_min < .205 and 14400 < pop[674] < 14900",
+  "tech['replant'] == 708",
+  "forest[800] / forest_min > 1.9 and 21000 <= pop[800] < 21500 and pop[800] == max(pop[:801])",
+  "'writing' not in tech and 'tally' in tech",
+  "wars == 131 and 7000 < wars_dead < 7500",
+  "plagues == 11 and 18000 < plagues_dead < 19000 and plague_year == 906",
+  "tech['iron'] == 986",
+  "final_pop == 23453 and villages[1000] == 33 and generations == 49",
+  "founder_lines == 65 and founder_lines_100 == 65",
+  "world_final[0] < 2500 and 39000 < world_final[-1] < 40000",
+  "world_first_war[0] == 219 and world_first_war[-1] == 551",
+  "islands == 16 and islands_war == 16"
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "pre": 0.35,
+   "post": 0.35,
+   "say": [
+    "One hundred people.",
+    "One island.",
+    "And food that never runs out."
+   ],
+   "chapter": "Cold open",
+   "visual": "reuse teaser s1"
+  },
+  {
+   "id": "s2",
+   "pre": 0.15,
+   "post": 0.35,
+   "say": [
+    "I removed hunger from a simulated world,",
+    "and let it run for a thousand years."
+   ],
+   "chapter": "Cold open",
+   "visual": "reuse teaser s2"
+  },
+  {
+   "id": "s3",
+   "pre": 0.35,
+   "post": 0.45,
+   "say": [
+    "For two centuries, they simply grew.",
+    "One village became seven."
+   ],
+   "chapter": "Cold open",
+   "visual": "reuse teaser s3"
+  },
+  {
+   "id": "s4",
+   "pre": 0.45,
+   "post": 0.75,
+   "say": [
+    "Then, in year two nineteen, two villages went to war.",
+    "Not over food.",
+    "Over wood."
+   ],
+   "chapter": "Cold open",
+   "visual": "reuse teaser s4"
+  },
+  {
+   "id": "s5",
+   "pre": 0.45,
+   "post": 0.8,
+   "say": [
+    "By year five forty-nine,",
+    "three quarters of the forest was gone."
+   ],
+   "chapter": "Cold open",
+   "visual": "reuse teaser s5"
+  },
+  {
+   "id": "s6",
+   "pre": 0.6,
+   "post": 0.7,
+   "say": [
+    "In nine oh six, a single plague",
+    "killed more than four thousand people."
+   ],
+   "chapter": "Cold open",
+   "visual": "reuse teaser s6"
+  },
+  {
+   "id": "s7",
+   "pre": 0.5,
+   "post": 0.3,
+   "say": [
+    "I ran this on sixteen different islands.",
+    "Nobody ever went hungry.",
+    "And war came to every single one."
+   ],
+   "chapter": "Cold open",
+   "visual": "reuse teaser s7"
+  },
+  {
+   "id": "f01",
+   "chapter": "The rules",
+   "visual": "ground beach, day; slow orbit around fruit baskets and fish racks",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Here are the rules.",
+    "Every person in this world is an individual. They age. They fall in love, or at least, they have children. They get sick. And they die.",
+    "But nobody in this world can starve. Food is infinite. I switched hunger off completely."
+   ]
+  },
+  {
+   "id": "f02",
+   "chapter": "The rules",
+   "visual": "macro: axe in a stump, stacked logs, clear stream",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Everything else is still limited.",
+    "Wood runs out. Space runs out. Disease spreads. And neighbors can lose patience with each other.",
+    "I chose those rules. I did not choose what happens next."
+   ]
+  },
+  {
+   "id": "f03",
+   "chapter": "The first village",
+   "visual": "ground beach, morning; children running past huts",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Of the first hundred people, twenty-four are children.",
+    "They land on the southwest coast, beside a river, and build a single village."
+   ]
+  },
+  {
+   "id": "f04",
+   "chapter": "The first village",
+   "visual": "time-lapse of one village, seasons and day/night passing",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Ten years in, there are a hundred and thirty-eight of them.",
+    "You might expect a population explosion. Free food. No predators. An empty island.",
+    "It doesn't come. By year fifty, there are only a hundred and sixty-six."
+   ]
+  },
+  {
+   "id": "f05",
+   "chapter": "The first village",
+   "visual": "quiet dusk, elders at a fire, burial mounds on a hill",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Because food was never the only thing keeping people alive.",
+    "Babies still die. Fevers still spread. Old age still comes for everyone."
+   ]
+  },
+  {
+   "id": "f06",
+   "chapter": "The first village",
+   "visual": "potter at a kiln, rows of pots drying",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "In year thirty-seven, someone makes the first invention in this world's history.",
+    "It isn't a weapon. It isn't a tool for farming. Nobody needs farming.",
+    "It's pottery. And they made it, as far as the model can tell, because they had time to play."
+   ]
+  },
+  {
+   "id": "f07",
+   "chapter": "The hidden shortage",
+   "visual": "tree falls; the clearing around the village grows ring by ring",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "But look at the edge of the village.",
+    "Every house needs wood. Every fire needs wood. And people only walk so far to get it."
+   ]
+  },
+  {
+   "id": "f08",
+   "chapter": "The hidden shortage",
+   "visual": "aerial over village zero, bare circle inside untouched forest",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "By year one hundred, more than ninety-seven percent of the island's forest is still standing.",
+    "But around this one village, the trees are gone.",
+    "They are surrounded by plenty, and running out."
+   ]
+  },
+  {
+   "id": "f09",
+   "chapter": "Leaving home",
+   "visual": "line of forty-three walkers with baskets on a ridge at sunrise",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "So in year one hundred and nine, forty-three people pack up and leave.",
+    "It is the first migration in their history. The very next year, another group follows."
+   ]
+  },
+  {
+   "id": "f10",
+   "chapter": "Leaving home",
+   "visual": "map-like aerial, new villages lighting up one after another",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "One village becomes three. Then five. Then seven.",
+    "Each one starts the same way. Fresh forest. Fresh water. A new beginning.",
+    "And each one starts cutting."
+   ]
+  },
+  {
+   "id": "f11",
+   "chapter": "The first war",
+   "visual": "dusk, two villages on facing hills, smoke rising",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "By year two hundred and nineteen, village number five has almost no wood left within reach.",
+    "It has forty-one people. Its neighbor has eighty-four.",
+    "And one night, they fight."
+   ]
+  },
+  {
+   "id": "f12",
+   "chapter": "The first war",
+   "visual": "torches crossing the stump field, seen from far above",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Three people die.",
+    "That's all. Three. In a world where nobody has ever missed a meal.",
+    "The next year, it happens again. Eight more."
+   ]
+  },
+  {
+   "id": "f13",
+   "chapter": "The long peace",
+   "visual": "morning mist over the stump field, grass returning",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "And then, something I did not expect.",
+    "Silence. For one hundred and sixty-four years, nobody fights at all."
+   ]
+  },
+  {
+   "id": "f14",
+   "chapter": "The long peace",
+   "visual": "boats leaving a small harbour, first sails of hide",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Not because they learned peace. Because they could still leave.",
+    "As long as there was an empty valley somewhere, an angry village could simply become two calm ones."
+   ]
+  },
+  {
+   "id": "f15",
+   "chapter": "The long peace",
+   "visual": "stonemasons raising the first stone house",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "They learn to build in stone. They build rafts.",
+    "By year three hundred, there are seventeen villages, and nearly thirteen hundred people."
+   ]
+  },
+  {
+   "id": "f16",
+   "chapter": "The long peace",
+   "visual": "storm surge hits coastal huts; rain, wind, bending palms",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "The island hits back, now and then. In year three hundred and ninety, a storm tears along the coast and kills fifty-seven.",
+    "But the villages rebuild. And they keep spreading."
+   ]
+  },
+  {
+   "id": "f17",
+   "chapter": "A full island",
+   "visual": "aerial, last green valley being settled",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Until they run out of island.",
+    "In year five hundred and seventeen, the thirty-third village is founded. It is the last one. There will never be another."
+   ]
+  },
+  {
+   "id": "f18",
+   "chapter": "A full island",
+   "visual": "fast cuts: axes, carts, bare hills",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "From that moment, every shortage has nowhere to go.",
+    "The forest drops below half. Then below a third. Wildfires take whole hillsides in a single season."
+   ]
+  },
+  {
+   "id": "f19",
+   "chapter": "The bad centuries",
+   "visual": "crowded village lane, laundry, smoke, animals, close bodies",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "And now, there are enough people, living close enough together, for something new.",
+    "In year four fifty-one, the first great epidemic arrives. Twenty-seven villages. Six hundred and thirty-four dead."
+   ]
+  },
+  {
+   "id": "f20",
+   "chapter": "The bad centuries",
+   "visual": "night lane, doors marked, one lantern moving",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Then another, in five eighteen. Another, in five eighty.",
+    "In year six forty-six, a single outbreak kills one in every five people alive."
+   ]
+  },
+  {
+   "id": "f21",
+   "chapter": "The bad centuries",
+   "visual": "healer grinding herbs; covered well; trench being dug",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "So they fight back the only way they can.",
+    "Herbal medicine. Covered wells. And in year five twenty-nine, something remarkable: sewers.",
+    "None of it came from genius falling out of the sky. Each one appeared where people were suffering."
+   ]
+  },
+  {
+   "id": "f22",
+   "chapter": "The bad centuries",
+   "visual": "two palisaded towns, embers drifting between them",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "But the wars are back, too.",
+    "Seven of them in the fifth century of the experiment's count. Thirty-two in the next.",
+    "They are no longer fights between dozens. They are fights between hundreds."
+   ]
+  },
+  {
+   "id": "f23",
+   "chapter": "The bottom",
+   "visual": "the barest aerial: brown hills, last forest on the mountain",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Year six hundred and seventy-four.",
+    "Fourteen and a half thousand people. And one fifth of the forest."
+   ]
+  },
+  {
+   "id": "f24",
+   "chapter": "The bottom",
+   "visual": "single old tree on a ridge, wind",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "This is the lowest point the island ever reaches.",
+    "If you had stopped the simulation here, you would call it a story about collapse."
+   ]
+  },
+  {
+   "id": "f25",
+   "chapter": "The turn",
+   "visual": "hands pressing a seedling into dark soil, extreme close-up",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "But you would have stopped thirty-four years too early.",
+    "Because in year seven hundred and eight, in one crowded village, someone does something no one has done in seven centuries.",
+    "They plant a tree."
+   ]
+  },
+  {
+   "id": "f26",
+   "chapter": "The turn",
+   "visual": "time-lapse, green spreading back from village to village",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "The idea travels. Village to village, trader to trader.",
+    "And slowly, the island turns green again. By year eight hundred, the forest has almost doubled.",
+    "With more people living on it than ever before."
+   ]
+  },
+  {
+   "id": "f27",
+   "chapter": "The turn",
+   "visual": "harbour town at golden hour, sails, market",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Twenty-one thousand of them. Stone houses. Sailing boats. Councils that settle arguments before they become funerals."
+   ]
+  },
+  {
+   "id": "f28",
+   "chapter": "What never came",
+   "visual": "empty desk by a window, tally marks on a wall",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "And yet, something is missing.",
+    "In a thousand years, these people never invent writing.",
+    "They count. They carve tally marks. But nobody ever writes down a name, a law, or a warning."
+   ]
+  },
+  {
+   "id": "f29",
+   "chapter": "What never came",
+   "visual": "torches carried down the same road, matched to the first war shot",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "So nothing is remembered for long. And the wars never stop.",
+    "By the end, there have been one hundred and thirty-one of them. More than seven thousand dead."
+   ]
+  },
+  {
+   "id": "f30",
+   "chapter": "What never came",
+   "visual": "night city, windows fading, slow",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Disease was worse. Eleven great epidemics. More than eighteen thousand lives.",
+    "The deadliest came in nine oh six, when the island was at its richest."
+   ]
+  },
+  {
+   "id": "f31",
+   "chapter": "The end",
+   "visual": "sunrise, forge glow, first iron blade held up",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "In year nine hundred and eighty-six, they finally discover iron.",
+    "Fourteen years later, I stop the clock."
+   ]
+  },
+  {
+   "id": "f32",
+   "chapter": "The end",
+   "visual": "grand aerial of the finished island, slow full orbit",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Year one thousand.",
+    "Twenty-three thousand, four hundred and fifty-three people. Thirty-three towns. Forty-nine generations."
+   ]
+  },
+  {
+   "id": "f33",
+   "chapter": "The end",
+   "visual": "dissolve from modern square back to the first hundred on the beach",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Of the original hundred, I can find a genetic trace of only sixty-five.",
+    "The other thirty-five vanished from the bloodline within the first century. In a world of endless food, a third of the founders simply left nothing behind."
+   ]
+  },
+  {
+   "id": "f34",
+   "chapter": "Sixteen worlds",
+   "visual": "sixteen small islands on a dark sea, each with its own light",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "But was this just one unlucky island?",
+    "I ran it again. Sixteen islands. Same rules. Different luck."
+   ]
+  },
+  {
+   "id": "f35",
+   "chapter": "Sixteen worlds",
+   "visual": "islands grow at different speeds, counters differ",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "One ended with barely two thousand people. Another, with almost forty thousand.",
+    "On one, the first war came in year two nineteen. On another, it took five hundred and fifty-one years."
+   ]
+  },
+  {
+   "id": "f36",
+   "chapter": "Sixteen worlds",
+   "visual": "all sixteen lit by small red sparks, then calm",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "But it came. On all sixteen."
+   ]
+  },
+  {
+   "id": "f37",
+   "chapter": "The answer",
+   "visual": "ground beach at dusk, empty baskets still full of fruit",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Now, this is a model. I gave these people the ability to fight. A different set of rules could tell a different story.",
+    "But I never told them when. And I never told them why."
+   ]
+  },
+  {
+   "id": "f38",
+   "chapter": "The answer",
+   "visual": "two children, one from each village, sharing fruit by a log pile",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "We tend to think that if everyone had enough to eat, there would be nothing left to fight about.",
+    "These people had enough to eat, every single day, for a thousand years."
+   ]
+  },
+  {
+   "id": "f39",
+   "chapter": "The answer",
+   "visual": "slow pull away from the island into night, one fire left",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "They just found the next thing that wasn't infinite."
+   ]
+  },
+  {
+   "id": "f40",
+   "chapter": "Next",
+   "visual": "dark sea, a second island fades in, frozen",
+   "pre": 0.4,
+   "post": 0.6,
+   "say": [
+    "Next time, I keep the island. I keep the people.",
+    "And I take away the war."
+   ]
+  }
+ ]
+}

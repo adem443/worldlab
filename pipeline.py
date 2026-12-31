@@ -19,7 +19,7 @@ def main():
         from worldlab.sim.engine import Rules, Simulation; from worldlab.sim import ensemble
         rules = Rules(**json.loads((ROOT / "experiments" / a.episode / "rules.json").read_text())); Simulation(rules).run().save(run / "sim"); ensemble.run(rules, range(1, 17), run / "sim/ensemble.json")
     from worldlab.story import facts
-    f, *_ = facts.load(run / "sim"); bad = [c for c in spec["claims"] if not eval(c, {"__builtins__": {}}, f)]
+    f, *_ = facts.load(run / "sim"); bad = [c for c in spec["claims"] if not facts.holds(c, f)]
     if bad: sys.exit(f"script contradicts the simulation: {bad}")
     if todo("voice", "audio/voice.wav", "audio/timeline.json"):
         from worldlab.audio import voice; voice.synth(spec, run / "audio")

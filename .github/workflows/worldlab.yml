@@ -1,5 +1,5 @@
 name: worldlab-video
-# Every night from 23:00 Istanbul: renders the next entry of queue.json.
+# Every night from 23:00 Istanbul: renders the next ready cut in catalog/episodes.json.
 # Result: a DRAFT release holding the mp4. Nothing is uploaded to YouTube.
 on:
   workflow_dispatch:
@@ -28,10 +28,19 @@ jobs:
       shards: ${{ steps.s.outputs.shards }}
     steps:
       - uses: actions/checkout@v4
+      - run: python3 review.py          # re-orders the plan after every 5th published episode
+        if: github.event_name != 'push'
+        env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}" }
+        continue-on-error: true
       - id: g
         run: python3 ci_gate.py
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Record in the catalog
+        if: github.event_name != 'push'
+        run: |
+          [ "${{ steps.g.outputs.go }}" = true ] && python3 catalog_db.py set "${{ steps.g.outputs.episode }}" "${{ steps.g.outputs.cut }}" producing
+          bash ci_save.sh
       - id: s
         run: |
           if [ "$SMOKE" = true ]; then echo 'shards=[0,1]' >> "$GITHUB_OUTPUT"; else echo "shards=[$(seq -s, 0 15)]" >> "$GITHUB_OUTPUT"; fi
@@ -113,3 +122,15 @@ jobs:
         run: |
           python -m worldlab.qc.check "$E" "$C"
           gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "$E / $C @ $(date -u +%Y-%m-%dT%H:%M:%SZ)" --notes "Automatic production. Quality gate passed. Not published to YouTube." "runs/$E/${E}_${C}.mp4" "runs/$E/${E}_${C}.srt"
+
+  record:
+    needs: [gate, finish]
+    if: always() && needs.gate.outputs.go == 'true' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          python3 catalog_db.py set "${{ needs.gate.outputs.episode }}" "${{ needs.gate.outputs.cut }}" "${{ needs.finish.result == 'success' && 'produced' || 'failed' }}"
+          bash ci_save.sh

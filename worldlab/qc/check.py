@@ -14,7 +14,8 @@ def main(ep, cut):
     ok = lambda n, c, d="": R.append((n, bool(c), str(d)))
     from ..story import facts
     f, *_ = facts.load(run / "sim")
-    for c in spec["claims"]: ok(f"claim: {c}", eval(c, {"__builtins__": {}}, f))
+    for c in spec["claims"]: ok(f"claim: {c}", facts.holds(c, f))
+    hook = facts.hook_problems(tl); ok("strong first 30 seconds", not hook, hook)
     j = json.loads(sh("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(mp4)).stdout); v = next(s for s in j["streams"] if s["codec_type"] == "video"); a = next(s for s in j["streams"] if s["codec_type"] == "audio")
     ok("1920x1080", (v["width"], v["height"]) == (1920, 1080), f"{v['width']}x{v['height']}"); ok("30 fps", v["avg_frame_rate"] == "30/1"); ok("A/V length", abs(float(v["duration"]) - float(a["duration"])) < .08, f"{v['duration']} / {a['duration']}")
     e = sh("ffmpeg", "-hide_banner", "-nostats", "-i", str(mp4), "-vf", "blackdetect=d=0.2:pix_th=0.06,freezedetect=n=0.0004:d=0.4", "-af", "ebur128=peak=true", "-f", "null", "-").stderr
