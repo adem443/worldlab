@@ -1,0 +1,37 @@
+name: othercosm-channel
+# Started by hand only. check: proves the login reaches Othercosm. setup: applies brand/channel.json. upload: sends a finished cut as PRIVATE.
+on:
+  workflow_dispatch:
+    inputs:
+      action: { type: choice, options: [check, setup, upload], default: check, description: What to do }
+      episode: { default: pilot_island, description: Episode (upload only) }
+      cut: { default: full, description: Cut (upload only) }
+permissions:
+  contents: write
+concurrency: { group: othercosm-channel, cancel-in-progress: false }
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      A: ${{ inputs.action }}
+      E: ${{ inputs.episode }}
+      C: ${{ inputs.cut }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secrets present?
+        run: |
+          for k in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do [ -n "${!k}" ] || { echo "::error::Secret $k is missing"; X=1; }; done; [ -z "$X" ]
+      - if: inputs.action != 'upload'
+        run: python3 -m brand.src.youtube_setup "$([ "$A" = setup ] && echo --apply || echo --check)"
+      - if: inputs.action == 'upload'
+        run: |
+          mkdir -p "$RUNNER_TEMP/v" && gh release download "worldlab-$E-$C" -D "$RUNNER_TEMP/v"
+          python3 -m brand.src.upload "$E" "$C" "$RUNNER_TEMP/v"
+      - if: always() && inputs.action == 'upload'
+        run: bash ci_save.sh
