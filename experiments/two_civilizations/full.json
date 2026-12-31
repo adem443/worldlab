@@ -1,0 +1,1614 @@
+{
+ "title": "I Simulated Two Civilizations on the Same Island for 1,000 Years",
+ "voice": "am_michael",
+ "speed": 0.97,
+ "fps": 30,
+ "tail": 1.2,
+ "score": "long",
+ "claims": [
+  "mixed_year[.1] == 147",
+  "max(w[1] for w in war_list) == 386 and [w for w in war_list if w[1] == 386] == [(736, 386, False)]",
+  "tech['law'] == 742 and len([w for w in war_list if w[0] > 742]) == 4",
+  "generations == 49",
+  "plagues[1][:2] == (409, 539)",
+  "plagues[6][:2] == (731, 2777)",
+  "forest[600] > .4 and forest[1000] > .4",
+  "storms[987] == 383",
+  "gone_years[0] == 554 and gone_years[-1] == 940",
+  "mixed_all > 0",
+  "0.07 <= language_least < .08",
+  "wars_together == 253 and wars_all == 338",
+  "landings == [100, 100] and km > 7 and km < 7.5",
+  "contact == 8 and trade - contact == 3",
+  "child == 79 and trades[50] == 3 and mixed[50] == 0 and pop[50] == 415",
+  "foundings[0] == (77, 51)",
+  "[y for y, _ in foundings[1:4]] == [87, 119, 132]",
+  "villages[200] == 11",
+  "trust[200] < trust[contact] and trust[200] < .35",
+  "0.3 <= mixed[200] / pop[200] < .32",
+  "forest[266] < .75 and forest[265] >= .75",
+  "war_list[0] == (284, 1, False)",
+  "mixed_year[.5] == 290",
+  "plagues[0][:2] == (336, 176) and plagues[0][3] == 26",
+  "[w[0] for w in war_list[1:4]] == [352, 403, 433] and sum(w[2] for w in war_list if w[0] < 483) == 0",
+  "forest_low_year == 490 and .25 < forest[490] < .26 and forest[475] < .29",
+  "cross_list[0] == (483, 21) and len(cross_list) == 7 and wars == 24",
+  "mixed[483] / pop[483] > .8",
+  "tech['replant'] == 481 and tech['council'] < 600 and tech['sewers'] < 600 and tech['iron'] < 600",
+  "5000 < trades[600] < 5200",
+  "1.75 < trust[600] / .35 < 2",
+  "16000 < pop[600] < 16500 and pop[600] / pop[500] > 2",
+  "plagues[3][0] == 663 and plagues[3][1] == 6798 and plagues[3][3] == 31 and .235 < 6798 / plagues[3][2] < .25",
+  "max(p[1] for p in plagues) == 6798",
+  "tech['writing'] == 699",
+  "580 < a[700] < 610 and 30000 < pop[700] < 31000",
+  "250 < a[800] < 300 and a[900] == 13 and a[930] == 2 and gone_a == 940 and max(a[940:]) == 0",
+  "language[1000] < .53 and max(customs_end) < .58 and min(customs_end) > .47",
+  "3000 <= b[1000] < 3100 and b[1000] / pop[1000] < .1",
+  "41000 < pop[1000] < 42000 and tech['mill'] < 1000 and tech['press'] < 1000 and tech['steam'] < 1000",
+  "[w[0] for w in war_list if w[0] > 790] == [793, 949]",
+  "islands == 16 and islands_gone == 10 and gone_which == [5, 5] and both_gone == 0",
+  "languages_lost == 0",
+  "cross_islands == 15 and child_first == 16",
+  "controls == 16 and half_together[0] >= 39 and half_together[-1] <= 55",
+  "tech['carpentry'] < 266 and tech['ceramics'] < 266 and tech['herbs'] < 266",
+  "storms[65] == 9 and villages[663] == 31 and len(storms) == 14"
+ ],
+ "shots": [
+  {
+   "id": "a01a",
+   "pre": 0.12,
+   "post": 0.3,
+   "say": [
+    "Two peoples land on the same island.",
+    "They have never heard of each other."
+   ],
+   "mood": "tense",
+   "amb": "beach"
+  },
+  {
+   "id": "a01b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "A thousand years later, one of them is gone."
+   ],
+   "mood": "tense",
+   "amb": "night"
+  },
+  {
+   "id": "a01c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Not a single person is left who belongs only to them."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a01d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "But there was no conquest.",
+    "No army did this."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "a01e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "It began with one child, in year seventy-nine."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a02a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "One hundred people land in the north."
+   ],
+   "mood": "calm",
+   "amb": "sea"
+  },
+  {
+   "id": "a02b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "One hundred people land in the south."
+   ],
+   "mood": "calm",
+   "amb": "sea"
+  },
+  {
+   "id": "a02c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Seven kilometers of forest lie between them."
+   ],
+   "mood": "calm",
+   "amb": "wind"
+  },
+  {
+   "id": "a03a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Each side brings its own language.",
+    "Its own food, its own music, its own way to bury the dead."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a03b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "A child can take each of those from either parent."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a03c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And neighbors slowly copy each other."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a04a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "They do not trust strangers.",
+    "Not much, anyway."
+   ],
+   "mood": "tense",
+   "amb": "forest"
+  },
+  {
+   "id": "a04b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Trust can grow when they trade.",
+    "It breaks when they fight."
+   ],
+   "mood": "tense",
+   "amb": "forest"
+  },
+  {
+   "id": "a04c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And anger comes from two things only.",
+    "Crowded land, and missing wood."
+   ],
+   "mood": "tense",
+   "amb": "axes"
+  },
+  {
+   "id": "a04d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Those are my rules.",
+    "What they do with them is up to them."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a05a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "They find each other fast.",
+    "Year eight."
+   ],
+   "mood": "hope",
+   "amb": "walk"
+  },
+  {
+   "id": "a05b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Somebody walks far enough through the trees,",
+    "and sees smoke that isn't theirs."
+   ],
+   "mood": "hope",
+   "amb": "forest"
+  },
+  {
+   "id": "a06a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "You might expect a war.",
+    "Or a friendship."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a06b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "What happens is almost nothing."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a07a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Three years later, they make their first trade.",
+    "Then they mostly go home."
+   ],
+   "mood": "calm",
+   "amb": "beach"
+  },
+  {
+   "id": "a07b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In the first fifty years, they trade three times.",
+    "Three."
+   ],
+   "mood": "calm",
+   "amb": "wind"
+  },
+  {
+   "id": "a07c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "They live a few hours apart on foot,",
+    "and they might as well be on different planets."
+   ],
+   "mood": "calm",
+   "amb": "wind"
+  },
+  {
+   "id": "a08a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Both villages grow.",
+    "By year fifty, there are four hundred and fifteen people on the island."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "a08b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Not one of them has parents from both sides."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "a09a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Then the north begins to feel crowded."
+   ],
+   "mood": "tense",
+   "amb": "axes"
+  },
+  {
+   "id": "a09b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In year seventy-seven, fifty-one people leave the northern village",
+    "and build a new one."
+   ],
+   "mood": "tense",
+   "amb": "walk"
+  },
+  {
+   "id": "a10a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "And two years after that, a child is born."
+   ],
+   "mood": "wonder",
+   "amb": "night"
+  },
+  {
+   "id": "a10b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "One parent from the north. One parent from the south.",
+    "The first in this world's history."
+   ],
+   "mood": "wonder",
+   "amb": "night"
+  },
+  {
+   "id": "a10c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Nobody on this island knows it,",
+    "but that child is the beginning of the end."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a11a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "The south starts to spread too.",
+    "Year eighty-seven. One nineteen. One thirty-two."
+   ],
+   "mood": "hope",
+   "amb": "walk"
+  },
+  {
+   "id": "a11b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "By year two hundred, there are eleven villages.",
+    "The empty forest between the two peoples is disappearing."
+   ],
+   "mood": "hope",
+   "amb": "wind"
+  },
+  {
+   "id": "a11c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "By year one forty-seven, one person in ten",
+    "already has ancestors from both landings."
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "a12a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "And here is the strange part.",
+    "Trust is not rising. It is falling."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a12b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In year two hundred, the average trust between their villages",
+    "is lower than on the day they met."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a12d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In my model, trust drifts toward how alike two villages are.",
+    "And these villages are still very different."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a12c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "But three in every ten people already have family on both sides."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a13a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "They did not become friends, and then families.",
+    "They became families first."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a14a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "The island tests them, too.",
+    "A storm comes in from the sea."
+   ],
+   "mood": "calm",
+   "amb": "fire"
+  },
+  {
+   "id": "a14b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "A wildfire burns through the northern hills."
+   ],
+   "mood": "calm",
+   "amb": "forest"
+  },
+  {
+   "id": "a14c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "They learn carpentry. Pottery. Herbal medicine.",
+    "Each idea walks from village to village."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a15a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "But every new village needs wood.",
+    "And by year two sixty-six, a quarter of the forest is gone."
+   ],
+   "mood": "tense",
+   "amb": "axes"
+  },
+  {
+   "id": "a16a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "In year two hundred and eighty-four, it finally happens.",
+    "The first war."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a16b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "North against south?"
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "a16c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "No.",
+    "Two southern villages. Neighbors. Relatives."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "a16d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "One person dies."
+   ],
+   "mood": "sad",
+   "amb": "morning"
+  },
+  {
+   "id": "a17a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Six years later, the island crosses a line nobody can see."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a17b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "More than half of all people alive are now mixed.",
+    "Part north, part south."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "There was no treaty. No ruler decided it.",
+    "It happened one family at a time."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a18a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Year three thirty-six. The first great epidemic.",
+    "Twenty-six villages. One hundred and seventy-six dead."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a18b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "A disease does not ask which language you speak."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a18c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "It travels along the same paths as the traders and the brides."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a18d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "In year four hundred and nine, it happens again.",
+    "Five hundred and thirty-nine people. Both sides."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a19a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "And the wars go on.",
+    "Three fifty-two. Four oh three. Four thirty-three."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "a19b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Every one of them is fought between villages of the same side."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "a19c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "For almost two centuries after the first war starts,",
+    "I keep waiting for north against south."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a20a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "By the late four hundreds, barely a quarter of the forest is left."
+   ],
+   "mood": "tense",
+   "amb": "axes"
+  },
+  {
+   "id": "a20b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And in year four eighty-three, it comes.",
+    "A northern village and a southern village go to war."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "a20c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Twenty-one people die."
+   ],
+   "mood": "sad",
+   "amb": "morning"
+  },
+  {
+   "id": "a21a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "It took four hundred and eighty-three years.",
+    "And look at who is fighting."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a21b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "By then, more than four in every five people on this island are mixed.",
+    "People are going to war with their own relatives."
+   ],
+   "mood": "sad",
+   "amb": "village"
+  },
+  {
+   "id": "a22a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "There will be six more wars like it.",
+    "Seven in a thousand years."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "a22b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And seventeen wars inside the two sides."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "a22d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The deadliest war of all comes in year seven thirty-six.",
+    "Three hundred and eighty-six dead."
+   ],
+   "mood": "dread",
+   "amb": "fire"
+  },
+  {
+   "id": "a22e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Both villages were on the same side."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a22c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The most dangerous people on this island were never the strangers.",
+    "They were the neighbors."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a23a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Slowly, something else grows.",
+    "They learn to replant the forest."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "a23b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "They form councils. They dig sewers.",
+    "They forge iron."
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "a23c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And trade explodes. Three deals in the first fifty years.",
+    "More than five thousand by year six hundred."
+   ],
+   "mood": "hope",
+   "amb": "harbour"
+  },
+  {
+   "id": "a23d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And in the hills, the green is coming back.",
+    "From a quarter of the original forest, to more than forty percent."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
+  },
+  {
+   "id": "a24a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "Trust is now almost twice what it was on the first day."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
+  },
+  {
+   "id": "a24b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And in just one century, the population more than doubles.",
+    "Sixteen thousand people."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
+  },
+  {
+   "id": "a25a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Then comes year six sixty-three."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a25b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "A single epidemic reaches all thirty-one towns."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a25c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Six thousand, seven hundred and ninety-eight people die.",
+    "Almost one in four."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a25d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "It is the worst year in the history of this world."
+   ],
+   "mood": "sad",
+   "amb": "morning"
+  },
+  {
+   "id": "a25e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And it is not the last.",
+    "In year seven thirty-one, another one takes almost twenty-eight hundred."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a26a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "They bury the dead. They keep building."
+   ],
+   "mood": "hope",
+   "amb": "morning"
+  },
+  {
+   "id": "a26b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In year six ninety-nine, someone invents writing."
+   ],
+   "mood": "hope",
+   "amb": "room"
+  },
+  {
+   "id": "a26c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "For the first time, this island can remember."
+   ],
+   "mood": "hope",
+   "amb": "room"
+  },
+  {
+   "id": "a26d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And in year seven forty-two, something they badly needed.",
+    "Law."
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "a26e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In the two and a half centuries after that,",
+    "there are only four more wars."
+   ],
+   "mood": "hope",
+   "amb": "birds"
+  },
+  {
+   "id": "a27a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "But there is something no one has written down."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a27b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "In year seven hundred, about six hundred people on this island are still purely northern.",
+    "Out of thirty thousand."
+   ],
+   "mood": "sad",
+   "amb": "village"
+  },
+  {
+   "id": "a27c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "A century later, fewer than three hundred."
+   ],
+   "mood": "sad",
+   "amb": "village"
+  },
+  {
+   "id": "a27d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "By year nine hundred, thirteen."
+   ],
+   "mood": "sad",
+   "amb": "village"
+  },
+  {
+   "id": "a28a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "Nobody is hunting them.",
+    "Nobody has pushed them out."
+   ],
+   "mood": "sad",
+   "amb": "beach"
+  },
+  {
+   "id": "a28b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "They are simply marrying the people next door."
+   ],
+   "mood": "sad",
+   "amb": "beach"
+  },
+  {
+   "id": "a28c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "In year nine hundred and thirty, there are two."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a28d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And in year nine hundred and forty, there is no one."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a28e",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The world did not mark it.",
+    "No alarm. No line in the event log."
+   ],
+   "mood": "sad",
+   "amb": "sea"
+  },
+  {
+   "id": "a28f",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "I only found it afterward, in the numbers."
+   ],
+   "mood": "sad",
+   "amb": "sea"
+  },
+  {
+   "id": "a29a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "The northern people landed here with a hundred men, women and children.",
+    "And now they are gone."
+   ],
+   "mood": "sad",
+   "amb": "sea"
+  },
+  {
+   "id": "a30a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "Except, listen."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a30b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Almost half the island still speaks their language."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a30c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Half of the food is theirs.",
+    "Half of the music. Half of the funerals."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a30d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "They did not disappear.",
+    "They became everyone."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
+  },
+  {
+   "id": "a30e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "I tracked eight customs from the first day to the last.",
+    "Language, food, dress, music, burials, houses, names, feasts."
+   ],
+   "mood": "calm",
+   "amb": "crowd"
+  },
+  {
+   "id": "a30f",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "After a thousand years, all eight are still split close to the middle.",
+    "Neither side won a single one."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a31a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "And the south?"
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a31b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "About three thousand people are still purely southern.",
+    "Fewer than one in ten."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a32a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Year one thousand.",
+    "Forty-one thousand people. Mills. Printing presses. Steam."
+   ],
+   "mood": "hope",
+   "amb": "harbour"
+  },
+  {
+   "id": "a32d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Forty-nine generations now stand between them",
+    "and the people who first stepped off those boats."
+   ],
+   "mood": "wonder",
+   "amb": "birds"
+  },
+  {
+   "id": "a32b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And only two wars in the last two hundred and ten years."
+   ],
+   "mood": "hope",
+   "amb": "morning"
+  },
+  {
+   "id": "a32c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "It is not paradise.",
+    "In year nine eighty-seven, one storm still kills three hundred and eighty-three people."
+   ],
+   "mood": "dread",
+   "amb": "storm"
+  },
+  {
+   "id": "a33a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "But maybe this was just one unusual island.",
+    "So I ran it sixteen times."
+   ],
+   "mood": "tense",
+   "amb": "sea"
+  },
+  {
+   "id": "a33b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Different coastlines. Different people. The same rules."
+   ],
+   "mood": "tense",
+   "amb": "sea"
+  },
+  {
+   "id": "a33c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "On ten of the sixteen, one of the two peoples disappears this way."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a33d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Five times it is the first group.",
+    "Five times it is the second."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a33e",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The earliest is gone by year five fifty-four.",
+    "The latest holds on until nine forty."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a33f",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "On the other six islands, both peoples still exist after a thousand years.",
+    "But every one of those islands also has mixed families."
+   ],
+   "mood": "calm",
+   "amb": "sea"
+  },
+  {
+   "id": "a34a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "And their languages?",
+    "Not one of them died. On any island."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a34b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "On the most one-sided island, just seven percent still speak the smaller language.",
+    "But they do speak it."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a35a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "On fifteen islands, the two sides did go to war at least once."
+   ],
+   "mood": "dread",
+   "amb": "sea"
+  },
+  {
+   "id": "a35b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "But on all sixteen, the first shared child came before the first war between them."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a35c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Not one time in sixteen did the strangers fight first,",
+    "and marry later."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a36a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Then I ran one more test.",
+    "The same two peoples, but this time they land together, on one beach."
+   ],
+   "mood": "calm",
+   "amb": "beach"
+  },
+  {
+   "id": "a36b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "On those islands, half the population is mixed within about fifty years.",
+    "On my first island, it took two hundred and ninety."
+   ],
+   "mood": "calm",
+   "amb": "beach"
+  },
+  {
+   "id": "a36c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The distance was doing more than the difference."
+   ],
+   "mood": "calm",
+   "amb": "wind"
+  },
+  {
+   "id": "a36d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And there were fewer wars, too.",
+    "Two hundred and fifty-three across all sixteen islands, instead of three hundred and thirty-eight."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a36e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Fewer. Not zero.",
+    "Because even one people can run out of wood."
+   ],
+   "mood": "calm",
+   "amb": "wind"
+  },
+  {
+   "id": "a37a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Now, this is a model.",
+    "Real peoples have histories, laws, and prejudices that I did not simulate."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a37b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "I let my people marry anyone they lived beside.",
+    "In the real world, that has often been forbidden."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a37c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "So this is not a forecast.",
+    "It is one question, asked very carefully."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a38a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "We usually imagine that a people ends with a last stand.",
+    "A burning city. A final battle."
+   ],
+   "mood": "sad",
+   "amb": "beach"
+  },
+  {
+   "id": "a38b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Here, it ended with a wedding."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a39a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "And somewhere, a child was born",
+    "who could sing both songs."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a40a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Next time, everyone on this island wakes up rich."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a40b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "One million dollars each.",
+    "And I press start."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  }
+ ],
+ "edit": {
+  "accent": [
+   255,
+   196,
+   92
+  ],
+  "transitions": {
+   "a02a": "dissolve",
+   "a03a": "dissolve",
+   "a07a": "dissolve",
+   "a10a": "dissolve",
+   "a13a": "dissolve",
+   "a14a": "dissolve",
+   "a24a": "dissolve",
+   "a28a": "dissolve",
+   "a29a": "dissolve",
+   "a30a": "dissolve",
+   "a34a": "dissolve",
+   "a36a": "dissolve",
+   "a37a": "dissolve",
+   "a38a": "dissolve",
+   "a39a": "dissolve"
+  },
+  "hud": {
+   "a05a": {
+    "years": [
+     0,
+     8
+    ]
+   },
+   "a08a": {
+    "years": [
+     30,
+     50
+    ]
+   },
+   "a09b": {
+    "years": [
+     77,
+     77
+    ]
+   },
+   "a11b": {
+    "years": [
+     150,
+     200
+    ]
+   },
+   "a15a": {
+    "years": [
+     220,
+     266
+    ]
+   },
+   "a16a": {
+    "years": [
+     284,
+     284
+    ]
+   },
+   "a17a": {
+    "years": [
+     285,
+     290
+    ]
+   },
+   "a18a": {
+    "years": [
+     336,
+     336
+    ]
+   },
+   "a20a": {
+    "years": [
+     440,
+     490
+    ]
+   },
+   "a21a": {
+    "years": [
+     483,
+     483
+    ]
+   },
+   "a24b": {
+    "years": [
+     500,
+     600
+    ]
+   },
+   "a25b": {
+    "years": [
+     663,
+     663
+    ]
+   },
+   "a27b": {
+    "years": [
+     700,
+     700
+    ]
+   },
+   "a27c": {
+    "years": [
+     700,
+     800
+    ]
+   },
+   "a27d": {
+    "years": [
+     800,
+     900
+    ]
+   },
+   "a28d": {
+    "years": [
+     931,
+     940
+    ]
+   },
+   "a32a": {
+    "years": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "cards": [
+   {
+    "shot": "a03a",
+    "text": "Computer simulation based on model assumptions",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 30,
+    "w": 650
+   },
+   {
+    "shot": "a27b",
+    "text": "\"PURELY\" = AT LEAST 90% NORTHERN ANCESTRY",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 32,
+    "w": 650
+   },
+   {
+    "shot": "a33a",
+    "text": "16 ISLANDS",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 64,
+    "w": 650
+   },
+   {
+    "shot": "a34a",
+    "text": "LANGUAGES LOST: 0",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 64,
+    "w": 650
+   },
+   {
+    "shot": "a33c",
+    "text": "ONE PEOPLE GONE: 10 OF 16",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 56,
+    "w": 650
+   },
+   {
+    "shot": "a40b",
+    "text": "NEXT: EVERYONE GETS $1 MILLION",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   }
+  ]
+ }
+}

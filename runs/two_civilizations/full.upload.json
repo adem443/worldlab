@@ -1,0 +1,29 @@
+{
+ "snippet": {
+  "title": "I Simulated Two Civilizations on the Same Island for 1,000 Years",
+  "description": "Two peoples land on opposite shores of one island. A thousand years later, one of them is gone, and no army did it.\n\nTHE EXPERIMENT\nTo see what happens when two groups with different languages and customs share limited land: do they trade, fight, or slowly become one people?\n\nCONDITIONS\n• 200 founders: 100 in the north, 100 in the south, 7.2 km apart, simulated person by person for 1,000 years\n• Each side starts with its own language and seven other customs; children take each one from either parent\n• Trust between villages drifts toward how alike they are, rises with trade and falls after war\n• Anger comes only from crowding and missing wood\n• Assumption: people may marry anyone living beside them. In the real world this was often forbidden\n• \"Purely northern\" or \"purely southern\" means at least 90% of a person's ancestry\n• Repeated on 16 islands, and on 16 more where both peoples landed together\n\nCHAPTERS\n0:00 One of them is gone\n0:18 Two landings\n0:40 The rules\n0:57 First contact\n1:34 The first child of both\n1:58 Families before friends\n3:06 The first war\n3:35 The first epidemic\n4:13 North against south\n5:01 Trade and trust\n5:34 The worst year\n5:56 Writing and law\n6:15 The last northerners\n7:00 What survived\n7:58 Sixteen islands\n9:00 What if they landed together?\n9:32 What this does and does not show\n\nAbout this video: this is a computer simulation built on simplified models and the assumptions listed above. It shows what happened in this model. It is not a prediction about real people, places or events. All images are generated from code, and the narration voice is synthetic.\n\nSubscribe to Othercosm for the next world.",
+  "tags": [
+   "civilization simulation",
+   "two civilizations",
+   "world simulation",
+   "agent based model",
+   "simulated society",
+   "what if experiment",
+   "1000 years",
+   "culture",
+   "language",
+   "digital world"
+  ],
+  "categoryId": "28",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
+ },
+ "status": {
+  "privacyStatus": "private",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": false
+ }
+}

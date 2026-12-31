@@ -1,0 +1,1014 @@
+[
+{
+"year": 0,
+"kind": "landing",
+"weight": 1.0,
+"settlement": 0,
+"pop": 100,
+"y": 31,
+"x": 25
+},
+{
+"year": 0,
+"kind": "landing",
+"weight": 1.0,
+"settlement": 1,
+"pop": 100,
+"y": 73,
+"x": 36
+},
+{
+"year": 8,
+"kind": "contact",
+"weight": 1.0,
+"a": 0,
+"b": 1,
+"km": 7.2
+},
+{
+"year": 11,
+"kind": "first_trade",
+"weight": 0.8,
+"a": 0,
+"b": 1
+},
+{
+"year": 65,
+"kind": "storm",
+"weight": 0.199,
+"killed": 9,
+"before": 453
+},
+{
+"year": 68,
+"kind": "wildfire",
+"weight": 0.159,
+"forest_lost": 0.059,
+"y": 36,
+"x": 29,
+"radius": 7.6
+},
+{
+"year": 77,
+"kind": "founding",
+"weight": 0.2,
+"settlement": 2,
+"parent": 0,
+"settlers": 51
+},
+{
+"year": 79,
+"kind": "first_mixed_child",
+"weight": 0.9
+},
+{
+"year": 87,
+"kind": "founding",
+"weight": 0.175,
+"settlement": 3,
+"parent": 1,
+"settlers": 42
+},
+{
+"year": 92,
+"kind": "population",
+"weight": 0.2,
+"pop": 500
+},
+{
+"year": 119,
+"kind": "founding",
+"weight": 0.16,
+"settlement": 4,
+"parent": 1,
+"settlers": 22
+},
+{
+"year": 132,
+"kind": "founding",
+"weight": 0.15,
+"settlement": 5,
+"parent": 0,
+"settlers": 24
+},
+{
+"year": 132,
+"kind": "founding",
+"weight": 0.143,
+"settlement": 6,
+"parent": 1,
+"settlers": 21
+},
+{
+"year": 142,
+"kind": "founding",
+"weight": 0.138,
+"settlement": 7,
+"parent": 1,
+"settlers": 16
+},
+{
+"year": 146,
+"kind": "founding",
+"weight": 0.133,
+"settlement": 8,
+"parent": 1,
+"settlers": 24
+},
+{
+"year": 147,
+"kind": "mixed",
+"weight": 0.6,
+"share": 0.1
+},
+{
+"year": 151,
+"kind": "founding",
+"weight": 0.13,
+"settlement": 9,
+"parent": 2,
+"settlers": 20
+},
+{
+"year": 164,
+"kind": "discovery",
+"weight": 0.167,
+"tech": "carpentry",
+"label": "Carpentry",
+"settlement": 8,
+"need": "timber",
+"pop": 729
+},
+{
+"year": 175,
+"kind": "founding",
+"weight": 0.127,
+"settlement": 10,
+"parent": 1,
+"settlers": 16
+},
+{
+"year": 189,
+"kind": "discovery",
+"weight": 0.177,
+"tech": "ritual",
+"label": "Shared ritual",
+"settlement": 2,
+"need": "conflict",
+"pop": 932
+},
+{
+"year": 199,
+"kind": "population",
+"weight": 0.2,
+"pop": 1000
+},
+{
+"year": 207,
+"kind": "founding",
+"weight": 0.125,
+"settlement": 11,
+"parent": 2,
+"settlers": 24
+},
+{
+"year": 209,
+"kind": "founding",
+"weight": 0.123,
+"settlement": 12,
+"parent": 0,
+"settlers": 17
+},
+{
+"year": 211,
+"kind": "founding",
+"weight": 0.121,
+"settlement": 13,
+"parent": 2,
+"settlers": 31
+},
+{
+"year": 222,
+"kind": "founding",
+"weight": 0.12,
+"settlement": 14,
+"parent": 0,
+"settlers": 23
+},
+{
+"year": 222,
+"kind": "founding",
+"weight": 0.119,
+"settlement": 15,
+"parent": 4,
+"settlers": 36
+},
+{
+"year": 224,
+"kind": "founding",
+"weight": 0.118,
+"settlement": 16,
+"parent": 0,
+"settlers": 21
+},
+{
+"year": 224,
+"kind": "founding",
+"weight": 0.117,
+"settlement": 17,
+"parent": 4,
+"settlers": 28
+},
+{
+"year": 232,
+"kind": "discovery",
+"weight": 0.175,
+"tech": "ceramics",
+"label": "Ceramics",
+"settlement": 16,
+"need": "play",
+"pop": 1444
+},
+{
+"year": 234,
+"kind": "founding",
+"weight": 0.116,
+"settlement": 18,
+"parent": 3,
+"settlers": 26
+},
+{
+"year": 242,
+"kind": "founding",
+"weight": 0.115,
+"settlement": 19,
+"parent": 2,
+"settlers": 25
+},
+{
+"year": 245,
+"kind": "founding",
+"weight": 0.114,
+"settlement": 20,
+"parent": 1,
+"settlers": 25
+},
+{
+"year": 250,
+"kind": "founding",
+"weight": 0.114,
+"settlement": 21,
+"parent": 4,
+"settlers": 17
+},
+{
+"year": 251,
+"kind": "founding",
+"weight": 0.113,
+"settlement": 22,
+"parent": 2,
+"settlers": 17
+},
+{
+"year": 259,
+"kind": "founding",
+"weight": 0.113,
+"settlement": 23,
+"parent": 7,
+"settlers": 38
+},
+{
+"year": 261,
+"kind": "discovery",
+"weight": 0.187,
+"tech": "herbs",
+"label": "Herbal medicine",
+"settlement": 7,
+"need": "disease",
+"pop": 1852
+},
+{
+"year": 262,
+"kind": "founding",
+"weight": 0.112,
+"settlement": 24,
+"parent": 4,
+"settlers": 25
+},
+{
+"year": 266,
+"kind": "forest",
+"weight": 0.35,
+"remaining": 0.75,
+"pop": 1921
+},
+{
+"year": 284,
+"kind": "war",
+"weight": 0.152,
+"killed": 1,
+"before": 2204,
+"a": 4,
+"b": 8,
+"first": true,
+"cross": false
+},
+{
+"year": 290,
+"kind": "mixed",
+"weight": 0.6,
+"share": 0.5
+},
+{
+"year": 292,
+"kind": "storm",
+"weight": 0.162,
+"killed": 29,
+"before": 2357
+},
+{
+"year": 320,
+"kind": "founding",
+"weight": 0.112,
+"settlement": 25,
+"parent": 24,
+"settlers": 16
+},
+{
+"year": 336,
+"kind": "epidemic",
+"weight": 0.054,
+"killed": 176,
+"before": 3285,
+"towns": 26,
+"source": 10,
+"fatality": 0.148
+},
+{
+"year": 345,
+"kind": "discovery",
+"weight": 0.2,
+"tech": "tally",
+"label": "Tally marks",
+"settlement": 22,
+"need": "crowding",
+"pop": 3454
+},
+{
+"year": 350,
+"kind": "storm",
+"weight": 0.114,
+"killed": 10,
+"before": 3585
+},
+{
+"year": 352,
+"kind": "war",
+"weight": 0.167,
+"killed": 15,
+"before": 3635,
+"a": 8,
+"b": 24,
+"first": false,
+"cross": false
+},
+{
+"year": 357,
+"kind": "founding",
+"weight": 0.111,
+"settlement": 26,
+"parent": 22,
+"settlers": 19
+},
+{
+"year": 358,
+"kind": "discovery",
+"weight": 0.17,
+"tech": "rafts",
+"label": "Rafts",
+"settlement": 0,
+"need": "play",
+"pop": 3752
+},
+{
+"year": 363,
+"kind": "forest",
+"weight": 0.45,
+"remaining": 0.5,
+"pop": 3859
+},
+{
+"year": 365,
+"kind": "storm",
+"weight": 0.129,
+"killed": 23,
+"before": 3899
+},
+{
+"year": 372,
+"kind": "founding",
+"weight": 0.111,
+"settlement": 27,
+"parent": 14,
+"settlers": 34
+},
+{
+"year": 378,
+"kind": "founding",
+"weight": 0.11,
+"settlement": 28,
+"parent": 16,
+"settlers": 22
+},
+{
+"year": 390,
+"kind": "discovery",
+"weight": 0.217,
+"tech": "sail",
+"label": "Sailing boats",
+"settlement": 19,
+"need": "play",
+"pop": 4500
+},
+{
+"year": 403,
+"kind": "war",
+"weight": 0.152,
+"killed": 2,
+"before": 4808,
+"a": 8,
+"b": 24,
+"first": false,
+"cross": false
+},
+{
+"year": 409,
+"kind": "epidemic",
+"weight": 0.112,
+"killed": 539,
+"before": 4803,
+"towns": 29,
+"source": 1,
+"fatality": 0.096
+},
+{
+"year": 410,
+"kind": "founding",
+"weight": 0.11,
+"settlement": 29,
+"parent": 1,
+"settlers": 36
+},
+{
+"year": 420,
+"kind": "discovery",
+"weight": 0.2,
+"tech": "wells",
+"label": "Covered wells",
+"settlement": 6,
+"need": "disease",
+"pop": 4794
+},
+{
+"year": 430,
+"kind": "population",
+"weight": 0.2,
+"pop": 5000
+},
+{
+"year": 433,
+"kind": "war",
+"weight": 0.165,
+"killed": 19,
+"before": 5124,
+"a": 15,
+"b": 21,
+"first": false,
+"cross": false
+},
+{
+"year": 438,
+"kind": "war",
+"weight": 0.155,
+"killed": 7,
+"before": 5192,
+"a": 8,
+"b": 17,
+"first": false,
+"cross": false
+},
+{
+"year": 440,
+"kind": "war",
+"weight": 0.155,
+"killed": 7,
+"before": 5246,
+"a": 0,
+"b": 2,
+"first": false,
+"cross": false
+},
+{
+"year": 447,
+"kind": "discovery",
+"weight": 0.267,
+"tech": "copper",
+"label": "Copper working",
+"settlement": 3,
+"need": "play",
+"pop": 5434
+},
+{
+"year": 452,
+"kind": "storm",
+"weight": 0.179,
+"killed": 88,
+"before": 5589
+},
+{
+"year": 458,
+"kind": "founding",
+"weight": 0.11,
+"settlement": 30,
+"parent": 10,
+"settlers": 44
+},
+{
+"year": 462,
+"kind": "discovery",
+"weight": 0.208,
+"tech": "masonry",
+"label": "Stone masonry",
+"settlement": 28,
+"need": "timber",
+"pop": 5659
+},
+{
+"year": 470,
+"kind": "storm",
+"weight": 0.117,
+"killed": 20,
+"before": 5736
+},
+{
+"year": 471,
+"kind": "war",
+"weight": 0.16,
+"killed": 15,
+"before": 5750,
+"a": 12,
+"b": 16,
+"first": false,
+"cross": false
+},
+{
+"year": 474,
+"kind": "war",
+"weight": 0.156,
+"killed": 8,
+"before": 5794,
+"a": 1,
+"b": 29,
+"first": false,
+"cross": false
+},
+{
+"year": 481,
+"kind": "discovery",
+"weight": 0.233,
+"tech": "replant",
+"label": "Forest replanting",
+"settlement": 24,
+"need": "timber",
+"pop": 6015
+},
+{
+"year": 483,
+"kind": "war",
+"weight": 0.164,
+"killed": 21,
+"before": 6070,
+"a": 19,
+"b": 20,
+"first": false,
+"cross": true
+},
+{
+"year": 496,
+"kind": "war",
+"weight": 0.166,
+"killed": 26,
+"before": 6637,
+"a": 10,
+"b": 28,
+"first": false,
+"cross": true
+},
+{
+"year": 498,
+"kind": "war",
+"weight": 0.172,
+"killed": 37,
+"before": 6698,
+"a": 22,
+"b": 26,
+"first": false,
+"cross": false
+},
+{
+"year": 504,
+"kind": "discovery",
+"weight": 0.225,
+"tech": "council",
+"label": "Councils",
+"settlement": 0,
+"need": "conflict",
+"pop": 6845
+},
+{
+"year": 511,
+"kind": "epidemic",
+"weight": 0.128,
+"killed": 890,
+"before": 6939,
+"towns": 31,
+"source": 25,
+"fatality": 0.165
+},
+{
+"year": 515,
+"kind": "war",
+"weight": 0.155,
+"killed": 8,
+"before": 6460,
+"a": 21,
+"b": 25,
+"first": false,
+"cross": false
+},
+{
+"year": 537,
+"kind": "discovery",
+"weight": 0.333,
+"tech": "sewers",
+"label": "Sewers",
+"settlement": 5,
+"need": "disease",
+"pop": 7949
+},
+{
+"year": 545,
+"kind": "war",
+"weight": 0.154,
+"killed": 9,
+"before": 8535,
+"a": 14,
+"b": 27,
+"first": false,
+"cross": false
+},
+{
+"year": 559,
+"kind": "population",
+"weight": 0.2,
+"pop": 10000
+},
+{
+"year": 560,
+"kind": "storm",
+"weight": 0.139,
+"killed": 80,
+"before": 10257
+},
+{
+"year": 579,
+"kind": "discovery",
+"weight": 0.35,
+"tech": "iron",
+"label": "Iron",
+"settlement": 28,
+"need": "timber",
+"pop": 13072
+},
+{
+"year": 590,
+"kind": "war",
+"weight": 0.179,
+"killed": 106,
+"before": 14850,
+"a": 19,
+"b": 30,
+"first": false,
+"cross": true
+},
+{
+"year": 590,
+"kind": "storm",
+"weight": 0.146,
+"killed": 135,
+"before": 14744
+},
+{
+"year": 610,
+"kind": "storm",
+"weight": 0.111,
+"killed": 41,
+"before": 17923
+},
+{
+"year": 613,
+"kind": "discovery",
+"weight": 0.35,
+"tech": "storeys",
+"label": "Multi-storey houses",
+"settlement": 8,
+"need": "crowding",
+"pop": 18333
+},
+{
+"year": 648,
+"kind": "wildfire",
+"weight": 0.168,
+"forest_lost": 0.068,
+"y": 44,
+"x": 52,
+"radius": 7.6
+},
+{
+"year": 648,
+"kind": "population",
+"weight": 0.2,
+"pop": 25000
+},
+{
+"year": 649,
+"kind": "storm",
+"weight": 0.122,
+"killed": 110,
+"before": 25140
+},
+{
+"year": 656,
+"kind": "mixed",
+"weight": 0.6,
+"share": 0.9
+},
+{
+"year": 663,
+"kind": "epidemic",
+"weight": 0.242,
+"killed": 6798,
+"before": 28079,
+"towns": 31,
+"source": 17,
+"fatality": 0.394
+},
+{
+"year": 674,
+"kind": "war",
+"weight": 0.172,
+"killed": 136,
+"before": 25267,
+"a": 5,
+"b": 14,
+"first": false,
+"cross": false
+},
+{
+"year": 676,
+"kind": "war",
+"weight": 0.166,
+"killed": 102,
+"before": 25683,
+"a": 10,
+"b": 27,
+"first": false,
+"cross": true
+},
+{
+"year": 679,
+"kind": "epidemic",
+"weight": 0.033,
+"killed": 834,
+"before": 25581,
+"towns": 31,
+"source": 21,
+"fatality": 0.076
+},
+{
+"year": 694,
+"kind": "war",
+"weight": 0.156,
+"killed": 41,
+"before": 28773,
+"a": 10,
+"b": 17,
+"first": false,
+"cross": false
+},
+{
+"year": 699,
+"kind": "discovery",
+"weight": 0.267,
+"tech": "writing",
+"label": "Writing",
+"settlement": 11,
+"need": "crowding",
+"pop": 30109
+},
+{
+"year": 701,
+"kind": "epidemic",
+"weight": 0.038,
+"killed": 1129,
+"before": 29758,
+"towns": 31,
+"source": 13,
+"fatality": 0.141
+},
+{
+"year": 703,
+"kind": "war",
+"weight": 0.191,
+"killed": 304,
+"before": 29806,
+"a": 13,
+"b": 28,
+"first": false,
+"cross": false
+},
+{
+"year": 725,
+"kind": "discovery",
+"weight": 0.333,
+"tech": "quarantine",
+"label": "Quarantine",
+"settlement": 2,
+"need": "disease",
+"pop": 34191
+},
+{
+"year": 731,
+"kind": "epidemic",
+"weight": 0.08,
+"killed": 2777,
+"before": 34502,
+"towns": 31,
+"source": 28,
+"fatality": 0.161
+},
+{
+"year": 736,
+"kind": "war",
+"weight": 0.196,
+"killed": 386,
+"before": 33577,
+"a": 15,
+"b": 25,
+"first": false,
+"cross": false
+},
+{
+"year": 736,
+"kind": "war",
+"weight": 0.152,
+"killed": 13,
+"before": 33191,
+"a": 25,
+"b": 27,
+"first": false,
+"cross": true
+},
+{
+"year": 742,
+"kind": "discovery",
+"weight": 0.3,
+"tech": "law",
+"label": "Written law",
+"settlement": 19,
+"need": "conflict",
+"pop": 34595
+},
+{
+"year": 743,
+"kind": "war",
+"weight": 0.161,
+"killed": 95,
+"before": 34779,
+"a": 17,
+"b": 30,
+"first": false,
+"cross": false
+},
+{
+"year": 765,
+"kind": "war",
+"weight": 0.161,
+"killed": 106,
+"before": 38376,
+"a": 10,
+"b": 15,
+"first": false,
+"cross": false
+},
+{
+"year": 787,
+"kind": "discovery",
+"weight": 0.383,
+"tech": "mill",
+"label": "Water mills",
+"settlement": 2,
+"need": "play",
+"pop": 40656
+},
+{
+"year": 793,
+"kind": "war",
+"weight": 0.178,
+"killed": 286,
+"before": 41109,
+"a": 20,
+"b": 28,
+"first": false,
+"cross": true
+},
+{
+"year": 798,
+"kind": "epidemic",
+"weight": 0.049,
+"killed": 1961,
+"before": 40315,
+"towns": 29,
+"source": 6,
+"fatality": 0.336
+},
+{
+"year": 802,
+"kind": "discovery",
+"weight": 0.483,
+"tech": "press",
+"label": "Printing press",
+"settlement": 21,
+"need": "play",
+"pop": 39661
+},
+{
+"year": 819,
+"kind": "discovery",
+"weight": 0.783,
+"tech": "steam",
+"label": "Steam power",
+"settlement": 17,
+"need": "timber",
+"pop": 41051
+},
+{
+"year": 890,
+"kind": "storm",
+"weight": 0.135,
+"killed": 297,
+"before": 42702
+},
+{
+"year": 913,
+"kind": "storm",
+"weight": 0.144,
+"killed": 377,
+"before": 42818
+},
+{
+"year": 942,
+"kind": "epidemic",
+"weight": 0.059,
+"killed": 2477,
+"before": 41807,
+"towns": 27,
+"source": 12,
+"fatality": 0.269
+},
+{
+"year": 942,
+"kind": "storm",
+"weight": 0.111,
+"killed": 90,
+"before": 40219
+},
+{
+"year": 949,
+"kind": "war",
+"weight": 0.163,
+"killed": 131,
+"before": 40698,
+"a": 10,
+"b": 13,
+"first": false,
+"cross": true
+},
+{
+"year": 987,
+"kind": "storm",
+"weight": 0.146,
+"killed": 383,
+"before": 41503
+}
+]

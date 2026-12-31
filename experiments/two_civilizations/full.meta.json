@@ -1,0 +1,97 @@
+{
+ "title": "I Simulated Two Civilizations on the Same Island for 1,000 Years",
+ "hook": "Two peoples land on opposite shores of one island. A thousand years later, one of them is gone, and no army did it.",
+ "purpose": "To see what happens when two groups with different languages and customs share limited land: do they trade, fight, or slowly become one people?",
+ "conditions": [
+  "200 founders: 100 in the north, 100 in the south, 7.2 km apart, simulated person by person for 1,000 years",
+  "Each side starts with its own language and seven other customs; children take each one from either parent",
+  "Trust between villages drifts toward how alike they are, rises with trade and falls after war",
+  "Anger comes only from crowding and missing wood",
+  "Assumption: people may marry anyone living beside them. In the real world this was often forbidden",
+  "\"Purely northern\" or \"purely southern\" means at least 90% of a person's ancestry",
+  "Repeated on 16 islands, and on 16 more where both peoples landed together"
+ ],
+ "chapters": [
+  [
+   "a01a",
+   "One of them is gone"
+  ],
+  [
+   "a02a",
+   "Two landings"
+  ],
+  [
+   "a04a",
+   "The rules"
+  ],
+  [
+   "a05a",
+   "First contact"
+  ],
+  [
+   "a09a",
+   "The first child of both"
+  ],
+  [
+   "a11a",
+   "Families before friends"
+  ],
+  [
+   "a16a",
+   "The first war"
+  ],
+  [
+   "a18a",
+   "The first epidemic"
+  ],
+  [
+   "a20a",
+   "North against south"
+  ],
+  [
+   "a23a",
+   "Trade and trust"
+  ],
+  [
+   "a25a",
+   "The worst year"
+  ],
+  [
+   "a26a",
+   "Writing and law"
+  ],
+  [
+   "a27a",
+   "The last northerners"
+  ],
+  [
+   "a30a",
+   "What survived"
+  ],
+  [
+   "a33a",
+   "Sixteen islands"
+  ],
+  [
+   "a36a",
+   "What if they landed together?"
+  ],
+  [
+   "a37a",
+   "What this does and does not show"
+  ]
+ ],
+ "sources": [],
+ "tags": [
+  "civilization simulation",
+  "two civilizations",
+  "world simulation",
+  "agent based model",
+  "simulated society",
+  "what if experiment",
+  "1000 years",
+  "culture",
+  "language",
+  "digital world"
+ ]
+}

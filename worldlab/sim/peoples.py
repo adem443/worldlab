@@ -96,6 +96,7 @@ class TwoPeoples(Simulation):
         x.update(a=int((self.anc <= .1).sum()), b=int((self.anc >= .9).sum()), mixed=int(mix.sum()), anc=round(float(self.anc.mean()), 3), language=round(float(self.cul[:, 0].mean()), 3), customs=[round(float(v), 3) for v in self.cul.mean(0)],
                  villages_a=sum(self.va[s.id] < .5 for s in live), villages_b=sum(self.va[s.id] >= .5 for s in live), trust=round(float(np.mean([self.trust[self.key(*p)] for p in pr])), 3) if pr else None, trades=self.traded, cross_wars=self.cross_wars, cross_dead=self.cross_dead, mixed_births=getattr(self, "mixed_births", 0))
         x["villages_a"], x["villages_b"] = int(x["villages_a"]), int(x["villages_b"])
+        if t % 5 == 0: x["share_b"] = {str(v.id): round(float(self.va[v.id]), 3) for v in live}      # ancestry of every village, for the map colours
         if x["mixed_births"] and "mixb" not in self.flags: self.flags["mixb"] = t; self.log(t, "first_mixed_child", .9)
         for q in (.1, .5, .9):
             if x["mixed"] / x["pop"] > q and ("mx", q) not in self.flags: self.flags[("mx", q)] = t; self.log(t, "mixed", .6, share=q)
@@ -106,4 +107,20 @@ class TwoPeoples(Simulation):
 def summary(s):
     e = s.events; y = lambda k: next((x["year"] for x in e if x["kind"] == k), None); z = s.stats[-1]; w = [x for x in e if x["kind"] == "war"]
     return dict(seed=s.r.seed, together=s.r.together, apart=getattr(s, "apart", 0), pop=z["pop"], villages=z["settlements"], contact=y("contact"), trade=y("first_trade"), child=y("first_mixed_child"), half_mixed=next((x["year"] for x in e if x["kind"] == "mixed" and x["share"] == .5), None),
-                wars=len(w), cross=s.cross_wars, first_war=w[0]["year"] if w else None, first_cross=next((x["year"] for x in w if x["cross"]), None), dead=sum(x["killed"] for x in w), lang=z.get("language"), lang_lost=y("language_lost"), mixed=round(z.get("mixed", 0) / max(z["pop"], 1), 3), anc=z.get("anc"), trust=z.get("trust"))
+                wars=len(w), cross=s.cross_wars, first_war=w[0]["year"] if w else None, first_cross=next((x["year"] for x in w if x["cross"]), None), dead=sum(x["killed"] for x in w), lang=z.get("language"), lang_lost=y("language_lost"), mixed=round(z.get("mixed", 0) / max(z["pop"], 1), 3), anc=z.get("anc"), trust=z.get("trust"), cross_dead=s.cross_dead, a=z.get("a"), b=z.get("b"), customs=z.get("customs"),
+                sites=[(int(v.y), int(v.x)) for v in s.sett[:1 if s.r.together else 2]],
+                gone={p: next((x["year"] for x in s.stats if x.get(p) == 0), None) for p in "ab"})
+
+
+def one(seed, together, base):
+    s = TwoPeoples(PeopleRules(**{**base, "seed": seed, "together": together})).run(); return summary(s)
+
+
+if __name__ == "__main__":                     # python -m worldlab.sim.peoples two_civilizations: the recorded island, 16 islands, 16 controls
+    import json, sys
+    from concurrent.futures import ProcessPoolExecutor
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]; ep = sys.argv[1]; out = root / "runs" / ep / "sim"; base = json.loads((root / "experiments" / ep / "rules.json").read_text())
+    with ProcessPoolExecutor() as ex:
+        jobs = [ex.submit(one, n, t, base) for t in (False, True) for n in range(1, 17)]
+        TwoPeoples(PeopleRules(**base)).run().save(out); (out / "ensemble.json").write_text(json.dumps([j.result() for j in jobs], indent=1))
