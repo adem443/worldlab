@@ -22,7 +22,7 @@ Kanal sahibi videoları kendisi yükler ve planlar. Her bölüm için hazır pak
 | Yorumlar | Açık; uygunsuz olabilecekler incelemeye alınır |
 | Otomatik bölümler | Kapalı; bölümler açıklamada hazır geliyor |
 | Altyazı | Senaryodan üretilen dosya yüklenir |
-| Bildirim | Uzun videoda açık, Shorts'ta kapalı |
+| Bildirim | Açık |
 | Değiştirilmiş içerik beyanı | Hayır: gerçek sanılamayacak animasyon. Her videoda yeniden bak |
 | Ana sayfa | Sıralama `channel.json` içinde. Bir liste 3 videoya ulaşınca bölümü eklenir |
 

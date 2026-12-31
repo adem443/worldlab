@@ -18,6 +18,7 @@ def main(ep, cut):
     hook = facts.hook_problems(tl); ok("strong first 30 seconds", not hook, hook)
     j = json.loads(sh("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(mp4)).stdout); v = next(s for s in j["streams"] if s["codec_type"] == "video"); a = next(s for s in j["streams"] if s["codec_type"] == "audio")
     ok("1920x1080", (v["width"], v["height"]) == (1920, 1080), f"{v['width']}x{v['height']}"); ok("30 fps", v["avg_frame_rate"] == "30/1"); ok("A/V length", abs(float(v["duration"]) - float(a["duration"])) < .08, f"{v['duration']} / {a['duration']}")
+    if cut == "full": ok("10-15 minutes", 600 <= tl["duration"] <= 900, tl["duration"])
     e = sh("ffmpeg", "-hide_banner", "-nostats", "-i", str(mp4), "-vf", "blackdetect=d=0.2:pix_th=0.06,freezedetect=n=0.0004:d=0.4", "-af", "ebur128=peak=true", "-f", "null", "-").stderr
     bl = [x for x in re.findall(r"black_start:([\d.]+)", e) if float(x) < tl["duration"] - .6]; ok("no black gaps", not bl, bl); fz = re.findall(r"freeze_start: ([\d.]+)", e); ok("no frozen video", not fz, fz)
     s = e[e.rindex("Summary:"):]; I = float(re.search(r"I:\s+(-[\d.]+)", s)[1]); P = float(re.search(r"Peak:\s+(-?[\d.]+)", s)[1]); ok("loudness -14 LUFS", abs(I + 14) < 1, I); ok("true peak < -0.5", P < -.5, P)

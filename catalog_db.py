@@ -36,7 +36,7 @@ def validate(d):
         for b in E[:i]:
             x, y = words(a["title"] + a["rule_change"]), words(b["title"] + b["rule_change"])
             if len(x & y) / len(x | y) > .5: raise ValueError(f"{a['slug']} repeats {b['slug']}")
-        if sum(c["kind"] == "short" for c in a["cuts"]) != 2 or sum(c["kind"] == "long" for c in a["cuts"]) != 1: raise ValueError(f"{a['slug']}: needs 1 long video and 2 shorts")
+        if [(c["id"], c["kind"]) for c in a["cuts"]] != [("full", "long")]: raise ValueError(f"{a['slug']}: exactly one long video per episode, the channel has no Shorts")
         if any(c["status"] not in FLOW for c in a["cuts"]): raise ValueError(f"{a['slug']}: unknown status")
         a["status"] = episode_status(a)
 
@@ -50,7 +50,7 @@ def episode_status(e):
     return low if low != "planned" else "planned" if high == "planned" else high if high in PREP else "visuals"
 
 
-def needed(cut): return [f"{cut}.json", "shots.py", "rules.json", "research.json", f"{cut}.meta.json"] + (["thumb.json", "thumb.py"] if cut == "full" else [])
+def needed(cut): return [f"{cut}.json", "shots.py", "rules.json", "research.json", f"{cut}.meta.json"] + ["thumb.json", "thumb.py"]
 
 
 def find(d, slug, cut):

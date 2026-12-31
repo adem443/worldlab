@@ -128,11 +128,6 @@
     30
    ],
    "description": "Starships, rising seas and last cities: possible futures, tested as assumptions, not predictions."
-  },
-  {
-   "title": "Simulation Shorts",
-   "episodes": "shorts",
-   "description": "One question. One world. One minute."
   }
  ],
  "home": {
@@ -141,7 +136,6 @@
   "sections": [
    "Latest videos",
    "Civilization Experiments",
-   "Simulation Shorts",
    "Evolution & Artificial Life",
    "Alternative Worlds",
    "The Future of Humanity",

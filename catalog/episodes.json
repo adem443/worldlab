@@ -39,20 +39,6 @@
      "kind": "long",
      "status": "ready",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "Why would people who are never hungry fight?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "How many of the first 100 left a trace after 1,000 years?",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -79,20 +65,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "What happened the day they met?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Whose customs survived?",
      "status": "planned",
      "youtube_id": null
     }
@@ -122,20 +94,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "What did bread cost one year later?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Who had it all after a century?",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -161,20 +119,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "What finally killed people who could not grow old?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Who was in charge after 800 years?",
      "status": "planned",
      "youtube_id": null
     }
@@ -204,20 +148,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "Where did the extra eight hours go?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The night the lights ran out",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -243,20 +173,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "What ran out first when power was free?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "One switch, 300 years later",
      "status": "planned",
      "youtube_id": null
     }
@@ -286,20 +202,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "How big can a town get on favours alone?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The man nobody would help",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -325,20 +227,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "What crossed the border first?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "What happened when the gate opened?",
      "status": "planned",
      "youtube_id": null
     }
@@ -368,20 +256,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The first secret in a world without lies",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Did honesty stop the wars?",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -407,20 +281,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The skill that died first",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Who rebuilt, and with what?",
      "status": "planned",
      "youtube_id": null
     }
@@ -450,20 +310,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "Did eyes disappear?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The creature that left the vents",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -489,20 +335,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "One ancestor, out of a thousand",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The ugliest design won",
      "status": "planned",
      "youtube_id": null
     }
@@ -532,20 +364,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "What lives where no bottom exists?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The daily journey of a whole ocean",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -571,20 +389,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The first perfect year, and the second",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "What replaced the predators?",
      "status": "planned",
      "youtube_id": null
     }
@@ -614,20 +418,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "Why did they stop travelling alone?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The smallest survivor",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -653,20 +443,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "Which animal wasted it?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The alliance nobody predicted",
      "status": "planned",
      "youtube_id": null
     }
@@ -696,20 +472,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The day the giants could not stand",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Who survived every swing?",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -735,20 +497,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The blind one found a guide",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Which one could live alone?",
      "status": "planned",
      "youtube_id": null
     }
@@ -778,20 +526,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "One tunnel closed, two species appeared",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The cavern that was never found",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -817,20 +551,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "Only one family line survived",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "How long did recovery take?",
      "status": "planned",
      "youtube_id": null
     }
@@ -860,20 +580,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The part they could not make",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The first child who never saw Earth",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -899,20 +605,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The summer that lasted nine years",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Who solved the sky?",
      "status": "planned",
      "youtube_id": null
     }
@@ -942,20 +634,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The last human job",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Two owners, two outcomes",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -981,20 +659,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The city no one ever found again",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "How many languages after 1,000 years?",
      "status": "planned",
      "youtube_id": null
     }
@@ -1024,20 +688,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "Eleven minutes of air",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "Why did they build deeper?",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -1063,20 +713,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "The village that shared its fire",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "What did they trade instead of gold?",
      "status": "planned",
      "youtube_id": null
     }
@@ -1106,20 +742,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "Who decides who may be born?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The leak nobody reported",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -1145,20 +767,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "Medicine met metal",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "What did each side steal first?",
      "status": "planned",
      "youtube_id": null
     }
@@ -1188,20 +796,6 @@
      "kind": "long",
      "status": "planned",
      "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "They were warned for 90 years",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The first dawn anyone had seen",
-     "status": "planned",
-     "youtube_id": null
     }
    ]
   },
@@ -1227,20 +821,6 @@
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short1",
-     "kind": "short",
-     "angle": "How many times did it end?",
-     "status": "planned",
-     "youtube_id": null
-    },
-    {
-     "id": "short2",
-     "kind": "short",
-     "angle": "The longest golden age",
      "status": "planned",
      "youtube_id": null
     }

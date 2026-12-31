@@ -3,7 +3,7 @@
 
     python review.py            # does nothing until 5 more episodes are public and their numbers are in catalog/performance.json
 The owner publishes by hand, so numbers are typed in from YouTube Studio (screenshots are enough):
-{"<slug>": {"views", "ctr" %, "hook" % still watching at 0:30, "watched" % viewed, "avg_seconds", "subs_gained", "comments": [notes], "shorts": {"short1": {"views", "watched"}}}}
+{"<slug>": {"views", "ctr" %, "hook" % still watching at 0:30, "watched" % viewed, "avg_seconds", "subs_gained", "comments": [notes]}}
 """
 import json, sys
 from collections import defaultdict
@@ -66,7 +66,7 @@ def main():
     moved, aff = reorder(d, sc)
     for e in d["episodes"]:
         for c in e["cuts"]:
-            if e["slug"] in rows and c["status"] == "published" and (c["id"] == "full" or c["id"] in rows[e["slug"]].get("shorts", {})): db.set_status(d, e["slug"], c["id"], "analysed")
+            if e["slug"] in rows and c["status"] == "published": db.set_status(d, e["slug"], c["id"], "analysed")
     d["reviews"].append(dict(date=datetime.now(timezone.utc).strftime("%Y-%m-%d"), published=n, results=rows, scores=sc, affinity=aff, moved=moved)); d["next_review_at"] = n - n % EVERY + EVERY; db.save(d); print("moved:", moved or "nothing, differences are too small")
 
 

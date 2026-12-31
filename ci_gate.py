@@ -1,7 +1,7 @@
 """Decides whether a trigger should start production, and which cut is next in the catalog.
 
 GitHub fires cron hours late and unpredictably, so the workflow has many triggers and this gate
-only opens at/after 23:00 Istanbul (UTC+3). One episode per night; its shorts may follow the same night.
+only opens at/after 23:00 Istanbul (UTC+3). One episode per night.
 """
 import json, os, subprocess
 from datetime import datetime, timedelta, timezone

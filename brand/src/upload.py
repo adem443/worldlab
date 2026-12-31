@@ -51,7 +51,7 @@ def main(ep, cut, folder):
     step("captions", lambda: y("POST", "captions", raw=raw, ctype=f"multipart/related; boundary={b}", base=UP, uploadType="multipart", part="snippet"))
     ids = {p["snippet"]["title"]: p["id"] for p in y("GET", "playlists", part="snippet", mine="true", maxResults=50).get("items", [])}
     for p in c["playlists"]:
-        if (p["episodes"] == "shorts" if row["kind"] == "short" else isinstance(p["episodes"], list) and e["no"] in p["episodes"]) and p["title"] in ids: step("playlist " + p["title"], lambda: y("POST", "playlistItems", {"snippet": {"playlistId": ids[p["title"]], "resourceId": {"kind": "youtube#video", "videoId": vid}}}, part="snippet"))
+        if e["no"] in p["episodes"] and p["title"] in ids: step("playlist " + p["title"], lambda: y("POST", "playlistItems", {"snippet": {"playlistId": ids[p["title"]], "resourceId": {"kind": "youtube#video", "videoId": vid}}}, part="snippet"))
     if bad: print("::warning::finish by hand in Studio:", bad)
 
 
