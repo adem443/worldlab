@@ -31,7 +31,6 @@ jobs:
         with: { ref: "${{ github.event_name == 'push' && github.sha || 'main' }}" }
       - run: python3 review.py          # re-orders the plan after every 5th published episode
         if: github.event_name != 'push'
-        env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}" }
         continue-on-error: true
       - id: g
         run: python3 ci_gate.py
@@ -111,6 +110,7 @@ jobs:
       - name: Edit
         env: { E: "${{ needs.gate.outputs.episode }}", C: "${{ needs.gate.outputs.cut }}" }
         run: |
+          bash ci_stage.sh "$E" "$C" editing || true
           if [ "$SMOKE" = true ]; then python -m worldlab.edit.assemble "$E" "$C" --step 60 --h 360; else python -m worldlab.edit.assemble "$E" "$C"; fi
       - uses: actions/upload-artifact@v4
         with: { name: video, path: "runs/*/*_*.*", retention-days: 14 }
@@ -122,6 +122,7 @@ jobs:
         if: github.event_name != 'push'
         env: { E: "${{ needs.gate.outputs.episode }}", C: "${{ needs.gate.outputs.cut }}", GH_TOKEN: "${{ github.token }}", TAG: "${{ needs.gate.outputs.tag }}" }
         run: |
+          bash ci_stage.sh "$E" "$C" qc || true
           if ! python -m worldlab.qc.check "$E" "$C"; then
             gh release create "$TAG-rejected-$GITHUB_RUN_ID" --draft --target "$GITHUB_SHA" --title "REJECTED by quality gate: $E / $C" --notes-file "runs/$E/qc.json" "runs/$E/${E}_${C}.mp4"
             exit 1

@@ -1,5 +1,5 @@
 {
- "title": "I Gave 100 Humans an Island With Unlimited Food and Simulated 1,000 Years",
+ "title": "I Gave 100 Humans Unlimited Food for 1,000 Years",
  "voice": "am_michael",
  "speed": 0.98,
  "fps": 30,
@@ -1169,7 +1169,7 @@
    "pre": 0.6,
    "post": 0.25,
    "say": [
-    "Next time, I keep the island. I keep the people."
+    "Next time, I go back to this island, before anyone arrived."
    ],
    "mood": "dread",
    "amb": "sea"
@@ -1179,7 +1179,7 @@
    "pre": 0.25,
    "post": 1.15,
    "say": [
-    "And I take away the war."
+    "And I land two civilizations on it."
    ],
    "mood": "dread",
    "amb": "sea"
@@ -1970,7 +1970,7 @@
    },
    {
     "shot": "f40b",
-    "text": "NEXT: THE SAME ISLAND, WITHOUT WAR",
+    "text": "NEXT: ONE ISLAND, TWO CIVILIZATIONS",
     "from": 0.6,
     "to": 99,
     "x": 0.5,

@@ -100,30 +100,31 @@
   {
    "title": "Economic Simulations",
    "episodes": [
-    1,
     3,
-    29
+    7,
+    8,
+    23
    ],
    "description": "What happens to work, trade and conflict when scarcity itself changes?"
   },
   {
    "title": "Alternative Worlds",
    "episodes": [
-    21,
     22,
-    23,
     24,
-    25
+    25,
+    26,
+    28,
+    29
    ],
    "description": "Different gravity, two suns, no land. The same life, on planets that play by other rules."
   },
   {
    "title": "The Future of Humanity",
    "episodes": [
-    26,
+    21,
+    23,
     27,
-    28,
-    29,
     30
    ],
    "description": "Starships, rising seas and last cities: possible futures, tested as assumptions, not predictions."

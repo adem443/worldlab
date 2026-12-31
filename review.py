@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""After every 5th published episode: read YouTube results, score themes and categories, re-order what is left.
+"""After every 5th published episode: score themes and categories from real results, re-order what is left.
 
-    python review.py            # does nothing until 5 more episodes are public and YouTube access is configured
-Needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (scopes: youtube.readonly, yt-analytics.readonly).
+    python review.py            # does nothing until 5 more episodes are public and their numbers are in catalog/performance.json
+The owner publishes by hand, so numbers are typed in from YouTube Studio (screenshots are enough):
+{"<slug>": {"views", "ctr" %, "hook" % still watching at 0:30, "watched" % viewed, "avg_seconds", "subs_gained", "comments": [notes], "shorts": {"short1": {"views", "watched"}}}}
 """
-import json, os, sys, urllib.parse, urllib.request
+import json, sys
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timezone
 import catalog_db as db
 
 EVERY = 5; MIN_VIEWS = 200; MAX_SHIFT = 5; MIN_EFFECT = .10
-W = dict(hook=.45, watched=.35, subs=.20)            # the first 30 seconds weigh most
+W = dict(hook=.40, ctr=.20, watched=.25, subs=.15)     # the first 30 seconds weigh most
 
 
 def score(rows):
@@ -44,31 +45,29 @@ def reorder(d, sc):
     return moved, aff
 
 
-def http(url, data=None, tok=None):
-    q = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None, headers={"Authorization": f"Bearer {tok}"} if tok else {}); return json.load(urllib.request.urlopen(q, timeout=60))
-
-
-def fetch(eps):
-    tok = http("https://oauth2.googleapis.com/token", dict(client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"], refresh_token=os.environ["YT_REFRESH_TOKEN"], grant_type="refresh_token"))["access_token"]; out = {}
-    rep = lambda **k: http("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(dict(ids="channel==MINE", startDate="2026-12-01", endDate=str(date.today() - timedelta(days=2)), **k)), tok=tok).get("rows") or []
-    for e in eps:
-        c = next(c for c in e["cuts"] if c["id"] == "full")
-        if c["status"] != "published": continue
-        f = f"video=={c['youtube_id']}"; m = rep(metrics="views,averageViewPercentage,averageViewDuration,subscribersGained", filters=f)
-        if not m or not m[0][0]: continue
-        v, pct, dur, sub = m[0]; length = dur / (pct / 100) if pct else 1; curve = rep(dimensions="elapsedVideoTimeRatio", metrics="audienceWatchRatio", filters=f); t30 = 30 / length
-        hook = min(curve, key=lambda r: abs(r[0] - t30))[1] if curve else 0
-        out[e["slug"]] = dict(views=v, hook=hook, watched=pct, subs=1000 * sub / v)
-    return out
+def numbers(d, raw):
+    """Published episodes only; a missing number is reported, never guessed."""
+    out, gaps = {}, []
+    for e in d["episodes"]:
+        if e["cuts"][0]["status"] not in db.PUBLIC: continue
+        r = raw.get(e["slug"], {}); miss = [k for k in ("views", "ctr", "hook", "watched", "subs_gained") if r.get(k) is None]
+        if miss: gaps.append(f"{e['slug']}: {', '.join(miss)}")
+        elif r["views"]: out[e["slug"]] = dict(r, subs=1000 * r["subs_gained"] / r["views"])
+    return out, gaps
 
 
 def main():
-    d = db.load(); n = sum(next(c for c in e["cuts"] if c["id"] == "full")["status"] == "published" for e in d["episodes"])
+    d = db.load(); n = sum(e["cuts"][0]["status"] in db.PUBLIC for e in d["episodes"]); f = db.ROOT / "catalog/performance.json"
     if n < d["next_review_at"]: print(f"{n} published, next review at {d['next_review_at']}"); return
-    if not os.environ.get("YT_REFRESH_TOKEN"): print("review is due, but YouTube access is not configured"); return
-    rows = fetch(d["episodes"]); sc = score(rows)
+    rows, gaps = numbers(d, json.loads(f.read_text()) if f.exists() else {})
+    if gaps: print("review is due; numbers still needed:", *gaps, sep="\n  "); return
+    sc = score(rows)
     if not sc: print("review is due, but there is not enough data yet"); return
-    moved, aff = reorder(d, sc); d["reviews"].append(dict(date=datetime.now(timezone.utc).strftime("%Y-%m-%d"), published=n, results=rows, scores=sc, affinity=aff, moved=moved)); d["next_review_at"] = n - n % EVERY + EVERY; db.save(d); print("moved:", moved or "nothing, differences are too small")
+    moved, aff = reorder(d, sc)
+    for e in d["episodes"]:
+        for c in e["cuts"]:
+            if e["slug"] in rows and c["status"] == "published" and (c["id"] == "full" or c["id"] in rows[e["slug"]].get("shorts", {})): db.set_status(d, e["slug"], c["id"], "analysed")
+    d["reviews"].append(dict(date=datetime.now(timezone.utc).strftime("%Y-%m-%d"), published=n, results=rows, scores=sc, affinity=aff, moved=moved)); d["next_review_at"] = n - n % EVERY + EVERY; db.save(d); print("moved:", moved or "nothing, differences are too small")
 
 
 if __name__ == "__main__": main()
