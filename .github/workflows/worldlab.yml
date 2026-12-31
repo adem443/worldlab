@@ -27,7 +27,8 @@ jobs:
       tag: ${{ steps.g.outputs.tag }}
       shards: ${{ steps.s.outputs.shards }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4      # a run that waited in the queue must see today's catalog, not the one from when it was triggered
+        with: { ref: "${{ github.event_name == 'push' && github.sha || 'main' }}" }
       - run: python3 review.py          # re-orders the plan after every 5th published episode
         if: github.event_name != 'push'
         env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}" }
