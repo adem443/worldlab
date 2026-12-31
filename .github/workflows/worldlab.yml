@@ -8,7 +8,6 @@ on:
     - cron: "7 0-2 * * *"
   push:                # smoke test of the pipeline itself: a few tiny frames, no release
     branches: ["smoke/**"]
-    paths: [".github/workflows/worldlab.yml", "ci_gate.py"]
 permissions:
   contents: write
   actions: read
