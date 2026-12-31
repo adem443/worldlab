@@ -54,6 +54,15 @@ class Settlement:
 
 
 class Simulation:
+    PER_AGENT = ("age", "fem", "home", "gen", "gene", "F_in", "curio", "immune")
+
+    # hooks for experiments with more than one people; one people = every village knows and trusts every other
+    def link(self, a, b): return 1.0           # how freely people, ideas and germs pass between two villages
+    def anger(self, a, b): return 1.0          # multiplier on the risk of war
+    def _inherit(self, mum, dad): pass
+    def _new_village(self, new, parent): pass
+    def _war_done(self, t, a, b, killed): pass
+
     def __init__(self, rules: Rules, world: World | None = None):
         self.r = rules
         self.rng = np.random.default_rng(rules.seed * 7919 + 13)
@@ -115,7 +124,7 @@ class Simulation:
 
     def kill(self, mask):
         keep = ~mask
-        for a in ("age", "fem", "home", "gen", "gene", "F_in", "curio", "immune"):
+        for a in self.PER_AGENT:
             setattr(self, a, getattr(self, a)[keep])
 
     # ---------------------------------------------------------------- one year
@@ -215,6 +224,7 @@ class Simulation:
         self.gen = cat([self.gen, gen])
         self.curio = cat([self.curio, ((self.curio[mum] + self.curio[dad]) / 2 + g.normal(0, .15, k)).clip(.2, 2)])
         self.immune = cat([self.immune, np.full(k, -999, np.int32)])
+        self._inherit(mum, dad)
 
     def _epidemic(self, t, live, pop, crowd, sanit, medic):
         g = self.rng
@@ -244,7 +254,7 @@ class Simulation:
             self.immune[sick] = t; self.age[sick[die]] = 30000        # marked, removed below
             killed += int(die.sum()); s.disease = min(1, s.disease + 6 * die.sum() / len(here))
             for o in live:
-                if o.id not in hit and g.random() < np.exp(-self.dist(s, o) / (3.0 * (1 + s.fx("trade")))) * (1 - o.fx("quarantine")):
+                if o.id not in hit and g.random() < np.exp(-self.dist(s, o) / (3.0 * (1 + s.fx("trade")))) * (1 - o.fx("quarantine")) * self.link(s, o):
                     hit.add(o.id); front.append(o)
         self.kill(self.age == 30000)
         if killed > max(6, .03 * before):
@@ -270,13 +280,14 @@ class Simulation:
                     if k >= 16:
                         new = Settlement(len(self.sett), int(i[0]), int(i[1]), t, s.id, set(s.techs), houses=k * .5)
                         self.home[g.choice(cand, k, replace=False)] = new.id
-                        self.sett.append(new)
+                        self.sett.append(new); self._new_village(new, s)
                         self.log(t, "founding", .1 + .3 / len(self.sett), settlement=new.id, parent=s.id, settlers=k)
                         continue
             # otherwise individuals drift to less crowded neighbours
             opts = [o for o in self.live() if o.id != s.id and o.id < len(crowd) and crowd[o.id] < crowd[s.id] * .8]
+            opts = [o for o in opts if self.link(s, o) > 0]
             if opts:
-                wgt = np.array([np.exp(-self.dist(s, o) / 4) for o in opts])
+                wgt = np.array([np.exp(-self.dist(s, o) / 4) * self.link(s, o) for o in opts])
                 cand = np.where((self.home == s.id) & (self.age > 14) & (self.age < 45))[0]
                 mv = cand[g.random(len(cand)) < min(.06, press * .03)]
                 if len(mv):
@@ -306,7 +317,7 @@ class Simulation:
                         self.log(t, "discovery", .15 + tk.work / 60, tech=tk.key, label=tk.label, settlement=s.id, need=tk.need, pop=total)
             for o in live:                                          # ideas travel with traders
                 diff = o.techs - s.techs
-                if diff and o is not s and g.random() < .05 * np.exp(-self.dist(s, o) / (4 * (1 + o.fx("trade")))):
+                if diff and o is not s and g.random() < .05 * np.exp(-self.dist(s, o) / (4 * (1 + o.fx("trade")))) * self.link(s, o):
                     ok = [k for k in sorted(diff) if all(p in s.techs for p in BY_KEY[k].prereq)]
                     if ok:
                         s.techs.add(ok[g.integers(len(ok))])
@@ -328,7 +339,7 @@ class Simulation:
                 d = self.dist(a, b)
                 if d > 5 or min(pop[a.id], pop[b.id]) < 30:
                     continue
-                if g.random() < .035 * (a.grievance * b.grievance) ** 1.0 * np.exp(-d / 2.5):
+                if g.random() < .035 * (a.grievance * b.grievance) ** 1.0 * np.exp(-d / 2.5) * self.anger(a, b):
                     lethal = g.beta(2, 14) * (1 + max(a.fx("war"), b.fx("war")))
                     dead = np.zeros(len(self.age), bool); lost = []
                     pa = pop[a.id] / (pop[a.id] + pop[b.id]); aw = g.random() < pa ** 2 / (pa ** 2 + (1 - pa) ** 2)
@@ -341,7 +352,7 @@ class Simulation:
                     n0 = len(self.age); self.kill(dead); k = sum(lost)
                     pop = np.bincount(self.home, minlength=len(self.sett))
                     self.flags["wars"] = self.flags.get("wars", 0) + 1
-                    self.log(t, "war", min(1, .15 + 4 * k / n0), killed=k, before=n0, a=a.id, b=b.id, first=self.flags["wars"] == 1)
+                    self.log(t, "war", min(1, .15 + 4 * k / n0), killed=k, before=n0, a=a.id, b=b.id, first=self.flags["wars"] == 1); self._war_done(t, a, b, k)
 
     def _disaster(self, t):
         g = self.rng

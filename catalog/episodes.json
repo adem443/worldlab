@@ -19,7 +19,7 @@
     "environment"
    ],
    "engine": "civ",
-   "status": "planned",
+   "status": "ready",
    "youtube_id": null,
    "history": [
     [
@@ -58,14 +58,25 @@
     "trade"
    ],
    "engine": "civ",
-   "status": "planned",
+   "status": "simulating",
    "youtube_id": null,
-   "history": [],
+   "history": [
+    [
+     "2026-12-31T19:19:50Z",
+     "full",
+     "researching"
+    ],
+    [
+     "2026-12-31T19:19:50Z",
+     "full",
+     "simulating"
+    ]
+   ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
+     "status": "simulating",
      "youtube_id": null
     }
    ]
