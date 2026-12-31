@@ -13,7 +13,12 @@ NC = ["#2f6fb5", "#3f86c9", "#27568f"]; SC = ["#c8452f", "#d9663a", "#a93a2c"]; 
 
 
 class Set(K.Set):
+    stone = False
     def __init__(s, *a, **k): super().__init__(*a, **k); LAST[:] = [s]
+    def huts(s, L, *a):
+        """Late shots (year 540 on) get stone houses instead of thatched huts."""
+        if Set.stone: s.town([(x * 1.15, y + 3) for x, y in L], [2, 3, 2, 2, 3, 2, 2][:len(L)], 6.3, .8, lambda x, y: 0)
+        else: super().huts(L, *a)
     def folk(s, side, *a, **k): p = s.person(*a, **k); dress(p, side, len(s.P)); return p
 
 
@@ -82,7 +87,8 @@ def meet(D, a=0, mode="stand", look="gold", n=22):
 def family(D, a=0, look="night", babe=2, extra=0, mixed_crowd=False):
     """One parent from each side and the first child of both."""
     s = Set(D, look, CELL["n"], "meadow", 9, 7000, 24, 7); s.fire(0, 3.6, 1.1, 130); s.huts([(-7, 11), (6, 13), (0, 18)])
-    s.folk("n", -.72, 1.7, .15, "tend" if babe < 3 else "idle", 27, True); s.folk("s", .74, 1.75, 3.0, "tend" if babe < 3 else "idle", 29, False); c = s.person(0, 1.35, -1.57, "idle", babe); dress(c, "m", 1)
+    s.folk("n", -.72, 1.7, .15, "idle", 27, True); s.folk("s", .74, 1.75, 3.0, "idle", 29, False); c = s.person(0, 1.35, -1.57, "idle", babe); dress(c, "m", 1)
+    if look == "night": C.point((-1.4, -.9, s.z(0, 0) + 2.0), (1, .80, .56), 80, .4)
     for i in range(extra): t = i / max(extra, 1) * 3.0 + .1; s.folk("ns"[i % 2] if not mixed_crowd else "m", 5.0 * math.cos(t), 3.6 + 3.8 * math.sin(t), t + math.pi, ["idle", "cheer"][i % 2])
     return s.cam(*[((0, (-1.7, -2.9, 1.3), (0, 1.6, .75), 40, 2.0), (1, (-.5, -2.5, 1.0), (0, 1.6, .7), 44, 2.0)), ((0, (.2, -1.6, .72), (0, 1.4, .56), 46, 1.8), (1, (-.3, -1.35, .68), (0, 1.4, .56), 50, 1.8)), ((0, (1.6, -3.6, 1.2), (0, 2, .8), 36, 2.4), (1, (.4, -8.6, 3.4), (0, 3, .9), 30, 3))][a])
 
@@ -119,6 +125,22 @@ def woods(D, a):                                  # a scout sees smoke that is n
     return s.cam((0, (3.0, 9.0, 1.2), (0, 2.4, 1.1), 36, 2.4), (1, (2.2, 7.8, 1.3), (0, 3.0, 1.1), 38, 2.4))
 
 
+def writing(D, a):                                # the first written wall: invented signs, no real script
+    s = Set(D, "gold", (60, 24), "meadow", 10, 3500, 30, 5); r = np.random.default_rng(6); b = C.Build(4); b.box((0, 0, 1.2), (5.2, .3, 2.5), 0); y = -.165
+    for row in range(5):
+        x = -2.2
+        while x < 2.1:
+            w = r.uniform(.16, .26); z = 2.05 - row * .40
+            for _i in range(int(r.integers(2, 5))):
+                if r.random() < .5: b.box((x + r.uniform(0, w), y, z + r.uniform(-.03, .03)), (.028, .03, r.uniform(.12, .24)), 1)
+                else: b.box((x + w / 2, y, z + r.uniform(-.11, .11)), (w, .03, .028), 1)
+            x += w + (.10 if r.random() < .75 else .26)
+    s.put(b.mesh("written", [A.mat("#c9ab7c"), A.mat("#2a1d16")]), 0, 4.0); s.town([(-12, 9), (12, 9), (-6, 16), (6, 16)], [2, 3, 2, 2], 6.4)
+    p = [s.person(-1.5, 3.2, 1.3, "tend", 38, True), s.person(1.3, 2.3, 1.9, "idle", 8), s.person(2.0, 2.4, 1.7, "idle", 33, False), s.person(-2.7, 2.6, 1.0, "idle", 60)]
+    for i, q in enumerate(p): dress(q, "msmm"[i], i)
+    return s.cam(*[((0, (-2.6, -4.4, 1.7), (0, 3.6, 1.2), 34, 2.6), (1, (-.6, -3.2, 1.6), (0, 3.7, 1.3), 36, 2.6)), ((0, (-1.9, .9, 1.7), (-.5, 3.85, 1.6), 40, 2.4), (1, (1.2, .9, 1.6), (.7, 3.85, 1.4), 40, 2.4))][a])
+
+
 def trade(D, a=0, look="day", n=3, busy=False):
     s = Set(D, look, (74, 35) if not busy else (60, 24), "beach" if not busy else "meadow", 5, 6500, 24, 17); b = [A.basket(i, c) for i, c in enumerate(FR)]; pt = [A.pot(i) for i in range(6)]
     for i in range(3 if not busy else 9): s.put(b[i % 4], -1.0 - (i % 3) * .55, .2 + (i // 3) * .6, i, 1.05); s.put(pt[i % 6], 1.0 + (i % 3) * .5, .2 + (i // 3) * .6, i, 1.1)
@@ -129,11 +151,12 @@ def trade(D, a=0, look="day", n=3, busy=False):
 
 
 def feast(D, a=0, sides=None, look="night"):      # a wedding
-    s = Set(D, look, (60, 24), "meadow", 14, 6500, 26, 23); s.fire(0, 6.6, 1.8, 320); s.huts([(-12, 15), (0, 20), (12, 15)]); s.folk("n", -.42, 3.2, .5, "idle", 24, True); s.folk("s", .42, 3.2, 2.6, "idle", 26, False)
+    s = Set(D, look, (60, 24), "meadow", 14, 6500, 26, 23); s.fire(0, 6.6, 1.8, 320); s.huts([(-12, 15), (0, 20), (12, 15)]); s.folk("n", -.42, 3.2, -.75, "idle", 24, True); s.folk("s", .42, 3.2, -2.4, "idle", 26, False)
     for i in range(30):
         t = i / 30 * 6.283; R = 4.4 + 1.2 * (i % 2)
         if abs((t + 1.571 + math.pi) % 6.283 - math.pi) < .5: continue
         p = s.person(R * math.cos(t), 4.6 + R * math.sin(t), t + math.pi, "cheer" if i % 3 else "idle"); dress(p, sides(i, p, 30) if sides else "ns"[math.cos(t) > 0], i)
+    C.point((-1.8, -.4, s.z(0, 0) + 2.6), (1, .80, .56), 170, .5); C.point((1.8, .2, s.z(0, 0) + 2.4), (1, .74, .5), 90, .5)
     return s.cam(*[((0, (-2.0, -4.6, 1.8), (0, 4, 1.1), 32, 2.6), (1, (.6, -2.6, 1.4), (0, 3.4, 1.05), 38, 2.4)), ((0, (0, -.6, 1.25), (0, 3.2, 1.05), 42, 2.0), (1, (0, -6.4, 3.0), (0, 4.4, 1.0), 30, 3))][a])
 
 
@@ -155,7 +178,7 @@ def last_two(D, n=2):
 
 
 # ------------------------------------------------------------------ the island, coloured by ancestry
-def tint(q): return lerp(np.array(hexc("2f8fff")[:3]), np.array(hexc("ff4a26")[:3]), np.clip(q, 0, 1))
+def tint(q): return lerp(np.array(hexc("0a5cff")[:3]), np.array(hexc("ff2408")[:3]), np.clip(q, 0, 1))
 
 
 def chart(D, y0, y1, look, k0, k1, c=(0, 0), size=1.0, only=None, **k):
@@ -163,7 +186,7 @@ def chart(D, y0, y1, look, k0, k1, c=(0, 0), size=1.0, only=None, **k):
     st = json.loads((ROOT / "runs/two_civilizations/sim/stats.json").read_text()); box = []; up = K.air(D, y0, y1, look, k0, k1, c, extra=box.append, **k); isl = box[0]; Q = {}
     for i, (x, y, z) in isl.cent.items():
         b = C.Build(5); b.ico((0, 0, 0), 1, 0, 3); b.tube([(0, 0, -6), (0, 0, 0)], [.10, .16], 0, 8)
-        m = C.M(f"tint{i}"); e = m.n("ShaderNodeEmission", {"Strength": 3.0 if look in ("night", "dusk") else 2.0}); mt = m.done(e.outputs[0], False); o = C.obj(b.mesh(f"beacon{i}", [mt]), "beacon", (x, y, z)); o.visible_shadow = False; Q[i] = (o, e, z)
+        m = C.M(f"tint{i}"); e = m.n("ShaderNodeEmission", {"Strength": .9 if look in ("night", "dusk") else 1.15}); mt = m.done(e.outputs[0], False); o = C.obj(b.mesh(f"beacon{i}", [mt]), "beacon", (x, y, z)); o.visible_shadow = False; Q[i] = (o, e, z)
     p0, p1 = k.get("pause", (.3, .8))
     def go(t):
         up(t); u = float(np.clip((t - p0) / max(D - p0 - p1, .1), 0, 1)); yr = lerp(y0, y1, u); T = isl.h.towns(yr); a = int(yr // 5) * 5; b_ = min(a + 5, 1000); f = (yr - a) / 5; A0, A1 = (st[v]["share_b"] for v in (a, b_))
@@ -178,7 +201,7 @@ def isles(D, mode):
     """Sixteen real terrains with their real landing sites; the lights show what the 1,000 recorded years did."""
     from worldlab.sim.terrain import make_island
     R = json.loads((ROOT / "runs/two_civilizations/sim/ensemble.json").read_text()); two_, one_ = R[:16], R[16:]; K.light((("2c4570", .0016, .6), (24, 238, .95, 4.4, (1, .80, .62), 1.5, "1a2f5c", "5a78ac")))(); sp, L = 21, 18; lin = lambda h: np.array(hexc(h)[:3]); g = np.linspace(-.5, .5, 192) * L; X, Y = np.meshgrid(g, -g); m = C.M("isl"); mt = m.done(m.bsdf(m.attr("col").outputs["Color"], .9, m.bump(m.noise(6, 3), .4, .08))); BL = []
-    GL = dict(n=C.glow("north", "2f8fff", 5), s=C.glow("south", "ff4a26", 5), g=C.glow("gold", "ffc45c", 5), r=C.glow("war", "ff1a10", 6))
+    GL = dict(n=C.glow("north", "0a5cff", 2.2), s=C.glow("south", "ff2408", 2.2), g=C.glow("gold", "ffc45c", 5), r=C.glow("war", "ff1a10", 6))
     for i, e in enumerate(two_):
         w = make_island(e["seed"]); z = w.height[::2, ::2]; px, py = (i % 4 - 1.5) * sp, (1.5 - i // 4) * sp; Z = np.where(z > 0, z / 100 * 1.5 * L / 160 * 1.6, -.25); c = lin("35552b") * np.ones(z.shape + (3,)); c = lerp(c, lin("857c70"), smooth(420, 700, z)[..., None]); c = lerp(c, lin("e9edf2"), smooth(900, 1020, z)[..., None]); c = lerp(c, lin("e3cd9b"), (1 - smooth(4, 26, z))[..., None])
         me = I.grid_mesh(X + px, Y + py, Z, "w"); I.add_attr(me, "col", c.reshape(-1, 3)); me.materials.append(mt); C.obj(me, "w"); n = z.shape[0]
@@ -198,8 +221,11 @@ def isles(D, mode):
     return up
 
 
-def _bind(f):
-    def g(D): K.W, K.H, K.EV = W, H, EV; return f(D)
+LATE = "a22c a28a a28b a30a a30b a31a a31b a34b a38b a39a".split()
+
+
+def _bind(k, f):
+    def g(D): K.W, K.H, K.EV = W, H, EV; Set.stone = k in LATE; return f(D)
     return g
 
 
@@ -213,19 +239,19 @@ SHOTS = {
  "a07a": _(trade, 1), "a07b": _(chart, 11, 50, "day", ((-30, -100, 46), (-6, 0, 0)), ((-54, -92, 42), (-6, 0, 0)), size=1.8), "a07c": _(chart, 50, 50, "dusk", ((-50, -70, 30), (-8, 4, 0)), ((-64, -50, 34), (-8, 4, 0)), size=1.6, lights=.8), "a08a": _(village, "n", "gold", 0, 18), "a08b": _(village, "s", "gold", 0, 18, rs=6),
  "a09a": dressed(P_("f07b"), lambda *a: "n"), "a09b": dressed(P_("f09a"), lambda *a: "n"), "a10a": _(family, 1), "a10b": _(family, 0), "a10c": _(family, 2, "dusk", 2, 14), "a11a": dressed(P_("f09b"), lambda *a: "s"), "a11b": _(chart, 80, 200, "day", hi, hi2, size=1.5),
  "a12a": _(meet, 1, "stand", "mist"), "a12b": _(chart, 200, 200, "gold", ((50, -80, 36), (6, 0, 0)), ((30, -96, 44), (2, 0, 0)), size=1.5), "a12c": _(village, "n", "gold", 1, 14, sides=mixture(.35, .35)), "a13a": _(feast, 0),
- "a14a": dressed(P_("f16a"), lambda *a: "s"), "a14b": air(60, 76, "gold", ((-60, 10, 26), (-22, 26, 0)), ((-48, -6, 30), (-22, 26, 0)), fires=True), "a14c": dressed(P_("f06a"), half), "a15a": dressed(P_("f18a"), ev), "a16a": _(chart, 284, 284, "night", ((30, -60, 26), (10, -24, 0)), ((22, -66, 30), (8, -24, 0)), size=1.2, lights=1.8, only=(4, 8)),
+ "a14a": dressed(P_("f16a"), lambda *a: "s"), "a14b": air(60, 76, "gold", ((-60, 10, 26), (-22, 26, 0)), ((-48, -6, 30), (-22, 26, 0)), fires=True), "a14c": dressed(P_("f06a"), half), "a15a": dressed(P_("f18a"), ev), "a16a": _(chart, 284, 284, "night", ((-14, -36, 20), (-12, 2, 0)), ((-12, -30, 16), (-12, 2, 0)), c=8, size=1.0, lights=2.6, only=(4, 8)),
  "a16b": dressed(P_("f12a"), sidewar("n", "s")), "a16c": dressed(_(K.battle, 2), sidewar("s", "s")), "a16d": dressed(P_("f12b"), lambda *a: "s"), "a17a": _(chart, 284, 290, "dawn", hi2, hi, size=1.5), "a17b": dressed(P_("f19a"), mixture(.23, .25)),
- "a18a": air(336, 336, "night", ((-40, -80, 34), (-2, 0, 0)), ((-20, -92, 42), (0, 0, 0)), lights=2.4, dark=lambda i, u: K.spread(i, u, 336)), "a18b": dressed(P_("f20a"), half), "a18c": _(village, "n", "night", 0, 8, sides=half), "a18d": dressed(P_("f05b"), half),
+ "a18a": air(336, 336, "dusk", ((-40, -80, 34), (-2, 0, 0)), ((-20, -92, 42), (0, 0, 0)), lights=5, dark=lambda i, u: K.spread(i, u, 336)), "a18b": dressed(P_("f20a"), half), "a18c": _(village, "n", "night", 0, 8, sides=half), "a18d": dressed(P_("f05b"), half),
  "a19a": dressed(P_("f22b"), sidewar("s", "s")), "a19b": dressed(_(K.battle, 1), sidewar("s", "s")), "a19c": air(352, 440, "dusk", ((70, -76, 34), (10, -4, 0)), ((88, -48, 38), (12, 0, 0)), lights=1.0), "a20a": air(440, 490, "grey", ((-90, -60, 36), (-4, 0, 0)), ((-100, -24, 42), (0, 0, 0))), "a20b": dressed(_(K.battle, 0), sidewar("n", "s")), "a20c": dressed(_(K.after, 1), ev),
  "a21a": dressed(_(K.battle, 1), both), "a21b": dressed(_(K.battle, 2), both), "a22a": dressed(P_("f29a"), both), "a22b": _(chart, 794, 794, "night", ((60, -70, 32), (8, -4, 0)), ((38, -88, 40), (4, -2, 0)), size=1.3, lights=2.0), "a22c": _(village, "s", "dusk", 1, 14, sides=both, rs=12),
  "a23a": dressed(P_("f25b"), both), "a23b": dressed(P_("f21c"), both), "a23c": dressed(P_("f27a"), both), "a23d": air(500, 600, "gold", ((-96, -50, 38), (-4, 2, 0)), ((-84, -88, 46), (0, 0, 0))), "a24a": _(trade, 0, "gold", 6, True), "a24b": _(chart, 500, 600, "day", ((66, -84, 40), (10, -6, 0)), ((40, -104, 50), (6, -4, 0)), size=1.3),
  "a25a": dressed(P_("f20a"), both), "a25b": air(663, 663, "night", ((-30, -88, 40), (0, 2, 0)), ((-12, -106, 54), (0, 0, 0)), lights=2.6, dark=lambda i, u: K.spread(i, u, 663)), "a25c": dressed(P_("f30a"), both), "a25d": dressed(P_("f05a"), both), "a25e": air(731, 731, "night", ((50, -78, 34), (6, -2, 0)), ((70, -66, 40), (8, 0, 0)), lights=2.4, dark=lambda i, u: K.spread(i, u, 731)),
- "a26a": dressed(P_("f15a"), both), "a26b": dressed(P_("f28a"), both), "a26c": dressed(P_("f28b"), both), "a27a": dressed(P_("f25a"), both), "a27b": _(fading, 12, 12), "a27c": _(fading, 12, 6, "gold", 1), "a27d": _(fading, 6, 1, "dusk"), "a28a": _(village, "n", "gold", 0, 16, sides=most, rs=14), "a28b": _(feast, 0, most, "dusk"), "a28c": _(last_two), "a28d": _(last_two, 0),
+ "a26a": dressed(P_("f15a"), both), "a26b": _(writing, 0), "a26c": _(writing, 1), "a27a": dressed(P_("f25a"), both), "a27b": _(fading, 12, 12), "a27c": _(fading, 12, 6, "gold", 1), "a27d": _(fading, 6, 1, "dusk"), "a28a": _(village, "n", "gold", 0, 16, sides=most, rs=14), "a28b": _(feast, 0, most, "dusk"), "a28c": _(last_two), "a28d": _(last_two, 0),
  "a29a": _(meet, 2, "vanish", "dusk"), "a30a": _(feast, 1, most), "a30b": _(village, "n", "gold", 2, 20, sides=most, rs=22), "a30c": _(custom, 0), "a30d": _(chart, 940, 940, "gold", ((-20, -60, 26), (0, 0, 0)), ((-6, -112, 62), (0, -2, 0)), size=1.3), "a30e": _(custom, 1), "a30f": dressed(P_("g05b"), most),
  "a31a": _(village, "s", "gold", 0, 18, sides=mixture(0, .5)), "a31b": _(village, "s", "day", 2, 18, sides=mixture(0, .08), rs=8), "a32a": dressed(P_("f27b"), most), "a32b": air(1000, 1000, "dawn", ((-22, 28, 14), (0, 0, .6)), ((-40, 56, 28), (0, -4, 0)), lights=.3), "a32c": dressed(P_("g04a"), most),
  "a33a": _(chart, 1000, 1000, "dusk", ((20, -130, 60), (0, 0, 0)), ((30, -170, 96), (0, 0, 0)), size=1.3, lights=1.0), "a33b": _(isles, "intro"), "a33c": _(isles, "gone"), "a33d": _(isles, "after"), "a33e": _(chart, 554, 560, "dusk", ((-60, -84, 40), (-2, 0, 0)), ((-40, -100, 48), (0, 0, 0)), size=1.3, lights=1.0), "a33f": dressed(P_("f19a"), half), "a34a": _(isles, "lang"), "a34b": _(family, 2, "dusk", 9, 14, True), "a35a": _(isles, "war"), "a35b": _(isles, "child"),
  "a36a": _(isles, "together"), "a36b": dressed(_(landing, "s"), ev), "a36c": air(0, 0, "day", ((-80, -70, 30), (-4, 0, 0)), ((-60, -92, 38), (0, 0, 0))), "a36d": dressed(P_("f13a"), ev), "a36e": dressed(P_("f07b"), half), "a37a": _(meet, 0, "stand", "dusk"), "a37b": _(feast, 0), "a37c": air(0, 0, "dawn", ((40, -90, 34), (4, 0, 0)), ((20, -104, 44), (0, 0, 0))),
  "a38a": dressed(P_("f22b"), sidewar("n", "s")), "a38b": _(feast, 1), "a39a": _(family, 1, "gold", 6), "a11c": _(village, "s", "gold", 1, 16, sides=mixture(.4, .5), rs=17), "a12d": _(chart, 200, 200, "day", ((-60, 40, 34), (-8, 6, 0)), ((-44, 66, 44), (-4, 0, 0)), size=1.5), "a17c": _(feast, 1, half), "a22d": dressed(_(K.battle, 0, True), sidewar("s", "s")), "a22e": _(chart, 736, 736, "night", ((-60, -76, 30), (-4, 0, 0)), ((-46, -92, 40), (0, 0, 0)), size=1.3, lights=2.0),
  "a26d": dressed(P_("g05a"), both), "a26e": air(743, 900, "day", ((-20, -130, 60), (0, 0, 0)), ((20, -124, 54), (0, 0, 0)), sun=25), "a28e": air(940, 940, "dusk", ((30, -96, 26), (0, 0, 1)), ((44, -110, 34), (0, 0, 1)), lights=1.2), "a28f": air(940, 940, "night", ((4, -110, 60), (0, -2, 0)), ((0, -134, 88), (0, 0, 0)), lights=2.2), "a32d": dressed(P_("f19b"), most), "a35c": _(isles, "child2"),
- "a40a": dressed(P_("g05a"), most), "a40b": air(0, 0, "dawn", ((-3, -26, 9), (0, 6, .8)), ((-1, -18, 6), (0, 6, .8)), n=5)}
-SHOTS = {k: _bind(f) for k, f in SHOTS.items()}
+ "a40a": dressed(P_("g05a"), most), "a40b": air(0, 0, "dawn", ((-3, -26, 9), (0, 6, .8)), ((-1, -18, 6), (0, 6, .8)), 1, n=5)}
+SHOTS = {k: _bind(k, f) for k, f in SHOTS.items()}

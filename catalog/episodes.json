@@ -58,7 +58,7 @@
     "trade"
    ],
    "engine": "civ",
-   "status": "simulating",
+   "status": "ready",
    "youtube_id": null,
    "history": [
     [
@@ -70,13 +70,28 @@
      "2026-12-31T19:19:50Z",
      "full",
      "simulating"
+    ],
+    [
+     "2026-12-31T20:09:48Z",
+     "full",
+     "scripting"
+    ],
+    [
+     "2026-12-31T20:09:48Z",
+     "full",
+     "visuals"
+    ],
+    [
+     "2026-12-31T20:09:48Z",
+     "full",
+     "ready"
     ]
    ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "simulating",
+     "status": "ready",
      "youtube_id": null
     }
    ]
