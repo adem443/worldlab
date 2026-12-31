@@ -102,7 +102,7 @@ def main():
         for x in a.stills.split(","): Image.frombytes("RGB", (W, H), _frame((round(float(x) * 30), cfg))).save(f"{a.out}_{x}.png")
         return
     out = Path(a.out) if a.out else run / f"{a.episode}_{a.cut}.mp4"; loudnorm(str(run / "audio/mix_raw.wav"), str(run / "audio/master.wav")); srt(tl, out.with_suffix(".srt"))
-    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", str(run / "audio/master.wav"), "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "slow" if a.step == 1 else "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", str(run / "audio/master.wav"), "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "slow" if a.step == 1 else "veryfast", "-crf", "18", "-maxrate", "20M", "-bufsize", "40M", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
     with ProcessPoolExecutor(a.workers) as ex:
         for b in ex.map(_frame, ((n, cfg) for n in range(N)), chunksize=4): ff.stdin.write(b)
     ff.stdin.close(); assert ff.wait() == 0; print(out)
