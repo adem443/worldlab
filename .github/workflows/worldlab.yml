@@ -4,7 +4,7 @@ name: worldlab-video
 on:
   workflow_dispatch:
     inputs:              # leave both empty for a normal production
-      reuse_run: { description: "Repair: id of an earlier run whose frames are kept", default: "" }
+      reuse_run: { description: "Repair: earlier runs whose frames are kept, oldest first, comma separated", default: "" }
       redo: { description: "Repair: shots to render again, comma separated", default: "" }
   schedule:            # GitHub starts these hours late; ci_gate.py lets only the first one after 23:00 through
     - cron: "7 14-23 * * *"
@@ -63,10 +63,12 @@ jobs:
         with: { path: ~/.cache/worldlab, key: worldlab-models-v1 }
       - run: bash setup.sh
       - run: python -m unittest discover tests
+      - id: first
+        run: echo "id=${REUSE%%,*}" >> "$GITHUB_OUTPUT"
       - name: Repair run, same simulation and voice as the run being repaired
         if: inputs.reuse_run
         uses: actions/download-artifact@v4
-        with: { name: run-base, path: runs, run-id: "${{ inputs.reuse_run }}", github-token: "${{ github.token }}" }
+        with: { name: run-base, path: runs, run-id: "${{ steps.first.outputs.id }}", github-token: "${{ github.token }}" }
       - run: python pipeline.py "${{ needs.gate.outputs.episode }}" "${{ needs.gate.outputs.cut }}" --until score
       - uses: actions/upload-artifact@v4
         with: { name: run-base, path: runs, retention-days: 3 }
@@ -115,10 +117,16 @@ jobs:
           bash setup.sh
       - uses: actions/download-artifact@v4
         with: { name: run-base, path: runs }
-      - name: Repair run, frames that are kept
+      - name: Repair run, frames that are kept (a later run replaces whole shots of an earlier one)
         if: inputs.reuse_run
-        uses: actions/download-artifact@v4
-        with: { pattern: "frames-*", path: runs, merge-multiple: true, run-id: "${{ inputs.reuse_run }}", github-token: "${{ github.token }}" }
+        env: { E: "${{ needs.gate.outputs.episode }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for r in ${REUSE//,/ }; do
+            gh run download "$r" -p 'frames-*' -D kept
+            for d in kept/*/"$E"/frames/*/; do rm -rf "runs/$E/frames/$(basename "$d")"; done
+            mkdir -p "runs/$E/frames"; for a in kept/*/; do cp -rl "$a$E/frames/." "runs/$E/frames/"; done; rm -rf kept
+          done
+          echo "$(find "runs/$E/frames" -name '*.jpg' | wc -l) frames kept"
       - name: Repair run, drop the shots that were rendered again
         if: inputs.reuse_run
         env: { E: "${{ needs.gate.outputs.episode }}" }

@@ -139,8 +139,14 @@ class Island:
         self.tree.set("scl", self.ts * alive * (1 + .0 * fire)); self.tree.set("fire", fire)
         n = np.zeros(max(self.cent) + 1); lv = np.zeros(len(n))
         for k, r in T.items(): n[k] = r[3] / PEOPLE_PER_HOUSE; lv[k] = r[5]
-        n = np.where(n > 0, np.maximum(n, 3), 0); g = np.clip(n[self.own] - self.idx, 0, 1); L = lv[self.own]; big = n[self.own] > 45
-        style = np.where(L >= 1.4, np.where(self.hu < .6 * np.exp(-self.idx / 70) + .1, 3, 2), np.where(L >= .4, np.where(self.hu < .65, 2, 1), np.where((year > 164) & (self.hu < .55), 1, 0)))
+        n = np.where(n > 0, np.maximum(n, 3), 0); g = np.clip(n[self.own] - self.idx, 0, 1); big = n[self.own] > 45
+        # a village rebuilds house by house over two decades, never all roofs in one frame
+        q = (self.hu * 313 % 1 * 12).astype(int); lag = q * 1.8; L = lv[self.own].astype(float)
+        for b in range(1, 12):
+            old = lv.copy(); old_t = self.h.towns(max(0, year - b * 1.8))
+            for k, r in old_t.items(): old[k] = r[5]
+            L = np.where(q == b, old[self.own], L)
+        style = np.where(L >= 1.4, np.where(self.hu < .6 * np.exp(-self.idx / 70) + .1, 3, 2), np.where(L >= .4, np.where(self.hu < .65, 2, 1), np.where((year - lag > 164) & (self.hu < .55), 1, 0)))
         kind = style * 6 + (self.hu * 997).astype(int) % 6; civic = (self.idx == 0) & big & (L >= .4); kind = np.where(civic, 24, kind)
         self.house.set("kind", kind); self.house.set("scl", self.hs * np.where(civic, 1.5, 1) * (1 - (1 - g) ** 3) * np.where(style == 0, .85, 1))
         on = (self.hu * 7.13 % 1 < .78) * lights * (.75 + .5 * (self.hu * 31 % 1))
