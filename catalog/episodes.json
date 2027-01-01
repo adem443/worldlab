@@ -19,7 +19,7 @@
     "environment"
    ],
    "engine": "civ",
-   "status": "qc",
+   "status": "failed",
    "youtube_id": null,
    "history": [
     [
@@ -46,13 +46,18 @@
      "2027-01-01T02:40:43Z",
      "full",
      "qc"
+    ],
+    [
+     "2027-01-01T02:46:49Z",
+     "full",
+     "failed"
     ]
    ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "qc",
+     "status": "failed",
      "youtube_id": null
     }
    ]
