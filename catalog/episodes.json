@@ -19,7 +19,7 @@
     "environment"
    ],
    "engine": "civ",
-   "status": "ready",
+   "status": "producing",
    "youtube_id": null,
    "history": [
     [
@@ -31,13 +31,38 @@
      "2026-12-31T15:02:59Z",
      "full",
      "ready"
+    ],
+    [
+     "2026-12-31T20:06:41Z",
+     "full",
+     "producing"
+    ],
+    [
+     "2027-01-01T01:37:46Z",
+     "full",
+     "editing"
+    ],
+    [
+     "2027-01-01T02:40:43Z",
+     "full",
+     "qc"
+    ],
+    [
+     "2027-01-01T02:46:49Z",
+     "full",
+     "failed"
+    ],
+    [
+     "2027-01-01T02:46:59Z",
+     "full",
+     "producing"
     ]
    ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "ready",
+     "status": "producing",
      "youtube_id": null
     }
    ]

@@ -3,6 +3,9 @@ name: worldlab-video
 # Result: a DRAFT release holding the mp4. Nothing is uploaded to YouTube.
 on:
   workflow_dispatch:
+    inputs:              # leave both empty for a normal production
+      reuse_run: { description: "Repair: id of an earlier run whose frames are kept", default: "" }
+      redo: { description: "Repair: shots to render again, comma separated", default: "" }
   schedule:            # GitHub starts these hours late; ci_gate.py lets only the first one after 23:00 through
     - cron: "7 14-23 * * *"
     - cron: "7 0-2 * * *"
@@ -12,10 +15,12 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: worldlab-${{ github.event_name == 'push' && github.ref || 'production' }}
+  group: worldlab-${{ github.event_name == 'push' && github.ref || inputs.reuse_run && 'repair' || 'production' }}
   cancel-in-progress: false
 env:
   SMOKE: ${{ github.event_name == 'push' }}
+  REUSE: ${{ inputs.reuse_run }}
+  REDO: ${{ inputs.redo }}
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -58,6 +63,10 @@ jobs:
         with: { path: ~/.cache/worldlab, key: worldlab-models-v1 }
       - run: bash setup.sh
       - run: python -m unittest discover tests
+      - name: Repair run, same simulation and voice as the run being repaired
+        if: inputs.reuse_run
+        uses: actions/download-artifact@v4
+        with: { name: run-base, path: runs, run-id: "${{ inputs.reuse_run }}", github-token: "${{ github.token }}" }
       - run: python pipeline.py "${{ needs.gate.outputs.episode }}" "${{ needs.gate.outputs.cut }}" --until score
       - uses: actions/upload-artifact@v4
         with: { name: run-base, path: runs, retention-days: 3 }
@@ -84,6 +93,7 @@ jobs:
       - name: Render slice (retries continue at the missing frame)
         run: |
           if [ "$SMOKE" = true ]; then A="--shard ${{ matrix.shard }}/2 --step 60 --scale .25"; else A="--shard ${{ matrix.shard }}/${{ strategy.job-total }}"; fi
+          [ -n "$REDO" ] && A="$A --only $REDO"
           for try in 1 2 3; do python -m worldlab.render.run_episode "${{ needs.gate.outputs.episode }}" "${{ needs.gate.outputs.cut }}" $A && exit 0; sleep 5; done; exit 1
       - uses: actions/upload-artifact@v4
         with: { name: "frames-${{ matrix.shard }}", path: runs/*/frames, retention-days: 3, compression-level: 0, overwrite: true }
@@ -105,6 +115,14 @@ jobs:
           bash setup.sh
       - uses: actions/download-artifact@v4
         with: { name: run-base, path: runs }
+      - name: Repair run, frames that are kept
+        if: inputs.reuse_run
+        uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: runs, merge-multiple: true, run-id: "${{ inputs.reuse_run }}", github-token: "${{ github.token }}" }
+      - name: Repair run, drop the shots that were rendered again
+        if: inputs.reuse_run
+        env: { E: "${{ needs.gate.outputs.episode }}" }
+        run: for s in ${REDO//,/ }; do rm -rf "runs/$E/frames/$s"; done
       - uses: actions/download-artifact@v4
         with: { pattern: "frames-*", path: runs, merge-multiple: true }
       - name: Edit
@@ -138,5 +156,6 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main }
       - run: |
+          python3 catalog_db.py set "${{ needs.gate.outputs.episode }}" "${{ needs.gate.outputs.cut }}" producing || true    # another run may have recorded its own failure meanwhile
           python3 catalog_db.py set "${{ needs.gate.outputs.episode }}" "${{ needs.gate.outputs.cut }}" "${{ needs.finish.result == 'success' && 'produced' || 'failed' }}"
           bash ci_save.sh
