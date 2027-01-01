@@ -64,6 +64,19 @@ def hud(im, sh, u, st, spec, alpha, accent):
     d.rounded_rectangle((x, yy - 14 * k, x + w, yy - 4 * k), 5 * k, fill=(0, 0, 0, int(105 * alpha))); d.rounded_rectangle((x, yy - 14 * k, x + max(w * fr, 10 * k), yy - 4 * k), 5 * k, fill=hot + (int(255 * alpha),)); shadow_text(im, (x + w + 16 * k, yy), f"{fr * 100:.0f}% forest", f2, dim, "ls", alpha=alpha)
 
 
+def hud_economy(im, L, u, st, spec, alpha):
+    """Town economy: the date is the hero; under it the two or three numbers the line is about."""
+    W, H = im.size; k = H / 1080; a, b = spec["months"]; q = float(np.clip((u - .2) / max(L - .9, .1), 0, 1)); m = int(round(a + (b - a) * q)); s = spec["old"] if m < 0 else st[m]; white, dim = (255, 255, 255, 255), (255, 255, 255, 205); x, y = 84 * k, 84 * k; put = lambda xy, t, f, c: shadow_text(im, xy, t, f, c, "ls", alpha=alpha); d = ImageDraw.Draw(im)
+    years = max(abs(a), abs(b)) >= 24 or (a == b and a == 12); put((x, y + 14 * k), "BEFORE THE GIFT" if m < 0 else "YEARS AFTER THE GIFT" if years else "MONTHS AFTER THE GIFT", font(24 * k, 600, 110), dim); yy = y + 100 * k
+    if m >= 0: put((x - 4 * k, yy), str(m // 12 if years else m), font(98 * k, 800, 88), white); yy += 52 * k
+    else: yy = y + 66 * k
+    for row in spec["rows"]:
+        lab, val, fr, col = dict(work=("at work", f"{s['work'] * 100:.0f}%", s["work"], (142, 196, 92)), food=("food for a month", f"${s['food']:,.0f}", None, None), wage=("pay for a month", f"${s['wage']:,.0f}", None, None), gap=("inequality", f"{s['gini']:.2f}", s["gini"], (240, 128, 48)))[row]
+        f1, f2 = font(34 * k, 750, 96), font(27 * k, 480, 100); put((x, yy), val, f1, white); put((x + f1.getlength(val) + 10 * k, yy), lab, f2, dim); yy += 24 * k
+        if fr is not None: d.rounded_rectangle((x, yy - 10 * k, x + 330 * k, yy), 5 * k, fill=(0, 0, 0, int(105 * alpha))); d.rounded_rectangle((x, yy - 10 * k, x + max(330 * k * fr, 10 * k), yy), 5 * k, fill=col + (int(255 * alpha),)); yy += 24 * k
+        yy += 26 * k
+
+
 def _frame(job):
     n, cfg = job; C, tl, st, src, (W, H), step = cfg; fps = 30; t = n / fps; sh = next(s for s in tl["shots"][::-1] if t >= s["start"] - 1e-6); u = t - sh["start"]; i = tl["shots"].index(sh); L = sh["end"] - sh["start"]
     def load(s, k):
@@ -77,7 +90,7 @@ def _frame(job):
     end = tl["duration"]; a = a * np.clip((end - t) / .45, 0, 1) if t > end - .45 else a; a = a * min(1, (n + 2) / 6)
     if C["hud"].get(sh["id"]): yy, xx = np.ogrid[0:H, 0:W]; a = a * (1 - .34 * np.clip(1 - ((xx / (W * .30)) ** 2 + (yy / (H * .34)) ** 2), 0, 1))[..., None]      # soft shade keeps the counters readable on bright skies
     im = Image.fromarray((a.clip(0, 1) * 255).astype(np.uint8)).convert("RGBA"); ov = Image.new("RGBA", (W, H)); ac = tuple(C["accent"]); sp = C["hud"].get(sh["id"])
-    if sp: hud(ov, L, u, st, sp, float(np.clip(u / .35, 0, 1) if sp.get("in", 1) else 1), ac)
+    if sp: al = float(np.clip(u / .35, 0, 1) if sp.get("in", 1) else 1); hud_economy(ov, L, u, st, sp, al) if "months" in sp else hud(ov, L, u, st, sp, al, ac)
     for o in C["cards"]:
         if o["shot"] == sh["id"] and o["from"] <= u < o.get("to", 99):
             f = font(o["size"] * H / 1080, o.get("w", 600), o.get("wd", 100)); shadow_text(ov, (W * o["x"], H * o["y"]), o["text"], f, tuple(o.get("color", (255, 255, 255))) + (255,), o.get("anchor", "ls"), alpha=float(np.clip((u - o["from"]) / .3, 0, 1) * np.clip((o.get("to", 99) - u) / .3, 0, 1)))

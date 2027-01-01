@@ -1,0 +1,2098 @@
+{
+ "title": "I Gave Everyone $1 Million and Simulated 100 Years",
+ "voice": "am_michael",
+ "speed": 0.97,
+ "fps": 30,
+ "tail": 1.2,
+ "score": "long",
+ "claims": [
+  "old['house'] < 5000 and house[120] > 260000",
+  "17000 < 1000000 / (food[120] / old['food']) < 17500",
+  "half_below > 25.9 and median[312] < 1000000 and min(median[:300]) > 1000000",
+  "1/6.5 < meals_lows[0] < 1/5.8",
+  "adults[0] == 612 and money_ok",
+  "old['work'] > .9 and old['work'] < .91 and round(old['wage']) == 882 and round(old['food']) == 351",
+  "old['top10'] > .33 and old['top10'] < .34 and .15 < old['bottom50'] < .155 and round(old['gini'], 2) == .51 and gini[0] < .005",
+  "round(work[0], 2) == .53 and round(work[1], 2) == .28 and round(work[2], 2) == .19 and low_month == 2",
+  "meals[0] == 1 and meals[1] == 1 and meals[2] < .5",
+  "hungry_months == 4 and back == 1.75",
+  "round(work[6], 1) == .5 and round(work[12], 2) == .67",
+  "3 <= food[12] / old['food'] < 3.2 and 8.9 < food[24] / old['food'] < 9.1 and 24.5 < food[60] / old['food'] < 25.2 and round(food[120] / old['food']) == 57 and food[120] > 20000",
+  "round(wage[120] / old['wage']) == 56",
+  "landlords[10] == 0 and landlords[11] == 10 and tenants[11] > 0",
+  "rich[11] > 2e6 and max(rich[:11]) < 2e6",
+  "round(gini[60], 2) == .19 and round(gini[120], 2) == .34 and round(gini[240], 2) == .43 and bottom50[240] < .2",
+  "poor[120] == 97",
+  "who['10']['rich_again'] == .16 and who['10']['from_poor_half'] > .5 and .44 < who['10']['owners'] < .5",
+  "1 < who['10']['skill'] < 1.2 and 1 < who['10']['thrift'] < 1.2",
+  "who['stayed_n'] == 83 and 1.085 < who['stayed'] / who['quit'] < 1.1 and stayed_won == 16",
+  "opened_all == 82 and closed_all == 33",
+  "landlords[360] == 105 and tenants[360] == 66",
+  "max(gini[360:]) < .51 and min(gini[360:]) > .4",
+  "who['richest']['age'] == 52 and who['richest']['firms'] == 8 and 13.7e6 < who['richest']['wealth'] < 14e6",
+  "round(median[1200] / 1000) == 968",
+  "237 < 1000000 / old['food'] / 12 < 238 and 6 < 1000000 / food[1200] / 12 < 6.5",
+  "round(gini[1200], 2) == .45 and round(ctrl['gini'][1200], 2) == .49",
+  "towns == 16 and controls == 16 and max(lows) < .45 and low_latest <= 3 and half_work[0] < .25 and half_work[1] > .85 and half_wage > 10 and max(backs) < 2",
+  "round(gini_end, 2) == .48 and round(gini_end_control, 2) == .49 and abs(real_wage - 1) < .01",
+  "6.0e8 < adults[0] * 1e6 < 6.2e8",
+  "half_towns == 16 and round(half_mid['1']) == 24 and round(half_mid['5']) == 5 and round(half_mid['10']) == 3 and half_mid['20'] < 2",
+  "min(meals) == meals[2] and min(ctrl['meals']) > .75"
+ ],
+ "shots": [
+  {
+   "id": "a01a",
+   "pre": 0.12,
+   "post": 0.3,
+   "say": [
+    "Everyone in this town just became a millionaire."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a01b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Two months later, they are running out of food."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a01c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Nobody stole it. Nobody burned the fields.",
+    "People just stopped going to work."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a01d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "But that isn't the strange part."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a01e",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The strange part is what one hundred years did to their million."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a02a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "One island. One town.",
+    "Six hundred and twelve adults, and their children."
+   ],
+   "mood": "calm",
+   "amb": "sea"
+  },
+  {
+   "id": "a02b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "For twenty-five years, I let them live a normal life.",
+    "They bake, they build, they trade."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a02c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Nine in ten of those who can work, work.",
+    "A normal month of pay is eight hundred and eighty-two dollars."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a02d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Food for one person, for one month, costs three hundred and fifty-one."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a03a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "And it is not an equal town.",
+    "The richest tenth owns a third of everything."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a03b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The poorer half, all of them together,",
+    "owns about fifteen percent."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a04a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "Then, one morning, I change one thing."
+   ],
+   "mood": "wonder",
+   "amb": "morning"
+  },
+  {
+   "id": "a04b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Every adult wakes up with exactly one million dollars.",
+    "And one house."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a04c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The old savings are gone.",
+    "Everyone starts from the same line."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a05a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Here is what I do not control.",
+    "I do not set a single price."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a05b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "When a shelf is empty, the seller raises the price.",
+    "When it stays full, the seller lowers it."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a05c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And people work only while the pay is worth more to them than a free day."
+   ],
+   "mood": "calm",
+   "amb": "build"
+  },
+  {
+   "id": "a05d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Those are my rules.",
+    "What they do with a million dollars is up to them."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a06a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "The first month feels like a holiday."
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "a06b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Why would you carry bricks for eight hundred dollars,",
+    "when you have a million at home?"
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "a06c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In the very first month, work falls from ninety-one percent,",
+    "to fifty-three."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a06d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "A month later, twenty-eight."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a07a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "And in month two, nineteen.",
+    "Four out of five workers have walked away."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a07b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The ovens are cold.",
+    "The workshops are quiet."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a07c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "For a few weeks, nobody notices,",
+    "because the shelves are still full."
+   ],
+   "mood": "dread",
+   "amb": "village"
+  },
+  {
+   "id": "a07d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Then they aren't."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a08a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "In month two, people get less than half of the food they need."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a08b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Everybody in this line is a millionaire."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a08c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "There is simply nothing to buy."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a08d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "You cannot eat money.",
+    "In this town, they find out in about sixty days."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a09a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "The sellers do the only thing they can.",
+    "They raise the price. And they raise the pay."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a09b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Somebody looks at the new wage, looks at the empty table,",
+    "and goes back to work."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a09c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Then somebody else."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a09d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "By month six, half of them are working again.",
+    "By the end of the first year, two thirds."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a09e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "No law forced them. No one gave a speech.",
+    "Hunger did it, and a better offer."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a10a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "The hunger lasts four months.",
+    "After twenty-one months, the town works almost as much as before."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "a10b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "But look at the price of food now."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a11a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "One year after the gift, it has tripled."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a11b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "After two years, it costs nine times as much."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a11c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "After five years, twenty-five times."
+   ],
+   "mood": "dread",
+   "amb": "village"
+  },
+  {
+   "id": "a11d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And in year ten, fifty-seven times.",
+    "A month of food costs more than twenty thousand dollars."
+   ],
+   "mood": "dread",
+   "amb": "village"
+  },
+  {
+   "id": "a11e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Why so much? Because every coin stays in this town,",
+    "and all of them chase the same bread."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a11f",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "A house used to cost less than five thousand dollars.",
+    "Now it costs more than two hundred and sixty thousand."
+   ],
+   "mood": "tense",
+   "amb": "build"
+  },
+  {
+   "id": "a12a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "So are they all poor now?",
+    "No. And this is the part I did not expect to be so exact."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a12b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "In year ten, pay has gone up fifty-six times."
+   ],
+   "mood": "wonder",
+   "amb": "build"
+  },
+  {
+   "id": "a12c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Fifty-seven times the price. Fifty-six times the pay.",
+    "They are almost exactly where they started."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a12d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "There was a lot more money.",
+    "There was not more bread."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a12e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Now imagine you did nothing at all.",
+    "You put your million under the bed, and waited ten years."
+   ],
+   "mood": "tense",
+   "amb": "night"
+  },
+  {
+   "id": "a12f",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Every coin is still there.",
+    "But the food it can buy has almost disappeared."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a12g",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "It is worth what seventeen thousand dollars were worth before.",
+    "You were robbed, and nobody ever entered the house."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a13a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "But one thing really is different.",
+    "They are still equal. Aren't they?"
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a13b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Economists measure inequality with one number.",
+    "Zero means everybody owns the same. One means one person owns it all."
+   ],
+   "mood": "calm",
+   "amb": "crowd"
+  },
+  {
+   "id": "a13c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Before the gift, this town stood at point five one.",
+    "On the morning of the gift, zero."
+   ],
+   "mood": "calm",
+   "amb": "crowd"
+  },
+  {
+   "id": "a14a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "It takes eleven months for the first cracks to show."
+   ],
+   "mood": "tense",
+   "amb": "morning"
+  },
+  {
+   "id": "a14b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Ten people now own a second house.",
+    "Somebody else is paying them rent."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a14c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "A few of the older shop owners are selling to everyone,",
+    "at prices nobody has seen before."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a14d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Eleven months in, one person has already doubled the million."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a15a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "In year five, inequality is back to point one nine."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a15b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In year ten, point three four."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a15c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And in year twenty, point four three."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a15d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The poorer half of the town began with half of the money.",
+    "Now they hold less than a fifth."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a16a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "In year ten, ninety-seven people",
+    "do not have enough savings left for two months of food."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a16b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Ten years ago, every one of them was handed the same million,",
+    "or was still a child."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a16c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And in year twenty-six, for the first time,",
+    "the typical person in this town is no longer a millionaire."
+   ],
+   "mood": "sad",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "So who climbed?",
+    "Was it simply the same rich people again?"
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "I kept the list.",
+    "I know who was in the richest tenth, the day before the gift."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Ten years later, only one in six of them is back on top."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And more than half of the new rich",
+    "came from the poorer half of the old town."
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "a18a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Almost half of them own a business."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a18b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The others have something quieter.",
+    "They are a little more skilled. They save a little more."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a18c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Neither difference is large.",
+    "It just never stops working."
+   ],
+   "mood": "calm",
+   "amb": "build"
+  },
+  {
+   "id": "a19a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "And remember the people who stayed at work in month two,",
+    "while everyone else was celebrating?"
+   ],
+   "mood": "tense",
+   "amb": "build"
+  },
+  {
+   "id": "a19b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "There were eighty-three of them, not counting shop owners."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a19c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Five years later, they own about nine percent more",
+    "than the people who walked away."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "a19d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Not a fortune.",
+    "But it happened in every town I tested."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a20a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "The years go by.",
+    "Businesses open. Some of them fail."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a20b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In one hundred years, eighty-two new ones start.",
+    "Thirty-three close their doors."
+   ],
+   "mood": "calm",
+   "amb": "build"
+  },
+  {
+   "id": "a20c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And people die.",
+    "That is when the million does something new."
+   ],
+   "mood": "sad",
+   "amb": "morning"
+  },
+  {
+   "id": "a21a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "It moves.",
+    "From parents to children."
+   ],
+   "mood": "sad",
+   "amb": "morning"
+  },
+  {
+   "id": "a21b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "One family has one child, who inherits everything.",
+    "Another has four, and it is split four ways."
+   ],
+   "mood": "sad",
+   "amb": "morning"
+  },
+  {
+   "id": "a21c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Nobody earned that difference. Nobody cheated.",
+    "It is only arithmetic, and a funeral."
+   ],
+   "mood": "tense",
+   "amb": "morning"
+  },
+  {
+   "id": "a22a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "By year thirty, one hundred and five people own more than one house."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a22b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Sixty-six live in a home that belongs to someone else."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a22c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Every one of them was handed a million and a house,",
+    "or was born to people who were."
+   ],
+   "mood": "sad",
+   "amb": "village"
+  },
+  {
+   "id": "a23a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "And then, something surprising.",
+    "The gap stops growing."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a23b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Year thirty. Year fifty. Year seventy.",
+    "It goes up a little. It goes down a little."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a23c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Fortunes are still made.",
+    "But they are split, spent, and lost about as fast."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a24a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Year one hundred.",
+    "Nobody who received the gift as an adult is alive."
+   ],
+   "mood": "hope",
+   "amb": "harbour"
+  },
+  {
+   "id": "a24b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The richest person in town is fifty-two years old.",
+    "Eight businesses, and almost fourteen million dollars."
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "a24c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Born long after the gift,",
+    "into a town that was already unequal again."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a24d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And the typical person?",
+    "Nine hundred and sixty-eight thousand dollars."
+   ],
+   "mood": "calm",
+   "amb": "crowd"
+  },
+  {
+   "id": "a25a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "On paper, the typical person is still almost a millionaire."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a25b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "But on the first morning,",
+    "a million dollars was enough food for two hundred and thirty-seven years."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a25c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Now it is enough for six."
+   ],
+   "mood": "dread",
+   "amb": "village"
+  },
+  {
+   "id": "a26a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Still, maybe the gift changed something deeper.",
+    "So I built a twin."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a26b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The same town. The same people. The same twenty-five years.",
+    "But on that morning, nobody gives them anything."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a26c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "No holiday. No empty shelves. No millionaires.",
+    "Just one hundred ordinary years."
+   ],
+   "mood": "calm",
+   "amb": "wind"
+  },
+  {
+   "id": "a27a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "Here they are, side by side."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a27b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The town that got the money ends at point four five.",
+    "The town that got nothing ends at point four nine."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a27c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "After a century, you could barely tell them apart."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a28a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "One town can be a coincidence.",
+    "So I ran sixteen of them. And sixteen twins."
+   ],
+   "mood": "tense",
+   "amb": "sea"
+  },
+  {
+   "id": "a28b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In every single one, most workers quit within three months.",
+    "In every single one, they came back in less than two years."
+   ],
+   "mood": "dread",
+   "amb": "sea"
+  },
+  {
+   "id": "a28f",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In the hardest one, for one month,",
+    "they had only a sixth of the food they needed."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a28c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And after one hundred years, the middle result with the gift is point four eight.",
+    "Without it, point four nine."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a28d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Real pay, what a month of work can actually buy,",
+    "is different by less than one percent."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a28e",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Six hundred million dollars,",
+    "and the century swallowed it."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a29a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "I had one last question.",
+    "What if only half the town gets the million?"
+   ],
+   "mood": "calm",
+   "amb": "crowd"
+  },
+  {
+   "id": "a29b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "I draw the names by lot.",
+    "Half wake up rich. Half wake up exactly as they were."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a29c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "After one year, the lucky half owns twenty-four times as much."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a29d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "This time, surely, the gap will last."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a30a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "But the rich half stops working, and wages explode.",
+    "And who is still at work?"
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a30b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The people who got nothing."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a30c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "After five years, the gap is not twenty-four times. It is five."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a30d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "After ten years, three.",
+    "After twenty, less than two."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a30e",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The ones who won the lottery",
+    "slowly paid it out to the ones who baked their bread."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a31a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Now, this is a small model.",
+    "There is no bank here, no tax, no government, and no outside world to buy from."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a31b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Real money is more complicated, and real poverty is not a number.",
+    "Help that reaches the right people can change a life."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a31c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "So this is not an argument against giving.",
+    "It is one question, asked very carefully."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a32a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "What were they really given, that morning?"
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a32b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Not bread. Not houses. Not time.",
+    "Only the numbers that we use to share them."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a32c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "For two months, everyone was rich, and no one was working.",
+    "It was the hungriest this town has ever been."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a33a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "And what saved them was not the million.",
+    "It was the first person who got up, and lit the oven."
+   ],
+   "mood": "wonder",
+   "amb": "morning"
+  },
+  {
+   "id": "a34a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Next time, I take away something else.",
+    "Old age."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  },
+  {
+   "id": "a34b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Nobody on this island will ever grow old again.",
+    "And I press start."
+   ],
+   "mood": "tense",
+   "amb": "village"
+  }
+ ],
+ "edit": {
+  "accent": [
+   255,
+   196,
+   92
+  ],
+  "transitions": {
+   "a02a": "dissolve",
+   "a04a": "dissolve",
+   "a05a": "dissolve",
+   "a13a": "dissolve",
+   "a16a": "dissolve",
+   "a17a": "dissolve",
+   "a20a": "dissolve",
+   "a21a": "dissolve",
+   "a23a": "dissolve",
+   "a25a": "dissolve",
+   "a27a": "dissolve",
+   "a29a": "dissolve",
+   "a31a": "dissolve",
+   "a32a": "dissolve",
+   "a33a": "dissolve"
+  },
+  "hud": {
+   "a02c": {
+    "months": [
+     -1,
+     -1
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a04b": {
+    "months": [
+     0,
+     0
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a06c": {
+    "months": [
+     -1,
+     0
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a06d": {
+    "months": [
+     1,
+     1
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a07a": {
+    "months": [
+     2,
+     2
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a08a": {
+    "months": [
+     2,
+     2
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a09d": {
+    "months": [
+     4,
+     12
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a10a": {
+    "months": [
+     12,
+     21
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a11a": {
+    "months": [
+     12,
+     12
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a11b": {
+    "months": [
+     24,
+     24
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a11c": {
+    "months": [
+     60,
+     60
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a11d": {
+    "months": [
+     120,
+     120
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a12f": {
+    "months": [
+     0,
+     120
+    ],
+    "rows": [
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a16c": {
+    "months": [
+     300,
+     312
+    ],
+    "rows": [
+     "gap"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a11f": {
+    "months": [
+     120,
+     120
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a12b": {
+    "months": [
+     120,
+     120
+    ],
+    "rows": [
+     "wage",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a14b": {
+    "months": [
+     11,
+     11
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a15a": {
+    "months": [
+     12,
+     60
+    ],
+    "rows": [
+     "gap"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a15b": {
+    "months": [
+     60,
+     120
+    ],
+    "rows": [
+     "gap"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a15c": {
+    "months": [
+     120,
+     240
+    ],
+    "rows": [
+     "gap"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a16a": {
+    "months": [
+     120,
+     120
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a22a": {
+    "months": [
+     360,
+     360
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a23b": {
+    "months": [
+     360,
+     840
+    ],
+    "rows": [
+     "gap"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   },
+   "a24a": {
+    "months": [
+     1200,
+     1200
+    ],
+    "rows": [
+     "work",
+     "food"
+    ],
+    "old": {
+     "work": 0.9067222533655879,
+     "food": 350.8098990035376,
+     "goods": 331.9523421407384,
+     "wage": 882.218737400116,
+     "rent": 13.648437838002984,
+     "gini": 0.5095845732325738,
+     "top10": 0.336012134943452,
+     "bottom50": 0.15108221328281882,
+     "meals": 0.858776949851087,
+     "poor": 92.83333333333333,
+     "house": 4730.363588730651
+    }
+   }
+  },
+  "cards": [
+   {
+    "shot": "a02b",
+    "text": "Computer simulation based on model assumptions",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 30,
+    "w": 650
+   },
+   {
+    "shot": "a13c",
+    "text": "INEQUALITY   0.51 → 0.00",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a17c",
+    "text": "OLD RICH, RICH AGAIN: 1 IN 6",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a12c",
+    "text": "PRICES ×57     PAY ×56",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 60,
+    "w": 650
+   },
+   {
+    "shot": "a12g",
+    "text": "$1,000,000 UNDER THE BED = $17,000 OF FOOD",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 46,
+    "w": 650
+   },
+   {
+    "shot": "a25b",
+    "text": "$1,000,000 = 237 YEARS OF FOOD",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 50,
+    "w": 650
+   },
+   {
+    "shot": "a25c",
+    "text": "$1,000,000 = 6 YEARS OF FOOD",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 50,
+    "w": 650
+   },
+   {
+    "shot": "a27b",
+    "text": "WITH THE MILLION 0.45     WITHOUT 0.49",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 50,
+    "w": 650
+   },
+   {
+    "shot": "a28a",
+    "text": "16 TOWNS + 16 TWINS",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 58,
+    "w": 650
+   },
+   {
+    "shot": "a28c",
+    "text": "WITH 0.48     WITHOUT 0.49",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 56,
+    "w": 650
+   },
+   {
+    "shot": "a29c",
+    "text": "AFTER 1 YEAR: ×24",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 60,
+    "w": 650
+   },
+   {
+    "shot": "a30c",
+    "text": "AFTER 5 YEARS: ×5",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 60,
+    "w": 650
+   },
+   {
+    "shot": "a30d",
+    "text": "AFTER 20 YEARS: ×1.9",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 60,
+    "w": 650
+   },
+   {
+    "shot": "a34b",
+    "text": "NEXT: NOBODY GROWS OLD",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   }
+  ]
+ }
+}

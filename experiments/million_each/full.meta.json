@@ -1,0 +1,97 @@
+{
+ "title": "I Gave Everyone $1 Million and Simulated 100 Years",
+ "hook": "Every adult in a small town wakes up with one million dollars. Two months later the shelves are empty. One hundred years later, you can barely tell it ever happened.",
+ "purpose": "To see what money does when everybody gets the same amount at once: who keeps working, what happens to prices and pay, and how long a town stays equal.",
+ "conditions": [
+  "One town of 612 adults and their children on an island, simulated month by month: 25 normal years, then the gift, then 100 more years",
+  "On the morning of the gift every adult has exactly $1,000,000 and one house; businesses stay with their owners",
+  "No price and no wage is set by hand: sellers raise prices when shelves are empty, and people work only while the pay is worth more to them than free time",
+  "Savings and houses pass from parents to children",
+  "Closed world: no bank, no tax, no government, no trade with anyone outside",
+  "Repeated on 16 towns with the gift, 16 identical towns without it, and 16 where only half the adults win the money",
+  "The dollar is only a name for the money in this model. This is not a forecast and not financial advice"
+ ],
+ "chapters": [
+  [
+   "a01a",
+   "Everyone is a millionaire"
+  ],
+  [
+   "a02a",
+   "A normal town"
+  ],
+  [
+   "a04a",
+   "The morning of the gift"
+  ],
+  [
+   "a05a",
+   "What I do not control"
+  ],
+  [
+   "a06a",
+   "Nobody goes to work"
+  ],
+  [
+   "a08a",
+   "The hungry millionaires"
+  ],
+  [
+   "a09a",
+   "Who goes back first"
+  ],
+  [
+   "a11a",
+   "Prices explode"
+  ],
+  [
+   "a13a",
+   "Still equal?"
+  ],
+  [
+   "a17a",
+   "Who got rich again"
+  ],
+  [
+   "a20a",
+   "What a funeral does to money"
+  ],
+  [
+   "a23a",
+   "The gap stops growing"
+  ],
+  [
+   "a24a",
+   "Year 100"
+  ],
+  [
+   "a26a",
+   "The town that got nothing"
+  ],
+  [
+   "a28a",
+   "16 towns, 16 twins"
+  ],
+  [
+   "a29a",
+   "What if only half get it?"
+  ],
+  [
+   "a31a",
+   "What this does not say"
+  ]
+ ],
+ "sources": [],
+ "tags": [
+  "economy simulation",
+  "everyone gets a million dollars",
+  "what if everyone was rich",
+  "inflation explained",
+  "wealth inequality",
+  "agent based model",
+  "simulated society",
+  "what if experiment",
+  "100 years",
+  "digital world"
+ ]
+}

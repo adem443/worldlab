@@ -14,7 +14,7 @@ def words(n):
 def year_words(y): return W20[y // 100] + (" hundred" if y % 100 == 0 else (" oh-" + W20[y % 100] if y % 100 < 10 else " " + two(y % 100)))
 
 
-def holds(claim, f): return bool(eval(claim, {"__builtins__": {}, "min": min, "max": max, "sum": sum, "len": len}, dict(f)))
+def holds(claim, f): return bool(eval(claim, {"__builtins__": {}, "min": min, "max": max, "sum": sum, "len": len, "round": round, "abs": abs}, dict(f)))
 
 
 def hook_problems(tl):
@@ -30,6 +30,7 @@ def hook_problems(tl):
 
 
 def load(sim: Path):
+    if (sim / "rules.json").exists() and json.loads((sim / "rules.json").read_text()).get("economy"): return load_economy(sim)
     if (sim / "rules.json").exists() and "together" in json.loads((sim / "rules.json").read_text()): return load_peoples(sim)
     j = lambda n: json.loads((sim / n).read_text()); ev, st, ens = j("events.json"), j("stats.json"), j("ensemble.json")
     unl = [r for r in ens if r["food"] == "inf"]; wars = [e for e in ev if e["kind"] == "war"]; pl = max((e for e in ev if e["kind"] == "epidemic"), key=lambda e: e["killed"])
@@ -62,3 +63,15 @@ def load_peoples(sim: Path):
              mixed_all=min(r["mixed"] for r in two_), islands=len(two_), islands_gone=len(gone), both_gone=sum(bool(r["gone"]["a"] and r["gone"]["b"]) for r in two_), gone_years=sorted(r["gone"]["a"] or r["gone"]["b"] for r in gone), gone_which=[sum(bool(r["gone"][k]) for r in two_) for k in "ab"], language_least=min(min(r["lang"], 1 - r["lang"]) for r in two_), languages_lost=sum(r["lang_lost"] is not None for r in two_),
              cross_islands=sum(r["cross"] > 0 for r in two_), child_first=sum(r["child"] < (r["first_cross"] or 9999) for r in two_), wars_all=sum(r["wars"] for r in two_), cross_all=sum(r["cross"] for r in two_), wars_together=sum(r["wars"] for r in one_), controls=len(one_), half_together=sorted(r["half_mixed"] for r in one_), half_apart=sorted(r["half_mixed"] or 9999 for r in two_), contacts=sorted(r["contact"] for r in two_), finals=sorted(r["pop"] for r in two_), first_wars_together=sorted(r["first_war"] for r in one_), first_wars=sorted(r["first_war"] for r in two_))
     return f, ev, st, ens
+
+
+def load_economy(sim: Path):
+    """Town economy (worldlab/sim/econ.py). Month lists are indexed by month after the gift; `old` is the average of the year before it."""
+    from statistics import median
+    j = lambda n: json.loads((sim / n).read_text()); town, ens, who = j("town.json"), j("ensemble.json"), j("people.json"); S = town["summary"]; o = len(town["months"]) - town["rules"]["years"] * 12 - 1; L = town["months"][o:]; C = j("control.json")["months"][o:]
+    G, N = [r for r in ens if r["equal"]], [r for r in ens if not r["equal"]]; f = {k: [l[k] for l in L] for k in ("adults", "kids", "work", "food", "goods", "wage", "rent", "house", "gini", "top10", "bottom50", "median", "meals", "poor", "firms", "landlords", "tenants", "opened", "closed", "rich")}
+    f.update(old=S["before"], end=S["last"], low=S["work_low"], low_month=S["work_low_month"], back=S["back_to_work"], hungry_months=S["hungry_months"], opened_all=S["opened"], closed_all=S["closed"], ctrl={k: [l[k] for l in C] for k in ("gini", "food", "wage", "work", "meals", "top10", "bottom50")}, towns=len(G), controls=len(N),
+             lows=sorted(r["work_low"] for r in G), backs=sorted(r["back_to_work"] for r in G), gini_end=median(r["last"]["gini"] for r in G), gini_end_control=median(r["last"]["gini"] for r in N), real_wage=median(g["last"]["wage"] / (g["last"]["food"] + g["last"]["goods"]) / (n["last"]["wage"] / (n["last"]["food"] + n["last"]["goods"])) for g, n in zip(G, N)), price_end=sorted(r["price_x"]["100"] for r in G), more_equal=sum(g["last"]["gini"] < n["last"]["gini"] for g, n in zip(G, N)), food_end=(median(g["last"]["food"] for g in G), median(n["last"]["food"] for n in N)), wage_end=(median(g["last"]["wage"] for g in G), median(n["last"]["wage"] for n in N)), gini5=sorted(r["gini"]["5"] for r in G), money_ok=all(r["money_ok"] for r in ens), meals_lows=sorted(r["meals_low"] for r in G),
+             who=who["all"][0], stayed_won=sum(r["stayed"] > r["quit"] for r in who["all"]), rich_again={y: sorted(r[y]["rich_again"] for r in who["all"]) for y in ("5", "10", "20")}, half={y: sorted(r[y]["lot_median"] / r[y]["rest_median"] for r in who["half"]) for y in ("1", "5", "10", "20")}, half_rest={y: median(r[y]["rest_median"] for r in who["half"]) for y in ("1", "5", "10", "20")}, half_lot={y: median(r[y]["lot_median"] for r in who["half"]) for y in ("1", "5", "10", "20")}, half_towns=len(who["half"]))
+    f.update(half_below=S["half_below"], low_latest=max(r["work_low_month"] for r in G), half_work=(who["half"][0]["work_lot"], who["half"][0]["work_rest"]), half_wage=who["half"][0]["wage5"] / S["before"]["wage"]); f["half_mid"] = {y: median(v) for y, v in f["half"].items()}; f["again_mid"] = {y: median(v) for y, v in f["rich_again"].items()}
+    return f, [], j("stats.json"), ens

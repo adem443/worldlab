@@ -28,6 +28,7 @@ class TownRules:
     goods_per_worker: float = 2.6
     luck_sd: float = .05             # monthly random change in how well a firm works
     bad_harvest: float = .06         # chance per year
+    share: float = 1.0               # part of the adults who receive the gift, drawn by lot
     equal: bool = True               # False = control: no gift, old savings stay as they are
 
 
@@ -79,7 +80,9 @@ class Town:
     def step(s):
         R, r, n = s.R, s.r, s.n; A = np.flatnonzero(s.alive[:n]); F = np.flatnonzero(s.f_on); m = s.month
         if m == 0 and R.equal:
-            s.cash[A] = R.gift; s.house[A] = 1; s.extra_houses = 0
+            s.lot = np.zeros(s.cap, bool); s.lot[A if R.share >= 1 else r.choice(A, int(len(A) * R.share), replace=False)] = True
+            s.before = s.wealth(); s.cash[s.lot] = R.gift
+            if R.share >= 1: s.house[A] = 1
         if m % 12 == 0: s.harvest = r.uniform(.55, .8) if r.random() < R.bad_harvest else 1.
         pf, pg = s.level(); owner = np.zeros(n, bool); owner[s.f_own[F]] = True
         # what people would like to spend
@@ -219,6 +222,37 @@ def summary(T):
                 gap_back=years(lambda l: l["gini"] >= .9 * before["gini"]), first_poor=years(lambda l: l["m"] > 0 and l["poor"] > 0), half_below=years(lambda l: l["m"] > 0 and l["median"] < 1e6), opened=a(1200, "opened") - a(0, "opened"), closed=a(1200, "closed") - a(0, "closed"), richest=float(w.max()), richest_x_median=float(w.max() / np.median(w)), rich_lines=len(set(rich_line)), money_ok=abs(a(1200, "money") / a(0, "money") - 1) < .001)
 
 
+def people(seed, share=1.0):
+    """Who ended up where: follows the people who were adults on the day of the gift."""
+    T = Town(seed, TownRules(share=share)); S = {}
+    while T.month <= T.R.years * 12:
+        m = T.month; n0 = S.get("n") or T.n; T.step(); f = lambda: np.isin(np.arange(n0), T.f_own[T.f_on])
+        if m == 0: S.update(n=n0, own=f())
+        if m == 2: S["job"] = T.job[:n0] >= 0; S["can"] = T.age[:n0] < 66; S["work2"] = [float(S["job"][T.alive[:n0] & S["can"] & ~S["own"] & q].mean()) if (T.alive[:n0] & q).any() else None for q in (T.lot[:n0], ~T.lot[:n0])]
+        if m in (12, 60, 120, 240): S[m] = T.wealth()[:n0].copy(), T.alive[:n0].copy(), f()
+    b = T.before[:S["n"]]; lot = T.lot[:S["n"]]; al = S[12][1]; out = dict(seed=seed, adults=S["n"])
+    for m in (12, 60, 120, 240):
+        w, a, o = S[m]; i = np.flatnonzero(a); k = len(i) // 10; old = set(i[np.argsort(-b[i])[:k]]); new = i[np.argsort(-w[i])[:k]]; poor = set(i[np.argsort(b[i])[:len(i) // 2]])
+        out[str(m // 12)] = dict(rich_again=len(old & set(new)) / k, from_poor_half=len(poor & set(new)) / k, owners=float(o[new].mean()), thrift=float(T.thrift[new].mean() / T.thrift[i].mean()), skill=float(T.skill[new].mean() / T.skill[i].mean()), doubled=float((w[i] > 2e6).mean()), lost=float((w[i] < 2e5).mean()), max=float(w[i].max()),
+                                 lot_median=float(np.median(w[a & lot])), rest_median=float(np.median(w[a & ~lot])) if (~lot[a]).any() else None)
+    w, a, _ = S[60]; q = a & S["can"] & ~S["own"]; out.update(stayed=float(np.median(w[q & S["job"]])), quit=float(np.median(w[q & ~S["job"]])), stayed_n=int((q & S["job"]).sum()))
+    yr, ids, w = T.hist[-1]; i = ids[np.argmax(w)]; out["richest"] = dict(age=int(T.age[i]), wealth=float(w.max()), firms=int((T.f_own[T.f_on] == i).sum()), houses=int(T.house[i]), parents=[float(w[ids == p][0]) if (ids == p).any() else None for p in T.pa[i]]); out["lines"] = len(set(T.line[ids])); out["work_lot"], out["work_rest"] = S["work2"]; out["wage5"] = T.log[T.R.settle_years * 12 + 60]["wage"]
+    return out
+
+
+def _for_the_cameras(out, cfg):
+    """Files the renderer expects: the island, one town on it, one line of numbers per month, wealth of every twentieth of the adults."""
+    import shutil
+    src = ROOT / "runs/pilot_island/sim"; shutil.copy(src / "world.npz", out / "world.npz"); d = np.load(src / "snaps.npz"); town = np.array([[0, 74., 35., 2700., 2700., .1, 1.5, 0.]]); np.savez_compressed(out / "snaps.npz", years=np.array([0, 100]), F0=d["F300"], F100=d["F300"], S0=town, S100=town)
+    L, parts = {}, {}
+    for name, eq in (("town", True), ("control", False)):
+        T = Town(cfg["seed"], TownRules(equal=eq)).run(); o = T.R.settle_years * 12; L[name] = T.log[o - 1:]; parts[name] = [[float(q.mean()) for q in np.array_split(np.sort(w), 20)] for y, _, w in T.hist if y >= 0]
+    (out / "stats.json").write_text(json.dumps([{k: l[k] for k in ("m", "adults", "kids", "work", "food", "goods", "wage", "rent", "gini", "top10", "bottom50", "median", "meals", "firms", "landlords", "tenants", "poor")} for l in L["town"]])); (out / "parts.json").write_text(json.dumps(parts)); (out / "events.json").write_text("[]"); (out / "rules.json").write_text(json.dumps(dict(cfg, economy=True)))
+
+
+def _who(q): return people(*q)
+
+
 def _one(q): return summary(Town(q[0], TownRules(equal=q[1])).run())
 
 
@@ -227,8 +261,10 @@ def main(slug):
     out = ROOT / "runs" / slug / "sim"; out.mkdir(parents=True, exist_ok=True); cfg = json.loads((ROOT / "experiments" / slug / "rules.json").read_text())
     for name, eq in (("town", True), ("control", False)):
         T = Town(cfg["seed"], TownRules(equal=eq)).run(); (out / f"{name}.json").write_text(json.dumps(dict(rules=asdict(T.R), summary=summary(T), months=T.log)))
-    with Pool(2) as p: R = p.map(_one, [(s, e) for e in (True, False) for s in range(1, cfg["islands"] + 1)])
-    (out / "ensemble.json").write_text(json.dumps(R)); return R
+    with Pool(4) as p: R = p.map(_one, [(s, e) for e in (True, False) for s in range(1, cfg["islands"] + 1)])
+    Q = [(s, h) for h in (1.0, .5) for s in range(1, cfg["islands"] + 1)]; P = Pool(4).map(_who, Q)
+    _for_the_cameras(out, cfg);
+    (out / "ensemble.json").write_text(json.dumps(R)); (out / "people.json").write_text(json.dumps(dict(all=P[:len(P) // 2], half=P[len(P) // 2:]))); return R
 
 
 if __name__ == "__main__": main(sys.argv[1])
