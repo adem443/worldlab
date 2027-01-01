@@ -186,20 +186,40 @@
     "inequality"
    ],
    "engine": "econ",
-   "status": "researching",
+   "status": "ready",
    "youtube_id": null,
    "history": [
     [
      "2027-01-01T11:18:41Z",
      "full",
      "researching"
+    ],
+    [
+     "2027-01-01T14:02:36Z",
+     "full",
+     "simulating"
+    ],
+    [
+     "2027-01-01T14:02:36Z",
+     "full",
+     "scripting"
+    ],
+    [
+     "2027-01-01T14:02:36Z",
+     "full",
+     "visuals"
+    ],
+    [
+     "2027-01-01T14:02:36Z",
+     "full",
+     "ready"
     ]
    ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "researching",
+     "status": "ready",
      "youtube_id": null
     }
    ]

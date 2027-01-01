@@ -66,7 +66,7 @@ def hud(im, sh, u, st, spec, alpha, accent):
 
 def hud_economy(im, L, u, st, spec, alpha):
     """Town economy: the date is the hero; under it the two or three numbers the line is about."""
-    W, H = im.size; k = H / 1080; a, b = spec["months"]; q = float(np.clip((u - .2) / max(L - .9, .1), 0, 1)); m = int(round(a + (b - a) * q)); s = spec["old"] if m < 0 else st[m]; white, dim = (255, 255, 255, 255), (255, 255, 255, 205); x, y = 84 * k, 84 * k; put = lambda xy, t, f, c: shadow_text(im, xy, t, f, c, "ls", alpha=alpha); d = ImageDraw.Draw(im)
+    W, H = im.size; k = H / 1080; a, b = spec["months"]; q = float(np.clip((u - .2) / max(L - .9, .1), 0, 1)); m = int(round(a + (b - a) * q)); s = spec["old"] if m < 0 else st[min(m - st[0]["m"], len(st) - 1)]; white, dim = (255, 255, 255, 255), (255, 255, 255, 205); x, y = 84 * k, 84 * k; put = lambda xy, t, f, c: shadow_text(im, xy, t, f, c, "ls", alpha=alpha); d = ImageDraw.Draw(im)
     years = max(abs(a), abs(b)) >= 24 or (a == b and a == 12); put((x, y + 14 * k), "BEFORE THE GIFT" if m < 0 else "YEARS AFTER THE GIFT" if years else "MONTHS AFTER THE GIFT", font(24 * k, 600, 110), dim); yy = y + 100 * k
     if m >= 0: put((x - 4 * k, yy), str(m // 12 if years else m), font(98 * k, 800, 88), white); yy += 52 * k
     else: yy = y + 66 * k

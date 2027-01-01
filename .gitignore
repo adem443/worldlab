@@ -6,3 +6,6 @@ runs/*/thumb_scene.png
 runs/*/anim/
 runs/*/prev/
 runs/*/flick/
+runs/*/*_full.mp4
+runs/*/*_full.srt
+runs/*/qc.json

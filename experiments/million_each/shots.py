@@ -71,8 +71,8 @@ CELL = (60, 24)
 
 def shelves(s, x, y, full, seed=0, fruit=True):
     """Goods on a stall; `full` is the share of the shelf that still holds something (number, or function of time)."""
-    r = np.random.default_rng(seed); z = s.z(x, y) + .775; P = [(x - 1.0 + .29 * (i % 8), y - .24 + .24 * (i // 8), z + .0) for i in range(24)]; P += [(x - .85 + .29 * i, y - .12, z + .17) for i in range(7)]; n = len(P); o = np.r_[r.permutation(24)[::-1] + 7, r.permutation(7)]; L = C.Scatter("loaves", np.array(P), 0, C.asset_collection("lf", [loaf()]), 1, r.normal(0, .25, n))
-    def f(t): q = full(t) if callable(full) else full; L.set("scl", np.clip(q * n - (n - 1 - (n - 1 - o)), 0, 1) * .92)
+    r = np.random.default_rng(seed); z = s.z(x, y) + .775; P = [(x - 1.0 + .29 * (i % 8), y - .24 + .24 * (i // 8), z + .0) for i in range(24)]; P += [(x - .85 + .29 * i, y - .12, z + .17) for i in range(7)]; n = len(P); o = np.r_[r.permutation(24), r.permutation(7) + 24]; L = C.Scatter("loaves", np.array(P), 0, C.asset_collection("lf", [loaf()]), 1, r.normal(0, .25, n))
+    def f(t): q = full(t) if callable(full) else full; L.set("scl", np.clip(q * n - o, 0, 1) * .92)
     s.fn.append(f); f(0)
 
 
