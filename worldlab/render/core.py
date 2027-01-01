@@ -204,10 +204,11 @@ class Scatter:
     def __init__(self, name, pts, kind, coll, scale, rot, extra=()):
         n = len(pts); self.n = n
         me = bpy.data.meshes.new(name); me.vertices.add(n); me.vertices.foreach_set("co", np.asarray(pts, np.float32).ravel())
-        for a, t in [("scl", "FLOAT"), ("rotz", "FLOAT"), ("kind", "INT")] + [(e, "FLOAT") for e in extra]:
+        for a, t in [("scl", "FLOAT"), ("rotz", "FLOAT"), ("kind", "INT"), ("id", "INT")] + [(e, "FLOAT") for e in extra]:
             me.attributes.new(a, t, "POINT")
         self.me = me; self.o = obj(me, name)
         self.set("scl", scale); self.set("rotz", rot); self.set("kind", kind)
+        self.set("id", np.arange(n))      # colours hang on this id: without it every tree is recoloured whenever one grows or falls
         ng = bpy.data.node_groups.new(name, "GeometryNodeTree")
         ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
         ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")

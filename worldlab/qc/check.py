@@ -9,6 +9,16 @@ ROOT = Path(__file__).resolve().parents[2]
 def sh(*c): return subprocess.run(c, capture_output=True, text=True)
 
 
+def flicker(mp4, cuts, w=320, h=180):
+    """Frames where the whole picture jumps for one step: recoloured trees, popping light. Finer than the glitch check."""
+    pr = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(mp4), "-vf", f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "gray", "-"], stdout=subprocess.PIPE); d = []; old = None
+    while len(b := pr.stdout.read(w * h)) == w * h:
+        x = np.frombuffer(b, np.uint8).reshape(h, w)[36:140].astype(np.int16)
+        if old is not None: d.append(np.abs(x - old).mean())
+        old = x
+    d = np.array(d); return [i + 1 for i in range(len(d)) if d[i] > 2 * (m := np.median(d[max(0, i - 6):i + 7])) + .8 and min(abs(i + 1 - c) for c in cuts) > 12]
+
+
 def main(ep, cut):
     run = ROOT / "runs" / ep; mp4 = run / f"{ep}_{cut}.mp4"; spec = json.loads((ROOT / "experiments" / ep / f"{cut}.json").read_text()); tl = json.loads((run / "audio/timeline.json").read_text()); R = []
     ok = lambda n, c, d="": R.append((n, bool(c), str(d)))
@@ -24,6 +34,7 @@ def main(ep, cut):
     s = e[e.rindex("Summary:"):]; I = float(re.search(r"I:\s+(-[\d.]+)", s)[1]); P = float(re.search(r"Peak:\s+(-?[\d.]+)", s)[1]); ok("loudness -14 LUFS", abs(I + 14) < 1, I); ok("true peak < -0.5", P < -.5, P)
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vf", "scale=64:36", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout; x = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64).astype(float); d = np.abs(np.diff(x, axis=0)).mean((1, 2)); cuts = {round(s["start"] * 30) for s in tl["shots"]}
     sp = [i + 1 for i in range(2, len(d) - 2) if d[i] > 5 and d[i] > 5 * np.median(d[max(0, i - 6):i + 7]) and min(abs(i + 1 - c) for c in cuts) > 12]; ok("no one-frame glitches", not sp, sp)
+    fl = flicker(mp4, cuts); ok("no flicker", not fl, fl)
     try:                                                    # transcribe the finished file: is every word intelligible over the music?
         import sherpa_onnx
         D = next((Path.home() / ".cache/worldlab/asr").glob("*whisper*")); m = lambda k: str(next(D.glob(k))); r = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=m("*encoder.int8.onnx"), decoder=m("*decoder.int8.onnx"), tokens=m("*tokens.txt")); norm = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower()).split(); hear = []
