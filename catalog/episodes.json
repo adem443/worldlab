@@ -19,7 +19,7 @@
     "environment"
    ],
    "engine": "civ",
-   "status": "producing",
+   "status": "editing",
    "youtube_id": null,
    "history": [
     [
@@ -61,13 +61,18 @@
      "2027-01-01T04:58:21Z",
      "full",
      "producing"
+    ],
+    [
+     "2027-01-01T07:52:52Z",
+     "full",
+     "editing"
     ]
    ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "producing",
+     "status": "editing",
      "youtube_id": null
     }
    ]
