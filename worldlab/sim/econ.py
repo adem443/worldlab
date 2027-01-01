@@ -166,7 +166,7 @@ class Town:
             b = A[(c[A] > w * 60) & (s.nerve[A] > .4)]; b = r.permutation(b); k = 0
         if len(b) > k and (s.hprice > w * 26 or s.rent * 12 > .07 * w * 26):                                                            # building: two years of work, paid to the people who build
             x = b[k]; fee = w * 26
-            if c[x] > fee: z = r.choice(A, 12); c[x] -= fee; c[z] += fee / 12; s.house[x] += 1; s.built += 1
+            if c[x] > fee: z = r.choice(A, 12, replace=False); c[x] -= fee; c[z] += fee / 12; s.house[x] += 1; s.built += 1
 
     def _year(s):
         r, n = s.r, s.n; A = np.flatnonzero(s.alive[:n]); s.age[A] += 1; y = s.month // 12
