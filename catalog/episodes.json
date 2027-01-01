@@ -186,14 +186,20 @@
     "inequality"
    ],
    "engine": "econ",
-   "status": "planned",
+   "status": "researching",
    "youtube_id": null,
-   "history": [],
+   "history": [
+    [
+     "2027-01-01T11:18:41Z",
+     "full",
+     "researching"
+    ]
+   ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
+     "status": "researching",
      "youtube_id": null
     }
    ]
