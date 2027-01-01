@@ -3,3 +3,4 @@ runs/*/frames/
 runs/*/preview/
 runs/*/audio/*.wav
 runs/*/thumb_scene.png
+runs/*/anim/
