@@ -30,6 +30,7 @@ def hook_problems(tl):
 
 
 def load(sim: Path):
+    if (sim / "rules.json").exists() and "together" in json.loads((sim / "rules.json").read_text()): return load_peoples(sim)
     j = lambda n: json.loads((sim / n).read_text()); ev, st, ens = j("events.json"), j("stats.json"), j("ensemble.json")
     unl = [r for r in ens if r["food"] == "inf"]; wars = [e for e in ev if e["kind"] == "war"]; pl = max((e for e in ev if e["kind"] == "epidemic"), key=lambda e: e["killed"])
     f = dict(founders=st[0]["pop"], years=st[-1]["year"], final_pop=st[-1]["pop"], peak_pop=max(s["pop"] for s in st), villages_200=st[200]["settlements"],
@@ -46,4 +47,18 @@ def load(sim: Path):
              plague_years={e["year"]: (e["killed"], e["before"], e["towns"]) for e in ep}, war_years=[w["year"] for w in wars], fires=[e["year"] for e in ev if e["kind"] == "wildfire"], storms={e["year"]: e["killed"] for e in ev if e["kind"] == "storm"},
              first_founding=next(e for e in ev if e["kind"] == "founding"), last_founding=[e["year"] for e in ev if e["kind"] == "founding"][-1], founded_total=1 + sum(e["kind"] == "founding" for e in ev), forest_low_year=min(st, key=lambda x: x["forest"])["year"],
              world_final=sorted(r["final"] for r in unl), world_first_war=sorted(r["first_war"] for r in unl), war_villages=len({w[k] for w in wars for k in "ab"}), children0=next(e["children"] for e in ev if e["kind"] == "landing"))
+    return f, ev, st, ens
+
+
+def load_peoples(sim: Path):
+    """Episode with two founding peoples (worldlab/sim/peoples.py). A = first landing, B = second."""
+    j = lambda n: json.loads((sim / n).read_text()); ev, st, ens = j("events.json"), j("stats.json"), j("ensemble.json"); col = lambda k: [x.get(k) for x in st]
+    first = lambda k: next(e for e in ev if e["kind"] == k); wars = [e for e in ev if e["kind"] == "war"]; cross = [e for e in wars if e["cross"]]; ep = [e for e in ev if e["kind"] == "epidemic"]; two_, one_ = ([r for r in ens if r["together"] is t] for t in (False, True))
+    gone = [r for r in two_ if r["gone"]["a"] or r["gone"]["b"]]; low = min(st, key=lambda x: x["forest"])
+    f = dict(years=st[-1]["year"], pop=col("pop"), a=col("a"), b=col("b"), mixed=col("mixed"), villages=col("settlements"), forest=col("forest"), trust=col("trust"), trades=col("trades"), language=col("language"), customs_end=st[-1]["customs"],
+             landings=[e["pop"] for e in ev if e["kind"] == "landing"], km=first("contact")["km"], contact=first("contact")["year"], trade=first("first_trade")["year"], child=first("first_mixed_child")["year"], mixed_year={e["share"]: e["year"] for e in ev if e["kind"] == "mixed"}, gone_a=next(x["year"] for x in st if x["a"] == 0),
+             foundings=[(e["year"], e["settlers"]) for e in ev if e["kind"] == "founding"], wars=len(wars), war_list=[(e["year"], e["killed"], e["cross"]) for e in wars], cross_list=[(e["year"], e["killed"]) for e in cross], dead=sum(e["killed"] for e in wars), cross_dead=sum(e["killed"] for e in cross),
+             plagues=[(e["year"], e["killed"], e["before"], e["towns"]) for e in ep], plague_dead=sum(e["killed"] for e in ep), storms={e["year"]: e["killed"] for e in ev if e["kind"] == "storm"}, tech={e["tech"]: e["year"] for e in ev if e["kind"] == "discovery"}, tech_need={e["tech"]: e["need"] for e in ev if e["kind"] == "discovery"}, forest_low=low["forest"], forest_low_year=low["year"], generations=st[-1]["gen"],
+             mixed_all=min(r["mixed"] for r in two_), islands=len(two_), islands_gone=len(gone), both_gone=sum(bool(r["gone"]["a"] and r["gone"]["b"]) for r in two_), gone_years=sorted(r["gone"]["a"] or r["gone"]["b"] for r in gone), gone_which=[sum(bool(r["gone"][k]) for r in two_) for k in "ab"], language_least=min(min(r["lang"], 1 - r["lang"]) for r in two_), languages_lost=sum(r["lang_lost"] is not None for r in two_),
+             cross_islands=sum(r["cross"] > 0 for r in two_), child_first=sum(r["child"] < (r["first_cross"] or 9999) for r in two_), wars_all=sum(r["wars"] for r in two_), cross_all=sum(r["cross"] for r in two_), wars_together=sum(r["wars"] for r in one_), controls=len(one_), half_together=sorted(r["half_mixed"] for r in one_), half_apart=sorted(r["half_mixed"] or 9999 for r in two_), contacts=sorted(r["contact"] for r in two_), finals=sorted(r["pop"] for r in two_), first_wars_together=sorted(r["first_war"] for r in one_), first_wars=sorted(r["first_war"] for r in two_))
     return f, ev, st, ens

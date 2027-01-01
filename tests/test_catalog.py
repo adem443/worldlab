@@ -26,7 +26,7 @@ class Catalog(unittest.TestCase):
     def test_done_is_never_made_again(s): d = fresh(); mark(d, 0, "produced"); mark(d, 1, "ready"); s.assertEqual(db.next_cut(d)[0]["slug"], "two_civilizations"); s.assertRaises(ValueError, db.set_status, d, "pilot_island", "full", "ready")
     def test_unprepared_episode_is_not_skipped(s): d = fresh(); mark(d, 1, "ready"); s.assertIsNone(db.next_cut(d)[0])
     def test_no_shorts(s): d = fresh(); s.assertTrue(all([c["id"] for c in e["cuts"]] == ["full"] for e in d["episodes"])); d["episodes"][3]["cuts"].append(dict(id="short1", kind="short", status="planned")); s.assertRaises(ValueError, db.validate, d)
-    def test_ready_needs_files(s): d = fresh(); d["episodes"][1]["cuts"][0]["status"] = "visuals"; s.assertRaises(ValueError, db.set_status, d, "two_civilizations", "full", "ready")
+    def test_ready_needs_files(s): d = fresh(); d["episodes"][29]["cuts"][0]["status"] = "visuals"; s.assertRaises(ValueError, db.set_status, d, "million_years", "full", "ready")
 
     def test_no_stage_is_skipped(s): d = fresh(); s.assertRaises(ValueError, db.set_status, d, "two_civilizations", "full", "scripting"); [db.set_status(d, "two_civilizations", "full", x) for x in ("researching", "simulating", "scripting", "visuals")]; s.assertRaises(ValueError, db.set_status, d, "two_civilizations", "full", "producing")
     def test_production_stages_resume(s):

@@ -155,7 +155,8 @@ def thunder(d, s): return hits(max(d, 2), s, lambda g: bp(np.cumsum(g.normal(siz
 def long(tl, lines, spec):
     """Cold open keeps its hand-made cue; then every scene gets a block that follows its own length and mood."""
     n0 = next(i for i, s in enumerate(spec["shots"]) if s["mood"] != "open"); T0 = tl["shots"][n0]["start"]; mu, fx = Bus(tl["duration"]), Bus(tl["duration"])
-    a, b = pilot(dict(shots=tl["shots"][:n0], duration=T0), lines); mu.b[:len(a.b)] += a.b; fx.b[:len(b.b)] += b.b * .9; B = []
+    B = []
+    if n0: a, b = pilot(dict(shots=tl["shots"][:n0], duration=T0), lines); mu.b[:len(a.b)] += a.b; fx.b[:len(b.b)] += b.b * .9
     for sh, sp in zip(tl["shots"][n0:], spec["shots"][n0:]):
         k = sh["id"][:3]
         if B and B[-1][0] == k: B[-1][2] = sh["end"]

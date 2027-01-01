@@ -1,0 +1,1474 @@
+[
+ {
+  "seed": 1,
+  "together": false,
+  "apart": 7.2,
+  "pop": 41831,
+  "villages": 31,
+  "contact": 8,
+  "trade": 11,
+  "child": 79,
+  "half_mixed": 290,
+  "wars": 24,
+  "cross": 7,
+  "first_war": 284,
+  "first_cross": 483,
+  "dead": 1881,
+  "lang": 0.52,
+  "lang_lost": null,
+  "mixed": 0.928,
+  "anc": 0.538,
+  "trust": 0.727,
+  "cross_dead": 685,
+  "a": 0,
+  "b": 3007,
+  "customs": [
+   0.52,
+   0.488,
+   0.477,
+   0.495,
+   0.563,
+   0.577,
+   0.539,
+   0.528
+  ],
+  "sites": [
+   [
+    31,
+    25
+   ],
+   [
+    73,
+    36
+   ]
+  ],
+  "gone": {
+   "a": 940,
+   "b": null
+  }
+ },
+ {
+  "seed": 2,
+  "together": false,
+  "apart": 12.4,
+  "pop": 49775,
+  "villages": 36,
+  "contact": 220,
+  "trade": 330,
+  "child": 280,
+  "half_mixed": 899,
+  "wars": 28,
+  "cross": 9,
+  "first_war": 305,
+  "first_cross": 534,
+  "dead": 2472,
+  "lang": 0.465,
+  "lang_lost": null,
+  "mixed": 0.577,
+  "anc": 0.463,
+  "trust": 0.369,
+  "cross_dead": 914,
+  "a": 13304,
+  "b": 7764,
+  "customs": [
+   0.465,
+   0.475,
+   0.471,
+   0.443,
+   0.464,
+   0.454,
+   0.448,
+   0.472
+  ],
+  "sites": [
+   [
+    56,
+    89
+   ],
+   [
+    16,
+    26
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": null
+  }
+ },
+ {
+  "seed": 3,
+  "together": false,
+  "apart": 6.0,
+  "pop": 26625,
+  "villages": 32,
+  "contact": 85,
+  "trade": 103,
+  "child": 107,
+  "half_mixed": 223,
+  "wars": 25,
+  "cross": 8,
+  "first_war": 270,
+  "first_cross": 270,
+  "dead": 1210,
+  "lang": 0.584,
+  "lang_lost": null,
+  "mixed": 0.961,
+  "anc": 0.543,
+  "trust": 0.682,
+  "cross_dead": 327,
+  "a": 1028,
+  "b": 0,
+  "customs": [
+   0.584,
+   0.517,
+   0.55,
+   0.579,
+   0.502,
+   0.612,
+   0.498,
+   0.535
+  ],
+  "sites": [
+   [
+    32,
+    63
+   ],
+   [
+    65,
+    78
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": 554
+  }
+ },
+ {
+  "seed": 4,
+  "together": false,
+  "apart": 8.4,
+  "pop": 4242,
+  "villages": 21,
+  "contact": 162,
+  "trade": 170,
+  "child": 265,
+  "half_mixed": 956,
+  "wars": 19,
+  "cross": 6,
+  "first_war": 339,
+  "first_cross": 339,
+  "dead": 501,
+  "lang": 0.694,
+  "lang_lost": null,
+  "mixed": 0.558,
+  "anc": 0.671,
+  "trust": 0.462,
+  "cross_dead": 187,
+  "a": 0,
+  "b": 1876,
+  "customs": [
+   0.694,
+   0.613,
+   0.635,
+   0.691,
+   0.683,
+   0.643,
+   0.665,
+   0.639
+  ],
+  "sites": [
+   [
+    61,
+    16
+   ],
+   [
+    14,
+    34
+   ]
+  ],
+  "gone": {
+   "a": 940,
+   "b": null
+  }
+ },
+ {
+  "seed": 5,
+  "together": false,
+  "apart": 6.0,
+  "pop": 10976,
+  "villages": 18,
+  "contact": 11,
+  "trade": 41,
+  "child": 93,
+  "half_mixed": 271,
+  "wars": 23,
+  "cross": 7,
+  "first_war": 173,
+  "first_cross": 370,
+  "dead": 1012,
+  "lang": 0.51,
+  "lang_lost": null,
+  "mixed": 0.994,
+  "anc": 0.521,
+  "trust": 0.654,
+  "cross_dead": 362,
+  "a": 0,
+  "b": 61,
+  "customs": [
+   0.51,
+   0.555,
+   0.501,
+   0.436,
+   0.502,
+   0.521,
+   0.559,
+   0.462
+  ],
+  "sites": [
+   [
+    19,
+    35
+   ],
+   [
+    17,
+    71
+   ]
+  ],
+  "gone": {
+   "a": 573,
+   "b": null
+  }
+ },
+ {
+  "seed": 6,
+  "together": false,
+  "apart": 8.6,
+  "pop": 38837,
+  "villages": 32,
+  "contact": 145,
+  "trade": 160,
+  "child": 169,
+  "half_mixed": 656,
+  "wars": 32,
+  "cross": 18,
+  "first_war": 346,
+  "first_cross": 346,
+  "dead": 3602,
+  "lang": 0.446,
+  "lang_lost": null,
+  "mixed": 0.695,
+  "anc": 0.442,
+  "trust": 0.492,
+  "cross_dead": 1604,
+  "a": 8303,
+  "b": 3545,
+  "customs": [
+   0.446,
+   0.426,
+   0.47,
+   0.452,
+   0.419,
+   0.414,
+   0.474,
+   0.474
+  ],
+  "sites": [
+   [
+    8,
+    41
+   ],
+   [
+    58,
+    28
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": null
+  }
+ },
+ {
+  "seed": 7,
+  "together": false,
+  "apart": 8.8,
+  "pop": 38032,
+  "villages": 36,
+  "contact": 87,
+  "trade": 123,
+  "child": 122,
+  "half_mixed": null,
+  "wars": 4,
+  "cross": 1,
+  "first_war": 347,
+  "first_cross": 501,
+  "dead": 125,
+  "lang": 0.724,
+  "lang_lost": null,
+  "mixed": 0.492,
+  "anc": 0.723,
+  "trust": 0.47,
+  "cross_dead": 19,
+  "a": 2960,
+  "b": 16377,
+  "customs": [
+   0.724,
+   0.709,
+   0.727,
+   0.683,
+   0.752,
+   0.729,
+   0.702,
+   0.696
+  ],
+  "sites": [
+   [
+    34,
+    24
+   ],
+   [
+    37,
+    77
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": null
+  }
+ },
+ {
+  "seed": 8,
+  "together": false,
+  "apart": 6.8,
+  "pop": 22604,
+  "villages": 19,
+  "contact": 175,
+  "trade": 211,
+  "child": 236,
+  "half_mixed": 787,
+  "wars": 23,
+  "cross": 9,
+  "first_war": 413,
+  "first_cross": 550,
+  "dead": 1348,
+  "lang": 0.233,
+  "lang_lost": null,
+  "mixed": 0.603,
+  "anc": 0.263,
+  "trust": 0.505,
+  "cross_dead": 555,
+  "a": 8984,
+  "b": 0,
+  "customs": [
+   0.233,
+   0.23,
+   0.3,
+   0.289,
+   0.303,
+   0.245,
+   0.308,
+   0.284
+  ],
+  "sites": [
+   [
+    45,
+    20
+   ],
+   [
+    45,
+    61
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": 874
+  }
+ },
+ {
+  "seed": 9,
+  "together": false,
+  "apart": 11.0,
+  "pop": 20160,
+  "villages": 26,
+  "contact": 195,
+  "trade": 223,
+  "child": 262,
+  "half_mixed": null,
+  "wars": 20,
+  "cross": 7,
+  "first_war": 424,
+  "first_cross": 469,
+  "dead": 619,
+  "lang": 0.521,
+  "lang_lost": null,
+  "mixed": 0.348,
+  "anc": 0.522,
+  "trust": 0.32,
+  "cross_dead": 249,
+  "a": 7040,
+  "b": 6100,
+  "customs": [
+   0.521,
+   0.516,
+   0.518,
+   0.541,
+   0.511,
+   0.539,
+   0.528,
+   0.5
+  ],
+  "sites": [
+   [
+    66,
+    17
+   ],
+   [
+    25,
+    69
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": null
+  }
+ },
+ {
+  "seed": 10,
+  "together": false,
+  "apart": 11.6,
+  "pop": 22390,
+  "villages": 25,
+  "contact": 229,
+  "trade": 278,
+  "child": 257,
+  "half_mixed": null,
+  "wars": 32,
+  "cross": 14,
+  "first_war": 210,
+  "first_cross": 441,
+  "dead": 2017,
+  "lang": 0.136,
+  "lang_lost": null,
+  "mixed": 0.239,
+  "anc": 0.123,
+  "trust": 0.509,
+  "cross_dead": 1140,
+  "a": 16376,
+  "b": 663,
+  "customs": [
+   0.136,
+   0.112,
+   0.133,
+   0.123,
+   0.099,
+   0.114,
+   0.14,
+   0.098
+  ],
+  "sites": [
+   [
+    29,
+    35
+   ],
+   [
+    86,
+    75
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": null
+  }
+ },
+ {
+  "seed": 11,
+  "together": false,
+  "apart": 10.2,
+  "pop": 26925,
+  "villages": 27,
+  "contact": 155,
+  "trade": 187,
+  "child": 242,
+  "half_mixed": null,
+  "wars": 18,
+  "cross": 3,
+  "first_war": 280,
+  "first_cross": 478,
+  "dead": 1832,
+  "lang": 0.927,
+  "lang_lost": null,
+  "mixed": 0.153,
+  "anc": 0.932,
+  "trust": 0.596,
+  "cross_dead": 140,
+  "a": 0,
+  "b": 22800,
+  "customs": [
+   0.927,
+   0.918,
+   0.914,
+   0.933,
+   0.919,
+   0.939,
+   0.929,
+   0.927
+  ],
+  "sites": [
+   [
+    40,
+    73
+   ],
+   [
+    40,
+    12
+   ]
+  ],
+  "gone": {
+   "a": 559,
+   "b": null
+  }
+ },
+ {
+  "seed": 12,
+  "together": false,
+  "apart": 6.0,
+  "pop": 28993,
+  "villages": 25,
+  "contact": 114,
+  "trade": 132,
+  "child": 132,
+  "half_mixed": 387,
+  "wars": 14,
+  "cross": 0,
+  "first_war": 257,
+  "first_cross": null,
+  "dead": 603,
+  "lang": 0.586,
+  "lang_lost": null,
+  "mixed": 0.996,
+  "anc": 0.648,
+  "trust": 0.675,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 111,
+  "customs": [
+   0.586,
+   0.658,
+   0.682,
+   0.628,
+   0.64,
+   0.7,
+   0.686,
+   0.72
+  ],
+  "sites": [
+   [
+    30,
+    33
+   ],
+   [
+    62,
+    16
+   ]
+  ],
+  "gone": {
+   "a": 789,
+   "b": null
+  }
+ },
+ {
+  "seed": 13,
+  "together": false,
+  "apart": 7.5,
+  "pop": 29349,
+  "villages": 26,
+  "contact": 115,
+  "trade": 118,
+  "child": 127,
+  "half_mixed": 503,
+  "wars": 27,
+  "cross": 3,
+  "first_war": 275,
+  "first_cross": 454,
+  "dead": 1548,
+  "lang": 0.663,
+  "lang_lost": null,
+  "mixed": 0.971,
+  "anc": 0.64,
+  "trust": 0.64,
+  "cross_dead": 93,
+  "a": 1,
+  "b": 843,
+  "customs": [
+   0.663,
+   0.705,
+   0.673,
+   0.655,
+   0.653,
+   0.636,
+   0.589,
+   0.605
+  ],
+  "sites": [
+   [
+    63,
+    55
+   ],
+   [
+    23,
+    76
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": null
+  }
+ },
+ {
+  "seed": 14,
+  "together": false,
+  "apart": 7.6,
+  "pop": 11418,
+  "villages": 23,
+  "contact": 64,
+  "trade": 92,
+  "child": 116,
+  "half_mixed": 393,
+  "wars": 13,
+  "cross": 6,
+  "first_war": 423,
+  "first_cross": 597,
+  "dead": 560,
+  "lang": 0.466,
+  "lang_lost": null,
+  "mixed": 0.945,
+  "anc": 0.479,
+  "trust": 0.65,
+  "cross_dead": 242,
+  "a": 629,
+  "b": 0,
+  "customs": [
+   0.466,
+   0.459,
+   0.527,
+   0.504,
+   0.508,
+   0.471,
+   0.493,
+   0.463
+  ],
+  "sites": [
+   [
+    75,
+    25
+   ],
+   [
+    62,
+    69
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": 767
+  }
+ },
+ {
+  "seed": 15,
+  "together": false,
+  "apart": 7.5,
+  "pop": 21657,
+  "villages": 25,
+  "contact": 91,
+  "trade": 110,
+  "child": 175,
+  "half_mixed": 621,
+  "wars": 11,
+  "cross": 4,
+  "first_war": 461,
+  "first_cross": 520,
+  "dead": 368,
+  "lang": 0.353,
+  "lang_lost": null,
+  "mixed": 0.626,
+  "anc": 0.31,
+  "trust": 0.567,
+  "cross_dead": 203,
+  "a": 8105,
+  "b": 0,
+  "customs": [
+   0.353,
+   0.353,
+   0.34,
+   0.305,
+   0.287,
+   0.314,
+   0.275,
+   0.292
+  ],
+  "sites": [
+   [
+    74,
+    25
+   ],
+   [
+    69,
+    70
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": 793
+  }
+ },
+ {
+  "seed": 16,
+  "together": false,
+  "apart": 7.5,
+  "pop": 5374,
+  "villages": 17,
+  "contact": 46,
+  "trade": 55,
+  "child": 101,
+  "half_mixed": 379,
+  "wars": 25,
+  "cross": 10,
+  "first_war": 184,
+  "first_cross": 184,
+  "dead": 530,
+  "lang": 0.456,
+  "lang_lost": null,
+  "mixed": 0.875,
+  "anc": 0.451,
+  "trust": 0.595,
+  "cross_dead": 281,
+  "a": 671,
+  "b": 0,
+  "customs": [
+   0.456,
+   0.448,
+   0.434,
+   0.433,
+   0.466,
+   0.426,
+   0.553,
+   0.498
+  ],
+  "sites": [
+   [
+    46,
+    19
+   ],
+   [
+    60,
+    62
+   ]
+  ],
+  "gone": {
+   "a": null,
+   "b": 739
+  }
+ },
+ {
+  "seed": 1,
+  "together": true,
+  "apart": 0,
+  "pop": 27511,
+  "villages": 31,
+  "contact": null,
+  "trade": null,
+  "child": 1,
+  "half_mixed": 48,
+  "wars": 14,
+  "cross": 0,
+  "first_war": 295,
+  "first_cross": null,
+  "dead": 786,
+  "lang": 0.765,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.54,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.765,
+   0.721,
+   0.528,
+   0.558,
+   0.566,
+   0.508,
+   0.569,
+   0.481
+  ],
+  "sites": [
+   [
+    31,
+    25
+   ]
+  ],
+  "gone": {
+   "a": 168,
+   "b": 130
+  }
+ },
+ {
+  "seed": 2,
+  "together": true,
+  "apart": 0,
+  "pop": 28390,
+  "villages": 35,
+  "contact": null,
+  "trade": 78,
+  "child": 1,
+  "half_mixed": 55,
+  "wars": 24,
+  "cross": 0,
+  "first_war": 479,
+  "first_cross": null,
+  "dead": 1180,
+  "lang": 0.467,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.425,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.467,
+   0.445,
+   0.399,
+   0.498,
+   0.521,
+   0.449,
+   0.276,
+   0.447
+  ],
+  "sites": [
+   [
+    56,
+    89
+   ]
+  ],
+  "gone": {
+   "a": 153,
+   "b": 170
+  }
+ },
+ {
+  "seed": 3,
+  "together": true,
+  "apart": 0,
+  "pop": 40087,
+  "villages": 30,
+  "contact": null,
+  "trade": null,
+  "child": 1,
+  "half_mixed": 45,
+  "wars": 27,
+  "cross": 0,
+  "first_war": 364,
+  "first_cross": null,
+  "dead": 2593,
+  "lang": 0.59,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.559,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.59,
+   0.545,
+   0.765,
+   0.398,
+   0.295,
+   0.575,
+   0.645,
+   0.613
+  ],
+  "sites": [
+   [
+    32,
+    63
+   ]
+  ],
+  "gone": {
+   "a": 143,
+   "b": 139
+  }
+ },
+ {
+  "seed": 4,
+  "together": true,
+  "apart": 0,
+  "pop": 4126,
+  "villages": 23,
+  "contact": null,
+  "trade": null,
+  "child": 1,
+  "half_mixed": 54,
+  "wars": 13,
+  "cross": 0,
+  "first_war": 430,
+  "first_cross": null,
+  "dead": 217,
+  "lang": 0.738,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.56,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.738,
+   0.658,
+   0.587,
+   0.155,
+   0.754,
+   0.483,
+   0.303,
+   0.877
+  ],
+  "sites": [
+   [
+    61,
+    16
+   ]
+  ],
+  "gone": {
+   "a": 119,
+   "b": 169
+  }
+ },
+ {
+  "seed": 5,
+  "together": true,
+  "apart": 0,
+  "pop": 10174,
+  "villages": 19,
+  "contact": null,
+  "trade": null,
+  "child": 1,
+  "half_mixed": 47,
+  "wars": 21,
+  "cross": 0,
+  "first_war": 310,
+  "first_cross": null,
+  "dead": 809,
+  "lang": 0.343,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.386,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.343,
+   0.444,
+   0.505,
+   0.256,
+   0.238,
+   0.462,
+   0.435,
+   0.332
+  ],
+  "sites": [
+   [
+    19,
+    35
+   ]
+  ],
+  "gone": {
+   "a": 167,
+   "b": 107
+  }
+ },
+ {
+  "seed": 6,
+  "together": true,
+  "apart": 0,
+  "pop": 21581,
+  "villages": 30,
+  "contact": null,
+  "trade": 127,
+  "child": 1,
+  "half_mixed": 46,
+  "wars": 7,
+  "cross": 0,
+  "first_war": 485,
+  "first_cross": null,
+  "dead": 223,
+  "lang": 0.551,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.544,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.551,
+   0.419,
+   0.549,
+   0.717,
+   0.49,
+   0.493,
+   0.692,
+   0.596
+  ],
+  "sites": [
+   [
+    8,
+    41
+   ]
+  ],
+  "gone": {
+   "a": 133,
+   "b": 133
+  }
+ },
+ {
+  "seed": 7,
+  "together": true,
+  "apart": 0,
+  "pop": 17740,
+  "villages": 36,
+  "contact": null,
+  "trade": 104,
+  "child": 1,
+  "half_mixed": 49,
+  "wars": 9,
+  "cross": 0,
+  "first_war": 341,
+  "first_cross": null,
+  "dead": 309,
+  "lang": 0.539,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.51,
+  "trust": 0.777,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.539,
+   0.686,
+   0.762,
+   0.373,
+   0.812,
+   0.576,
+   0.703,
+   0.674
+  ],
+  "sites": [
+   [
+    34,
+    24
+   ]
+  ],
+  "gone": {
+   "a": 142,
+   "b": 117
+  }
+ },
+ {
+  "seed": 8,
+  "together": true,
+  "apart": 0,
+  "pop": 14242,
+  "villages": 19,
+  "contact": null,
+  "trade": 112,
+  "child": 1,
+  "half_mixed": 39,
+  "wars": 8,
+  "cross": 3,
+  "first_war": 202,
+  "first_cross": 357,
+  "dead": 172,
+  "lang": 0.251,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.497,
+  "trust": 0.851,
+  "cross_dead": 42,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.251,
+   0.567,
+   0.381,
+   0.443,
+   0.545,
+   0.441,
+   0.454,
+   0.531
+  ],
+  "sites": [
+   [
+    45,
+    20
+   ]
+  ],
+  "gone": {
+   "a": 149,
+   "b": 130
+  }
+ },
+ {
+  "seed": 9,
+  "together": true,
+  "apart": 0,
+  "pop": 32677,
+  "villages": 27,
+  "contact": null,
+  "trade": null,
+  "child": 1,
+  "half_mixed": 47,
+  "wars": 12,
+  "cross": 0,
+  "first_war": 243,
+  "first_cross": null,
+  "dead": 1490,
+  "lang": 0.455,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.462,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.455,
+   0.554,
+   0.448,
+   0.654,
+   0.602,
+   0.456,
+   0.525,
+   0.308
+  ],
+  "sites": [
+   [
+    66,
+    17
+   ]
+  ],
+  "gone": {
+   "a": 146,
+   "b": 120
+  }
+ },
+ {
+  "seed": 10,
+  "together": true,
+  "apart": 0,
+  "pop": 26375,
+  "villages": 26,
+  "contact": null,
+  "trade": null,
+  "child": 1,
+  "half_mixed": 49,
+  "wars": 14,
+  "cross": 0,
+  "first_war": 395,
+  "first_cross": null,
+  "dead": 1362,
+  "lang": 0.703,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.545,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.703,
+   0.633,
+   0.73,
+   0.667,
+   0.406,
+   0.457,
+   0.643,
+   0.631
+  ],
+  "sites": [
+   [
+    29,
+    35
+   ]
+  ],
+  "gone": {
+   "a": 149,
+   "b": 140
+  }
+ },
+ {
+  "seed": 11,
+  "together": true,
+  "apart": 0,
+  "pop": 19816,
+  "villages": 25,
+  "contact": null,
+  "trade": null,
+  "child": 1,
+  "half_mixed": 49,
+  "wars": 17,
+  "cross": 0,
+  "first_war": 328,
+  "first_cross": null,
+  "dead": 1115,
+  "lang": 0.637,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.623,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.637,
+   0.251,
+   0.525,
+   0.59,
+   0.63,
+   0.558,
+   0.639,
+   0.675
+  ],
+  "sites": [
+   [
+    40,
+    73
+   ]
+  ],
+  "gone": {
+   "a": 117,
+   "b": 170
+  }
+ },
+ {
+  "seed": 12,
+  "together": true,
+  "apart": 0,
+  "pop": 14293,
+  "villages": 24,
+  "contact": null,
+  "trade": 119,
+  "child": 1,
+  "half_mixed": 48,
+  "wars": 21,
+  "cross": 12,
+  "first_war": 386,
+  "first_cross": 546,
+  "dead": 551,
+  "lang": 0.243,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.5,
+  "trust": 0.85,
+  "cross_dead": 483,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.243,
+   0.211,
+   0.306,
+   0.503,
+   0.719,
+   0.557,
+   0.548,
+   0.407
+  ],
+  "sites": [
+   [
+    30,
+    33
+   ]
+  ],
+  "gone": {
+   "a": 111,
+   "b": 118
+  }
+ },
+ {
+  "seed": 13,
+  "together": true,
+  "apart": 0,
+  "pop": 24380,
+  "villages": 25,
+  "contact": null,
+  "trade": 137,
+  "child": 1,
+  "half_mixed": 49,
+  "wars": 15,
+  "cross": 0,
+  "first_war": 499,
+  "first_cross": null,
+  "dead": 2223,
+  "lang": 0.341,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.481,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.341,
+   0.397,
+   0.638,
+   0.679,
+   0.46,
+   0.474,
+   0.655,
+   0.274
+  ],
+  "sites": [
+   [
+    63,
+    55
+   ]
+  ],
+  "gone": {
+   "a": 115,
+   "b": 113
+  }
+ },
+ {
+  "seed": 14,
+  "together": true,
+  "apart": 0,
+  "pop": 27982,
+  "villages": 25,
+  "contact": null,
+  "trade": null,
+  "child": 1,
+  "half_mixed": 48,
+  "wars": 8,
+  "cross": 0,
+  "first_war": 464,
+  "first_cross": null,
+  "dead": 851,
+  "lang": 0.507,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.466,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.507,
+   0.595,
+   0.551,
+   0.391,
+   0.364,
+   0.648,
+   0.737,
+   0.599
+  ],
+  "sites": [
+   [
+    75,
+    25
+   ]
+  ],
+  "gone": {
+   "a": 135,
+   "b": 130
+  }
+ },
+ {
+  "seed": 15,
+  "together": true,
+  "apart": 0,
+  "pop": 19351,
+  "villages": 25,
+  "contact": null,
+  "trade": null,
+  "child": 1,
+  "half_mixed": 45,
+  "wars": 19,
+  "cross": 0,
+  "first_war": 422,
+  "first_cross": null,
+  "dead": 563,
+  "lang": 0.598,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.598,
+  "trust": null,
+  "cross_dead": 0,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.598,
+   0.463,
+   0.638,
+   0.697,
+   0.555,
+   0.529,
+   0.694,
+   0.473
+  ],
+  "sites": [
+   [
+    74,
+    25
+   ]
+  ],
+  "gone": {
+   "a": 120,
+   "b": 166
+  }
+ },
+ {
+  "seed": 16,
+  "together": true,
+  "apart": 0,
+  "pop": 9903,
+  "villages": 17,
+  "contact": null,
+  "trade": 43,
+  "child": 1,
+  "half_mixed": 45,
+  "wars": 24,
+  "cross": 13,
+  "first_war": 179,
+  "first_cross": 179,
+  "dead": 1011,
+  "lang": 0.439,
+  "lang_lost": null,
+  "mixed": 1.0,
+  "anc": 0.473,
+  "trust": 0.823,
+  "cross_dead": 611,
+  "a": 0,
+  "b": 0,
+  "customs": [
+   0.439,
+   0.482,
+   0.392,
+   0.587,
+   0.357,
+   0.503,
+   0.452,
+   0.495
+  ],
+  "sites": [
+   [
+    46,
+    19
+   ]
+  ],
+  "gone": {
+   "a": 149,
+   "b": 167
+  }
+ }
+]
