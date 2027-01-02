@@ -5,3 +5,4 @@ pillow
 soundfile
 kokoro-onnx
 sherpa-onnx
+scikit-image==0.26.0
