@@ -1,0 +1,1595 @@
+{
+ "title": "I Created a Civilization Where Nobody Ages",
+ "voice": "am_michael",
+ "speed": 0.97,
+ "fps": 30,
+ "tail": 1.2,
+ "score": "long",
+ "claims": [
+  "founders[0] == 100 and children[0] == 30 and len(first) == 100 and first[0]['died'] == 396",
+  "pop[100] == 1068 and ctrl['pop'][100] == 244",
+  "first[0]['id'] == 62 and first[0]['woman'] and first[0]['age'] == 34 and first[0]['lived'] == 429 and first[0]['seat_years'] == 199 and first[0]['children'] == 17 and first[0]['cause'] == 'sickness'",
+  "founders[100] == 35 and founders[200] == 13 and founder_seats[200] == 10 and founders[300] == 2",
+  "causes100['sickness'] == 74 and causes100['epidemic'] == 18 and causes100['exposure'] == 4 and causes100['storm'] == 2 and causes100['accident'] == 1 and causes100['war'] == 1",
+  ".49 < .99 ** 70 < .5",
+  "round(ctrl['tenure'][1000]) == 9 and round(tenure[1000]) == 42",
+  "births[100] == 46 and deaths[100] == 14",
+  "round(waiting_years[800]) == 38 and 96 <= landed_years[800] < 97",
+  "7000 < over100[1000] < 8000 and 1000 < over200[1000] < 1100 and over500[1000] == 2",
+  "min(w['last']) == 229 and min(o['techs_end']) > techs[1000]",
+  "wars > 0",
+  "6000 <= pop[200] < 6100 and 13700 < pop[300] < 14000",
+  "max(x['children'] for x in first) == 46 and ctrl_children <= 10 and not max(first, key=lambda x: x['children'])['woman']",
+  "round(waiting[200], 2) == .06 and round(waiting[300], 2) == .35 and ctrl['waiting'][300] < .04",
+  "len(risings) == 4 and risings[0] == (312, 12, 450, 167) and len(ctrl['risings']) == 0",
+  "forest[300] < .25",
+  "war_years[0] == 137 and wars == 260 and ctrl['wars'] == 97",
+  "first[1]['id'] == 5 and not first[1]['woman'] and first[1]['age'] == 19 and first[1]['children'] == 40 and first[1]['died'] == 322 and first[1]['cause'] == 'war' and first[1]['seat_years'] > 200",
+  "14500 < pop[396] < 15000 and gen[396] == 18",
+  "24500 < pop[500] < 25000 and 47000 <= pop[800] < 47100",
+  "tech['herbs'] == 69 and tech['writing'] == 494 and ctrl['tech']['writing'] == 594",
+  "60000 <= pop[1000] < 60100 and 23700 < ctrl['pop'][1000] < 24000 and techs[1000] == 16 and ctrl['techs'][1000] == 15 and 2.5 <= pop[1000] / ctrl['pop'][1000] < 2.6",
+  "round(council_years[1000]) == 249 and round(ctrl['council_years'][1000]) == 70",
+  "o['techs'][10] == 22 and o['techs'][10] > w['techs'][10] + 6",
+  "waiting[800] > .5",
+  "sum(e[0] == 817 and 5900 < e[1] < 6000 for e in plagues) == 1",
+  "oldest[1000] == 559",
+  "round(ctrl['died_at'][1000]) == 62 and 68 < died_at[1000] < 69 and 6.5 < died_at[1000] - ctrl['died_at'][1000] < 7",
+  "w['n'] == 16 and c['n'] == 16 and max(w['last']) == 413 and min(w['risings']) >= 1 and max(c['risings']) == 0",
+  "round(w['died_at'][10] - c['died_at'][10]) == 11",
+  "sum(w['wars']) > 2 * sum(c['wars'])"
+ ],
+ "shots": [
+  {
+   "id": "a01a",
+   "pre": 0.12,
+   "post": 0.45,
+   "say": [
+    "On this island, nobody will ever grow old."
+   ],
+   "mood": "wonder",
+   "amb": "morning"
+  },
+  {
+   "id": "a01b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "At twenty-five, the body simply stops aging."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a01c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And still, four hundred years later,",
+    "every single one of the first hundred is dead."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a01d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Something else was waiting for them."
+   ],
+   "mood": "tense",
+   "amb": "night"
+  },
+  {
+   "id": "a01e",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "But one of them lasted longer than all the others.",
+    "This is her."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a02a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "One island. One hundred people.",
+    "Thirty of them are children."
+   ],
+   "mood": "calm",
+   "amb": "sea"
+  },
+  {
+   "id": "a02b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Accidents can still kill them. So can sickness, storms, and war.",
+    "I only take away one thing."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a02c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Old age."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a02d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "No grey hair. No weak heart. No last years.",
+    "A woman of three hundred can still run, and still have a child."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a02e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "On a second island, the same hundred people land on the same beach.",
+    "They grow old, like us."
+   ],
+   "mood": "calm",
+   "amb": "sea"
+  },
+  {
+   "id": "a02f",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Then I let both islands run, for one thousand years."
+   ],
+   "mood": "tense",
+   "amb": "sea"
+  },
+  {
+   "id": "a03a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "In the beginning, it looks like paradise."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "a03b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Nobody has to bury a grandmother.",
+    "There are no grandmothers. Not the kind you can recognise."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "a03c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Here is a mother, her daughter, and her daughter's daughter.",
+    "Try to tell which is which."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a03d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "After one hundred years, this island has one thousand and sixty-eight people.",
+    "The island that grows old has two hundred and forty-four."
+   ],
+   "mood": "hope",
+   "amb": "wind"
+  },
+  {
+   "id": "a03e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "That year, there are forty-six births,",
+    "and only fourteen funerals."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "a04a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "And she is still here.",
+    "In my records, she is number sixty-two."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a04b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "She stepped off the boat at thirty-four.",
+    "She is now one hundred and thirty-four, and she looks exactly the same."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a04c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "But look at the people who landed with her.",
+    "One hundred of them stood on this beach."
+   ],
+   "mood": "sad",
+   "amb": "crowd"
+  },
+  {
+   "id": "a04d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Only thirty-five are left."
+   ],
+   "mood": "sad",
+   "amb": "wind"
+  },
+  {
+   "id": "a05a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "They did not get old. So what happened?"
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a05b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "For seventy-four of the hundred, the answer is sickness.",
+    "Not one great plague. Just a bad well, a fever, a winter."
+   ],
+   "mood": "dread",
+   "amb": "village"
+  },
+  {
+   "id": "a05c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Eighteen more died in epidemics.",
+    "Four had no proper roof. Two met a storm."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a05d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "One had an accident. One died in a war."
+   ],
+   "mood": "tense",
+   "amb": "night"
+  },
+  {
+   "id": "a05e",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "When you can live forever, a small risk is not small.",
+    "You simply meet it again, every year, until it wins."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a06a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Imagine a one in a hundred chance of dying, each year.",
+    "For us, that is almost nothing. We run out of years first."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a06b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Here, nobody runs out of years.",
+    "So after seven decades of that, half of the people are gone."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a06c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Forever turned out to be",
+    "about waiting for your turn."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a07a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Now, every village needs somebody to decide things.",
+    "So each one has a council."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a07b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "On both islands, a seat is for life.",
+    "And when one is free, experience usually wins it."
+   ],
+   "mood": "calm",
+   "amb": "crowd"
+  },
+  {
+   "id": "a07c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "On the island that grows old, the average seat",
+    "was last filled about nine years ago."
+   ],
+   "mood": "calm",
+   "amb": "crowd"
+  },
+  {
+   "id": "a07d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Here, it is forty-two.",
+    "Because who is ever going to leave?"
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a07e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In year two hundred, thirteen of the first settlers are alive.",
+    "Ten of those thirteen sit on a council."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a07f",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Number sixty-two will hold her seat",
+    "for one hundred and ninety-nine years."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a08a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "The island fills up.",
+    "Six thousand people by year two hundred. Almost fourteen thousand by year three hundred."
+   ],
+   "mood": "hope",
+   "amb": "wind"
+  },
+  {
+   "id": "a08b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And why not? Nobody is ever too old for another child."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a08c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "One of the first men had forty-six children.",
+    "On the other island, no founder had more than ten."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a08d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "But a village only has so many plots of land.",
+    "And a plot comes free only when its owner dies, or leaves."
+   ],
+   "mood": "tense",
+   "amb": "build"
+  },
+  {
+   "id": "a09a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "So a new kind of person appears.",
+    "Grown up. Healthy. Strong. And waiting."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a09b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In year two hundred, six in a hundred adults have no land of their own.",
+    "In year three hundred, thirty-five."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a09c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "They look exactly as old as the people who own everything.",
+    "They are just born later."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a10a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "Think about what you are waiting for, in a place like that."
+   ],
+   "mood": "sad",
+   "amb": "crowd"
+  },
+  {
+   "id": "a10b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "You are not waiting to grow up. You did that long ago.",
+    "You are waiting for somebody to have bad luck."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a10c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Nobody planned this. Nobody is cruel.",
+    "The land is simply full, and nobody is leaving it."
+   ],
+   "mood": "sad",
+   "amb": "wind"
+  },
+  {
+   "id": "a11a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "In year three hundred and twelve, in one village, they stop waiting."
+   ],
+   "mood": "tense",
+   "amb": "night"
+  },
+  {
+   "id": "a11b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Four hundred and fifty people live there.",
+    "The average council member is one hundred and sixty-seven years old."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a11c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "It is over in one night. Twelve people are dead.",
+    "New people sit down in the same seats."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a11d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And then, they stay there.",
+    "Nobody ages out of power. Not even the rebels."
+   ],
+   "mood": "tense",
+   "amb": "morning"
+  },
+  {
+   "id": "a11e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "It happens three more times in this history.",
+    "On the island that grows old, it never happens at all."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a12a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "There is another price. Wood."
+   ],
+   "mood": "dread",
+   "amb": "wind"
+  },
+  {
+   "id": "a12b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "By year three hundred, more than three quarters of the forest is gone.",
+    "Too many people, too quickly, on the same hills."
+   ],
+   "mood": "dread",
+   "amb": "build"
+  },
+  {
+   "id": "a12c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Crowded villages, angry neighbours.",
+    "The first war came in year one hundred and thirty-seven."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a12d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Before the end, there will be two hundred and sixty of them.",
+    "On the other island, ninety-seven."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a12e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "You would think that people with endless lives would risk them less.",
+    "I did not write that into the model. That is a real question for you."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a13a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "In year three hundred, two of the first hundred are still alive.",
+    "Number sixty-two, and number five."
+   ],
+   "mood": "sad",
+   "amb": "crowd"
+  },
+  {
+   "id": "a13b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "He landed at nineteen. He has forty children.",
+    "He has been on a council for more than two centuries."
+   ],
+   "mood": "sad",
+   "amb": "village"
+  },
+  {
+   "id": "a13c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In year three hundred and twenty-two, there is another war,",
+    "over land and wood. He does not come back."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a13d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And now, she is the only person alive",
+    "who remembers the boats."
+   ],
+   "mood": "sad",
+   "amb": "sea"
+  },
+  {
+   "id": "a14a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "She goes on for seventy-four more years."
+   ],
+   "mood": "sad",
+   "amb": "village"
+  },
+  {
+   "id": "a14b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Around her, there are almost fifteen thousand people.",
+    "Eighteen generations. Every one of them looks twenty-five."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a14c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And in year three hundred and ninety-six, she gets sick."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a14d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Not a famous plague. An ordinary fever,",
+    "the kind she had survived for more than four hundred years."
+   ],
+   "mood": "sad",
+   "amb": "night"
+  },
+  {
+   "id": "a14e",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "She was four hundred and twenty-nine.",
+    "She never had a single grey hair."
+   ],
+   "mood": "sad",
+   "amb": "morning"
+  },
+  {
+   "id": "a15a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "The first hundred are gone.",
+    "But the island goes on."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a15b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Year five hundred. Almost twenty-five thousand people.",
+    "Year eight hundred. Forty-seven thousand."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a15c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "So what do you expect, from people with centuries of experience?",
+    "I expected a golden age."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a15d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Think of it. A builder with two hundred years of practice.",
+    "A healer who has seen every fever there is."
+   ],
+   "mood": "tense",
+   "amb": "build"
+  },
+  {
+   "id": "a15e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Nothing would ever have to be learned again,",
+    "because the teacher never leaves."
+   ],
+   "mood": "tense",
+   "amb": "build"
+  },
+  {
+   "id": "a16a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "And they do find things. Herbs, in year sixty-nine.",
+    "Wells. Stone walls. Writing, in year four hundred and ninety-four."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a16b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "The other island gets writing one century later.",
+    "That sounds like a victory."
+   ],
+   "mood": "calm",
+   "amb": "build"
+  },
+  {
+   "id": "a16c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "But look at the end of the history.",
+    "Here, sixty thousand people, with sixteen great discoveries."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a16d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "There, twenty-four thousand people, with fifteen."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "a16e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Two and a half times as many minds.",
+    "One more idea."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Why? Part of that is a rule I chose, so let me be open about it."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "In my model, people slowly get used to their own ways.",
+    "It takes about forty years to become half as open to something new."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And a village follows a new idea",
+    "only as gladly as its council does."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "On the island that grows old, the average council member is seventy.",
+    "Here, it is two hundred and forty-nine."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a17e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "It is not that nobody has ideas.",
+    "The ideas are standing outside, with everybody else."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a18a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "So I ran it again, without that rule.",
+    "The same endless lives, but minds that stay open."
+   ],
+   "mood": "tense",
+   "amb": "sea"
+  },
+  {
+   "id": "a18b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And everything changes. They find twenty-two discoveries.",
+    "That is all there is to find in this world."
+   ],
+   "mood": "hope",
+   "amb": "sea"
+  },
+  {
+   "id": "a18c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "So the problem was never the long life.",
+    "It was the long habit."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a18d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "In every one of the sixteen worlds I tested that way,",
+    "they found more than in the world you just watched."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a19a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "In year eight hundred, more than half of the adults own no land."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a19b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The average person who waits is thirty-eight.",
+    "The average person who owns is ninety-six."
+   ],
+   "mood": "sad",
+   "amb": "crowd"
+  },
+  {
+   "id": "a19c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And the epidemics get bigger, because the villages do.",
+    "In year eight hundred and seventeen, one of them takes almost six thousand people."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a19d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "They could not die of age.",
+    "So they died of each other."
+   ],
+   "mood": "dread",
+   "amb": "night"
+  },
+  {
+   "id": "a20a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "Year one thousand."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a20b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The oldest person on the island is five hundred and fifty-nine.",
+    "She, or he, was born after number sixty-two was already gone."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a20f",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "More than seven thousand people are older than one hundred.",
+    "One thousand are older than two hundred."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a20g",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And only two have passed five hundred."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a20c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "So the whole world that began on that beach",
+    "is a story, even here. Nobody living has seen it."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a20d",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "And how long did people really live?"
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a20e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "I took every adult who died in the last fifty years,",
+    "and looked at how old they were."
+   ],
+   "mood": "tense",
+   "amb": "crowd"
+  },
+  {
+   "id": "a21a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "On the island where people age,",
+    "the average was sixty-two."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a21b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "On the island where nobody ages,",
+    "it was a little more than sixty-eight."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a21c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "I took away old age.",
+    "And it bought them about seven years."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "a21d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Part of that is because so many of them are young.",
+    "But part of it is simpler than that."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a21e",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Old age was never the only thing in line.",
+    "It was only the one standing in front."
+   ],
+   "mood": "dread",
+   "amb": "crowd"
+  },
+  {
+   "id": "a22a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "One island can be a coincidence.",
+    "So I ran sixteen of them. And sixteen that grow old."
+   ],
+   "mood": "tense",
+   "amb": "sea"
+  },
+  {
+   "id": "a22b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "On not one of them did a founder reach year four hundred and fourteen."
+   ],
+   "mood": "dread",
+   "amb": "sea"
+  },
+  {
+   "id": "a22f",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "On the unluckiest one, the last of them was gone by year two hundred and twenty-nine."
+   ],
+   "mood": "sad",
+   "amb": "sea"
+  },
+  {
+   "id": "a22c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "On every one of them, the people without land rose up at least once.",
+    "On the islands that grow old, never."
+   ],
+   "mood": "dread",
+   "amb": "sea"
+  },
+  {
+   "id": "a22d",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "Life became longer on average, but only by about eleven years.",
+    "And there were more than twice as many wars."
+   ],
+   "mood": "tense",
+   "amb": "sea"
+  },
+  {
+   "id": "a22e",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "Sixteen worlds without old age.",
+    "And not one of them without funerals."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "a23a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Now, this is a small model, with rules that I chose.",
+    "There are no hospitals here, and no laws about land or power."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a23b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And that matters. Clean water, medicine, a limit on how long one person can rule.",
+    "Those are choices, and people can make them."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "a23c",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "So this is not a prediction about us.",
+    "It is a question."
+   ],
+   "mood": "calm",
+   "amb": "village"
+  },
+  {
+   "id": "a24a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "If nobody had to leave,",
+    "would you still make room?"
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a24b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "For somebody new. For an idea you do not like yet."
+   ],
+   "mood": "wonder",
+   "amb": "village"
+  },
+  {
+   "id": "a24c",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The first hundred never had to answer that.",
+    "Luck answered it for them, one by one."
+   ],
+   "mood": "wonder",
+   "amb": "crowd"
+  },
+  {
+   "id": "a25a",
+   "pre": 0.4,
+   "post": 0.45,
+   "say": [
+    "She had seventeen children, and she held one seat for almost two hundred years."
+   ],
+   "mood": "sad",
+   "amb": "crowd"
+  },
+  {
+   "id": "a25b",
+   "pre": 0.18,
+   "post": 0.45,
+   "say": [
+    "The next morning, somebody else sat down in it.",
+    "Somebody who looked exactly as young as she did."
+   ],
+   "mood": "wonder",
+   "amb": "morning"
+  },
+  {
+   "id": "a26a",
+   "pre": 0.4,
+   "post": 0.3,
+   "say": [
+    "Next time, I take away something smaller. Sleep.",
+    "Nobody on this island will ever need it again."
+   ],
+   "mood": "tense",
+   "amb": "night"
+  },
+  {
+   "id": "a26b",
+   "pre": 0.18,
+   "post": 0.3,
+   "say": [
+    "And I press start."
+   ],
+   "mood": "tense",
+   "amb": "night"
+  }
+ ],
+ "edit": {
+  "accent": [
+   255,
+   196,
+   92
+  ],
+  "transitions": {
+   "a02a": "dissolve",
+   "a04a": "dissolve",
+   "a10a": "dissolve",
+   "a13a": "dissolve",
+   "a14a": "dissolve",
+   "a15a": "dissolve",
+   "a20a": "dissolve",
+   "a21a": "dissolve",
+   "a23a": "dissolve",
+   "a24a": "dissolve",
+   "a25a": "dissolve"
+  },
+  "hud": {
+   "a03d": {
+    "years": [
+     0,
+     100
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a08a": {
+    "years": [
+     200,
+     300
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a11a": {
+    "years": [
+     312,
+     312
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a12b": {
+    "years": [
+     300,
+     300
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a13a": {
+    "years": [
+     300,
+     300
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a13c": {
+    "years": [
+     322,
+     322
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a14c": {
+    "years": [
+     396,
+     396
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a15b": {
+    "years": [
+     500,
+     800
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a16c": {
+    "years": [
+     1000,
+     1000
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a19c": {
+    "years": [
+     817,
+     817
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a20a": {
+    "years": [
+     1000,
+     1000
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a04d": {
+    "years": [
+     100,
+     100
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a07e": {
+    "years": [
+     200,
+     200
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   },
+   "a19a": {
+    "years": [
+     800,
+     800
+    ],
+    "t0": 0.3,
+    "t1": 0.8
+   }
+  },
+  "cards": [
+   {
+    "shot": "a02b",
+    "text": "Computer simulation based on model assumptions",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 30,
+    "w": 650
+   },
+   {
+    "shot": "a02c",
+    "text": "NO OLD AGE",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 60,
+    "w": 650
+   },
+   {
+    "shot": "a04a",
+    "text": "SETTLER 62",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a04d",
+    "text": "35 OF 100 LEFT",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a05b",
+    "text": "SICKNESS: 74 OF 100",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a06b",
+    "text": "1% A YEAR, FOR 70 YEARS = HALF",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 46,
+    "w": 650
+   },
+   {
+    "shot": "a07f",
+    "text": "ONE SEAT: 199 YEARS",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a12d",
+    "text": "WARS: 260 AND 97",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a14e",
+    "text": "SETTLER 62: 34 → 429",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a16d",
+    "text": "PEOPLE ×2.5     IDEAS +1",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a17d",
+    "text": "COUNCIL: 249 AND 70 YEARS OLD",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 50,
+    "w": 650
+   },
+   {
+    "shot": "a18b",
+    "text": "OPEN MINDS: 22 OF 22",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a21a",
+    "text": "GROWING OLD: 62",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 56,
+    "w": 650
+   },
+   {
+    "shot": "a21b",
+    "text": "NEVER GROWING OLD: 68",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 56,
+    "w": 650
+   },
+   {
+    "shot": "a22a",
+    "text": "16 ISLANDS + 16 TWINS",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a22b",
+    "text": "LAST FOUNDER: YEAR 413",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   },
+   {
+    "shot": "a26b",
+    "text": "NEXT: NOBODY SLEEPS",
+    "from": 0.3,
+    "to": 99,
+    "x": 0.5,
+    "y": 0.16,
+    "anchor": "ms",
+    "size": 54,
+    "w": 650
+   }
+  ]
+ }
+}

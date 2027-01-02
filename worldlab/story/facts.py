@@ -31,6 +31,7 @@ def hook_problems(tl):
 
 def load(sim: Path):
     if (sim / "rules.json").exists() and json.loads((sim / "rules.json").read_text()).get("economy"): return load_economy(sim)
+    if (sim / "rules.json").exists() and "ageless" in json.loads((sim / "rules.json").read_text()): return load_ageless(sim)
     if (sim / "rules.json").exists() and "together" in json.loads((sim / "rules.json").read_text()): return load_peoples(sim)
     j = lambda n: json.loads((sim / n).read_text()); ev, st, ens = j("events.json"), j("stats.json"), j("ensemble.json")
     unl = [r for r in ens if r["food"] == "inf"]; wars = [e for e in ev if e["kind"] == "war"]; pl = max((e for e in ev if e["kind"] == "epidemic"), key=lambda e: e["killed"])
@@ -75,3 +76,18 @@ def load_economy(sim: Path):
              who=who["all"][0], stayed_won=sum(r["stayed"] > r["quit"] for r in who["all"]), rich_again={y: sorted(r[y]["rich_again"] for r in who["all"]) for y in ("5", "10", "20")}, half={y: sorted(r[y]["lot_median"] / r[y]["rest_median"] for r in who["half"]) for y in ("1", "5", "10", "20")}, half_rest={y: median(r[y]["rest_median"] for r in who["half"]) for y in ("1", "5", "10", "20")}, half_lot={y: median(r[y]["lot_median"] for r in who["half"]) for y in ("1", "5", "10", "20")}, half_towns=len(who["half"]))
     f.update(half_below=S["half_below"], low_latest=max(r["work_low_month"] for r in G), half_work=(who["half"][0]["work_lot"], who["half"][0]["work_rest"]), half_wage=who["half"][0]["wage5"] / S["before"]["wage"]); f["half_mid"] = {y: median(v) for y, v in f["half"].items()}; f["again_mid"] = {y: median(v) for y, v in f["rich_again"].items()}
     return f, [], j("stats.json"), ens
+
+
+def load_ageless(sim: Path):
+    """Episode where bodies stop at 25 (worldlab/sim/ageless.py). Plain names = the recorded island, ctrl = its ageing twin, w = 16 islands, c = 16 twins, o = 16 islands whose people stay open to new ways."""
+    from statistics import median
+    j = lambda n: json.loads((sim / n).read_text()); st, ev, ens, F, C = j("stats.json"), j("events.json"), j("ensemble.json"), j("founders.json"), j("control.json")
+    keys = ("pop", "settlements", "techs", "founders", "founder_seats", "seats", "council_years", "tenure", "waiting", "oldest", "mean_years", "died_at", "births", "deaths", "children", "adults", "forest", "over100", "over200", "over500", "waiting_years", "landed_years", "gen")
+    def run(S, E):
+        pick = lambda k: [e for e in E if e["kind"] == k]; tot = sum(S[-1]["adult_causes"].values()); w, p, u = pick("war"), pick("epidemic"), pick("uprising")
+        return dict({k: [x.get(k) for x in S] for k in keys}, share={k: v / tot for k, v in S[-1]["adult_causes"].items()}, adult_deaths=tot, ages=S[-1]["ages"], wars=len(w), war_years=[e["year"] for e in w], war_dead=sum(e["killed"] for e in w), plagues=[(e["year"], e["killed"], e["before"]) for e in p], plague_dead=sum(e["killed"] for e in p), risings=[(e["year"], e["killed"], e["before"], e["council_age"]) for e in u], tech={e["tech"]: e["year"] for e in E if e["kind"] == "discovery"})
+    f = run(st, ev); f["ctrl"] = run(C["stats"], C["events"]); f["first"] = sorted(F, key=lambda x: -x["died"]); f["fate"] = {x["id"]: x for x in F}; f["ctrl_last"] = max(x["died"] for x in C["founders"]); f["ctrl_children"] = max(x["children"] for x in C["founders"]); f["causes100"] = {k: sum(x["cause"] == k for x in F) for k in {x["cause"] for x in F}}
+    def group(a, s):
+        R = [r for r in ens if r["ageless"] == a and r["stubborn"] == s]; t = sum(sum(r["adult_causes"].values()) for r in R); m = lambda k: [median((r[k][i] if i < len(r[k]) else 0) or 0 for r in R) for i in range(11)]
+        return dict(n=len(R), **{k: m(k) for k in ("pop", "techs", "council_years", "tenure", "waiting", "oldest", "died_at", "founders")}, share={k: sum(r["adult_causes"][k] for r in R) / t for k in R[0]["adult_causes"]}, last=sorted(r["last_founder"] for r in R), wars=sorted(r["wars"] for r in R), risings=sorted(r["risings"] for r in R), techs_end=sorted(r["techs"][-1] for r in R), finals=sorted(r["pop"][-1] for r in R), died=sorted(r["died_at"][-1] for r in R), councils=sorted(r["council_years"][-1] for r in R), waits=sorted(r["waiting"][-1] for r in R), oldest_end=sorted(r["oldest"][-1] for r in R), writing=sorted(r["tech"].get("writing", 9999) for r in R))
+    f.update(w=group(True, True), c=group(False, True), o=group(True, False)); return f, ev, st, ens

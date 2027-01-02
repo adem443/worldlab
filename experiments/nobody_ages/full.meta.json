@@ -1,0 +1,93 @@
+{
+ "title": "I Created a Civilization Where Nobody Ages",
+ "hook": "On this island the body stops ageing at twenty-five. Four hundred years later, every one of the first hundred settlers is dead. One of them lasted longer than all the others.",
+ "purpose": "To see what a society does when old people never leave: who holds power, who gets land, where new ideas come from, and what people die of instead.",
+ "conditions": [
+  "100 people land on an island, and every person is simulated year by year for 1,000 years",
+  "Bodies grow to 25 and stay there. Accidents, sickness, storms and war still kill",
+  "A second, identical island where people grow old like us",
+  "Every village has a limited number of plots and a council with seats for life. These rules are the same on both islands",
+  "People slowly get used to their own ways: openness to new ideas halves about every 40 years. This is a rule I chose, so I also ran the same worlds without it",
+  "Repeated on 16 islands without ageing, 16 that grow old, and 16 without ageing where minds stay open",
+  "A small model with rules I chose. It is not a forecast, and it is not medical advice"
+ ],
+ "chapters": [
+  [
+   "a01a",
+   "Nobody will grow old"
+  ],
+  [
+   "a02a",
+   "The one rule I change"
+  ],
+  [
+   "a03a",
+   "Paradise, at first"
+  ],
+  [
+   "a04a",
+   "Settler 62"
+  ],
+  [
+   "a05a",
+   "What killed the first hundred"
+  ],
+  [
+   "a07a",
+   "Seats for life"
+  ],
+  [
+   "a08a",
+   "The island fills up"
+  ],
+  [
+   "a11a",
+   "The night in year 312"
+  ],
+  [
+   "a12a",
+   "Wood and war"
+  ],
+  [
+   "a13a",
+   "The last two"
+  ],
+  [
+   "a15a",
+   "A golden age?"
+  ],
+  [
+   "a17a",
+   "Where the ideas went"
+  ],
+  [
+   "a18a",
+   "The same world, open minds"
+  ],
+  [
+   "a20a",
+   "Year 1000"
+  ],
+  [
+   "a22a",
+   "16 islands, 16 twins"
+  ],
+  [
+   "a23a",
+   "What this does not say"
+  ]
+ ],
+ "sources": [],
+ "tags": [
+  "immortality",
+  "what if nobody aged",
+  "civilization simulation",
+  "agent based model",
+  "simulated society",
+  "what if experiment",
+  "1000 years",
+  "longevity",
+  "digital world",
+  "future of humanity"
+ ]
+}
