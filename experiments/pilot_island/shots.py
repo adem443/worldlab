@@ -321,7 +321,8 @@ def f15(D, a):
 def storm(D, a=0, late=False):                    # f16a, g04a
     s = Set(D, "storm", rs=8); r = s.r; (s.town([(-14 + 7 * i, 9 + 5 * (i % 2)) for i in range(5)], [2, 3, 2, 3, 2], 6.5, 1.4, lambda x, y: 0) if late else s.huts(HUTS)); n = 1500; P = np.c_[r.uniform(-13, 13, n), r.uniform(-19, 10, n), r.uniform(0, 12, n)]; m = C.M("rain"); mt = m.done(m.n("ShaderNodeMixShader", {0: .20, 1: m.n("ShaderNodeBsdfTransparent").outputs[0], 2: m.n("ShaderNodeEmission", {"Color": (.8, .88, 1, 1), "Strength": .8}).outputs[0]}).outputs[0], False)
     V = [q for x, y, z in P for q in ((x, y, z), (x + .012, y, z), (x + .15, y, z + .62), (x + .138, y, z + .62))]; me = C.mesh_from(V, [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(n)], "rain", [mt]); ob = C.obj(me, "rain"); ob.visible_shadow = False; base = np.array(V, np.float32); idx = np.repeat(np.arange(n), 4)
-    def rain(t): fall = ((P[:, 2] - 15 * t) % 12) - P[:, 2]; q = base.copy(); q[:, 2] += fall[idx]; q[:, 0] += (fall[idx] * .23); me.vertices.foreach_set("co", q.ravel()); me.update()
+    def rain(t):                                  # a drop that falls within 1.6 m of the camera path fills the picture for one frame, so it is left out
+        fall = ((P[:, 2] - 15 * t) % 12) - P[:, 2]; q = base.copy(); q[:, 2] += fall[idx]; q[:, 0] += (fall[idx] * .23); k = np.clip((q[::4, 0] + 6.5) * .910 + (q[::4, 1] + 12.5) * .414, 0, 3.63); near = np.hypot(q[::4, 0] + 6.5 - k * .910, q[::4, 1] + 12.5 - k * .414) < 1.6; q[near[idx]] = (0, 0, -9); me.vertices.foreach_set("co", q.ravel()); me.update()
     s.fn.append(rain); bs = [s.put(A.sailboat(i) if late else A.boat(i), 0, 0, 0, 1.0) for i in range(3)]
     for i, b in enumerate(bs): afloat(s, b, -10 + 9 * i, -31 - 4 * i, (.35, .2), 5 if late else 4, .5 + i, i * 2)
     for i in range(11): s.person(-8 + i * 1.6, 2 + (i % 4) * 1.4, 1.3 + r.normal(0, .3), "run", v=2.1)
