@@ -43,7 +43,7 @@ def landing(D):
             else: p.walk(c, v)
             if o:
                 T_ = p.T[2]; R = T_[:, :3]
-                if load == "sack": q = R @ np.array([-.20 * p.w.k, .24, p.w.shz + .09 * p.w.k]) + T_[:, 3]; o.location = q; o.rotation_euler = (1.45, 0, p.yaw + .12)
+                if load == "sack": q = R @ np.array([-.235 * p.w.k, .20, p.w.shz + .10 * p.w.k]) + T_[:, 3]; o.location = q; o.rotation_euler = (1.45, 0, p.yaw + .12)
                 else: h = (p.hand("R")[0] + p.hand("L")[0]) / 2; fw = R @ np.array([0, -1.0, 0]); o.location = h + fw * .07 - np.array([0, 0, .14 if load == "basket" else .16]); o.rotation_euler = (0, 0, p.yaw)
         cam(t)
     return go
@@ -80,12 +80,12 @@ def harvest(D):
     E.begin(); E.air("dfd6bd", 15, 600, .9); edge = lambda x: 1.2 + .35 * np.sin(x * .8); g = E.Ground(90, 800, 2048, .10, 21, None, lambda x, y, a, b, c: E.earth("dirt")(x, y, a, b, c) * np.array([1.15, 1.05, .9]), center=(0, 20)); E.hills(5, 220, 2000, 300); E.forest(g, E.sprinkle(700, (-45, 34, 45, 62), lambda x, y: .6 + 0 * x, 7), seed=8)
     for i, x, y, a in ((1, -11, 29, .2), (3, -4, 32, -.2), (5, 5, 30, .15), (0, 13, 31, -.3)): E.hut(i, x, y, a, g)
     g.grow("wheat", [P.wheat(i, 46, .24, .96, c) for i, c in enumerate(("cfa04a", "c49342", "d6aa58", "c99a48"))], E.sprinkle(16500, (-20, .6, 20, 27), lambda x, y: (y > edge(x)) * (1 - .55 * G.ss(10, 22, y)), 9), (.90, 1.10), 9); g.grow("stub", [P.stubble(i) for i in range(4)], E.sprinkle(2600, (-9, -4, 9, 2), lambda x, y: (y < edge(x) + .1) * 1.0, 10), (.8, 1.2), 10); z = lambda x, y: float(g.z(x, y)[0])
-    for x, y in ((-2.9, -.7), (-2.35, -.35), (3.4, -.5), (4.1, -.1)): E.prop(P.shock(int(x * 9) % 7), x, y, z(x, y), x)
-    R = [(Person(who(i), grip=(1, .7)), x, edge(x) - .62, a) for i, x, a in ((1, -.95, math.pi + .35), (2, 1.25, math.pi - .25), (9, 3.9, math.pi + .1))]; R2 = [(Person(who(i, hi=False), grip=(1, .7)), x, y, a) for i, x, y, a in ((8, -4.6, edge(-4.6) - .6, math.pi), (3, -7.4, edge(-7.4) - .6, math.pi + .2))]; K = [C.obj(P.sickle(), "sickle") for _ in R + R2]; W = Person(who(6)); bk = E.prop(P.shock(3))
-    S.sun(26, -158, 5.6, "ffcf92", .85, 1.0, zenith="4c86c8", horizon="f1ddba", clouds=.5); cam = glide((-2.6, -3.1, 1.05), (-1.2, -2.8, 1.35), (.2, 1.6, .98), (.5, 2.0, 1.02), D, 35, 4.5)
+    for x, y in ((.2, -2.2), (.75, -2.5), (5.4, -1.3), (6.1, -1.5)): E.prop(P.shock(int(x * 9) % 7), x, y, z(x, y), x)
+    R = [(Person(who(i), grip=(1, .7)), x, edge(x) - .62, a) for i, x, a in ((1, -.95, math.pi + .35), (2, 1.25, math.pi - .25), (9, 3.9, math.pi + .1))]; R2 = [(Person(who(i, hi=False), grip=(1, .7)), x, y, a) for i, x, y, a in ((8, 6.3, edge(6.3) - .6, math.pi), (3, 8.6, edge(8.6) - .6, math.pi + .2))]; K = [C.obj(P.sickle(), "sickle") for _ in R + R2]; W = Person(who(6)); bk = E.prop(P.shock(3))
+    S.sun(26, -158, 5.6, "ffcf92", .85, 1.0, zenith="4c86c8", horizon="f1ddba", clouds=.5); cam = glide((-4.1, -1.9, 1.30), (-3.3, -2.3, 1.42), (.4, 1.0, .92), (.9, 1.2, .95), D, 33, 4.0)
     def go(t):
         for (p, x, y, a), o, i in zip(R + R2, K, range(9)): p.x, p.y, p.yaw = x, y, a; p.z = z(x, y); X.reap(p, t, i * .83, 2.1 + .17 * (i % 3)); E.held(o, p, "R")
-        W.x, W.y, W.yaw = 5.6 - .85 * t, -1.5, -math.pi / 2; W.z = z(W.x, W.y); X.carry(W, .85 * t, .85); q = (W.hand("R")[0] + W.hand("L")[0]) / 2; bk.location = q + np.array([-.04, -.45, -.04]); bk.rotation_euler = (-1.4, 0, 0); cam(t)
+        W.x, W.y, W.yaw = 7.6 - .85 * t, -1.9, -math.pi / 2; W.z = z(W.x, W.y); X.carry(W, .85 * t, .85); q = (W.hand("R")[0] + W.hand("L")[0]) / 2; bk.location = q + np.array([-.04, -.45, -.04]); bk.rotation_euler = (-1.4, 0, 0); cam(t)
     return go
 
 
@@ -124,7 +124,7 @@ def street(D):
     L = []; c2 = [("8c4a3c", "3f4a4d"), ("5d6b70", "70543a"), ("b3a083", "6b5138"), ("a07a3e", "4f3d2c"), ("7a7f5c", "5b4630"), ("c0b294", "7a3f34")]
     for j, (i, x, y, d, v, kind) in enumerate(((3, -.75, 3.2, 1, .95, "arms"), (0, .95, 7.6, -1, 1.05, None), (6, .35, 2.9, 1, .85, None), (10, -.35, 11.0, -1, 1.1, "sho"), (9, 1.45, 13.5, -1, .95, "arms"), (4, -1.2, 16.5, -1, .75, None), (5, -.1, 9.4, -1, 1.15, None), (11, .9, 21, -1, 1.0, None), (1, -.6, 24, 1, .9, "arms"))): p = Person(who(i, hi=y < 9, cloth=c2[j % 6], cloak=i in (0, 4, 6))); o = None if not kind else E.prop(P.basket(j, .17, .2, ["d2a24a", "93594a"][j % 2]) if kind == "arms" else P.sack(j)); L.append((p, x, y, d, v, kind, o))
     s1 = [(Person(who(8, cloth=c2[3]), grip=(.3, .3)), -3.5, 3.5, math.pi / 2, .5), (Person(who(1, cloth=c2[0])), -2.05, 4.2, -1.35, .8), (Person(who(9, hi=False, cloth=c2[1])), 3.6, 6.3, -math.pi / 2, .4)]
-    S.sun(47, -68, 5.0, "ffd9ac", 1.0, 1.0, zenith="4a82c4", horizon="dde0dc", clouds=.6); cam = glide((.55, -2.6, 1.55), (.25, .3, 1.75), (-.25, 8, 1.75), (-.1, 11, 2.0), D, 28, 5.6)
+    S.sun(50, -80, 5.0, "ffdfb8", 1.7, 1.0, zenith="4a82c4", horizon="dde0dc", clouds=.6); cam = glide((.55, -2.6, 1.55), (.25, .3, 1.75), (-.25, 8, 1.75), (-.1, 11, 2.0), D, 28, 5.6)
     def go(t):
         for p, x, y, d, v, kind, o in L:
             p.x, p.y, p.yaw = x, y + d * v * t, math.pi if d > 0 else 0; p.z = z(p.x, p.y); c = v * t + x
@@ -132,7 +132,7 @@ def street(D):
             else: p.walk(c, v)
             if o:
                 T_ = p.T[2]; R = T_[:, :3]
-                if kind == "sho": o.location = R @ np.array([-.20 * p.w.k, .24, p.w.shz + .09 * p.w.k]) + T_[:, 3]; o.rotation_euler = (1.45, 0, p.yaw + .12)
+                if kind == "sho": o.location = R @ np.array([-.235 * p.w.k, .20, p.w.shz + .10 * p.w.k]) + T_[:, 3]; o.rotation_euler = (1.45, 0, p.yaw + .12)
                 else: o.location = (p.hand("R")[0] + p.hand("L")[0]) / 2 + R @ np.array([0, -.06, 0.0]) - np.array([0, 0, .11])
         for p, x, y, a, k in s1: p.x, p.y, p.yaw, p.z = x, y, a, z(x, y); X.stand(p, t, x, 0, k)
         cam(t)

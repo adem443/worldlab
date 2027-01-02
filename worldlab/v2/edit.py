@@ -21,12 +21,12 @@ def put(im, xy, s, size, w, wd, col, a, anchor="ls", track=0.0):
 
 def hud(im, L, u, st, sp, a, ac, home):
     """Year on the left, then two or three figures on one base line, and a hairline that shows where we are in the thousand years."""
-    k = im.size[1] / 1080; y0, y1 = sp["years"]; q = float(np.clip((u - sp.get("t0", 0)) / max(L - sp.get("t0", 0) - sp.get("t1", .5), .1), 0, 1)); yr = int(round(y0 + (y1 - y0) * q)); s = st[min(yr, len(st) - 1)]; x, y = 88 * k, 150 * k; d = ImageDraw.Draw(im)
+    k = im.size[1] / 1080 * 1.12; y0, y1 = sp["years"]; q = float(np.clip((u - sp.get("t0", 0)) / max(L - sp.get("t0", 0) - sp.get("t1", .5), .1), 0, 1)); yr = int(round(y0 + (y1 - y0) * q)); s = st[min(yr, len(st) - 1)]; x, y = 88 * k, 150 * k; d = ImageDraw.Draw(im)
     put(im, (x + 2 * k, y - 78 * k), "YEAR", 21 * k, 620, 108, DIM, a, track=3.2 * k); w = max(put(im, (x - 3 * k, y), str(yr), 92 * k, 560, 92, WHITE, a), 128 * k); cx = x + w + 34 * k; d.line((cx, y - 92 * k, cx, y + 2 * k), fill=(255, 255, 255, int(120 * a)), width=max(1, round(1.6 * k))); cx += 32 * k
-    rows = [("PEOPLE", f"{s['pop']:,}"), ("VILLAGES", str(s["settlements"])), ("FOREST LEFT", f"{s['forest'] * 100:.0f}%")]
+    rows = [("PEOPLE", f"{s['pop']:,}"), ("VILLAGES", str(s["settlements"])), ("FOREST", f"{s['forest'] * 100:.0f}%")][:sp.get("rows", 3)]
     if sp.get("home"): rows = [("THIS TOWN" if yr >= 600 else "THIS VILLAGE", f"{int(round(np.interp(yr, *home))):,}"), ("WHOLE ISLAND", f"{s['pop']:,}")]
-    for lab, v in rows: w1 = put(im, (cx, y - 46 * k), lab, 18 * k, 620, 108, DIM, a, track=2.4 * k); w2 = put(im, (cx - 1 * k, y), v, 42 * k, 600, 98, WHITE, a); cx += max(w1, w2, 96 * k) + 40 * k
-    W = 620 * k; yy = y + 34 * k; d.line((x, yy, x + W, yy), fill=(255, 255, 255, int(85 * a)), width=max(1, round(2 * k))); p = x + W * yr / 1000; d.line((x, yy, p, yy), fill=ac + (int(255 * a),), width=max(2, round(4 * k))); r = 6 * k; d.ellipse((p - r, yy - r, p + r, yy + r), fill=ac + (int(255 * a),))
+    for lab, v in rows: w1 = put(im, (cx, y - 46 * k), lab, 21 * k, 640, 104, DIM, a, track=2.4 * k); w2 = put(im, (cx - 1 * k, y), v, 46 * k, 620, 98, WHITE, a); cx += max(w1, w2, 96 * k) + 40 * k
+    W = 560 * k; yy = y + 34 * k; d.line((x, yy, x + W, yy), fill=(255, 255, 255, int(85 * a)), width=max(1, round(2 * k))); p = x + W * yr / 1000; d.line((x, yy, p, yy), fill=ac + (int(255 * a),), width=max(2, round(4 * k))); r = 6 * k; d.ellipse((p - r, yy - r, p + r, yy + r), fill=ac + (int(255 * a),))
     for v in (0, 250, 500, 750, 1000): d.line((x + W * v / 1000, yy, x + W * v / 1000, yy + 7 * k), fill=(255, 255, 255, int(110 * a)), width=max(1, round(1.6 * k)))
 
 
@@ -36,7 +36,7 @@ def captions(im, t, tl):
         if not (l["start"] - .08 <= t < l["end"] + .25): continue
         out, cur = [], []                                                                     # split at sentence ends and at about 44 letters
         for w in l["words"]:
-            if cur and (len(" ".join(x[0] for x in cur)) + len(w[0]) > 44 or cur[-1][0][-1] in ".?!" and len(" ".join(x[0] for x in cur)) > 16): out.append(cur); cur = []
+            if cur and (len(" ".join(x[0] for x in cur)) + len(w[0]) > 44 or cur[-1][0][-1] == "," and len(" ".join(x[0] for x in cur)) > 26 or cur[-1][0][-1] in ".?!" and len(" ".join(x[0] for x in cur)) > 16): out.append(cur); cur = []
             cur.append(w)
         out.append(cur)
         if len(out) > 1 and len(out[-1]) < 3 and len(" ".join(x[0] for x in out[-2] + out[-1])) < 56: z = out.pop(); out[-1] = out[-1] + z
