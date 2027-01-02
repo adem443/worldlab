@@ -30,8 +30,9 @@ def jar(kind="jar", col="96694f", seed=0, s=1.0):
     b = B(seed); b.ring([(r * s, z * s) for r, z in smoothp(PROFILE[kind])], "clay:" + col, 48, cap=False); b.ring([(.001, .004 * s), (PROFILE[kind][1][0] * s, .006 * s)], "clay:" + col, 24, cap=False)
     if kind == "amphora": [tube(b, [(sd * .05 * s, 0, .55 * s), (sd * .11 * s, 0, .54 * s), (sd * .135 * s, 0, .48 * s), (sd * .125 * s, 0, .385 * s)], .010 * s, "clay:" + col) for sd in (-1, 1)]
     return b.mesh("jar")
-def sickle():
-    b = B(0); tube(b, [(0, 0, -.06), (0, 0, .07)], [.015, .012], "wood:6b4a2e"); a = np.linspace(-.35, 2.5, 18); c = np.stack([.0 * a, -.115 + .125 * np.cos(a), .125 + .125 * np.sin(a)], 1); w = np.interp(np.linspace(0, 1, 18), [0, .5, 1], [.010, .016, .002]); V = [(sd * .002, p[1] * 1 + o * q * math.cos(t), p[2] + o * q * math.sin(t)) for p, q, t in zip(c, w, a) for sd, o in ((-1, -1), (1, -1), (0, 1))]; b.add(V, [(i * 3 + j, i * 3 + (j + 1) % 3, i * 3 + 3 + (j + 1) % 3, i * 3 + 3 + j) for i in range(17) for j in range(3)], "metal:b9b0a0"); return b.mesh("sickle")
+def sickle(metal=False):
+    """Flint blade on a wooden haft; metal only once the run has smelted some."""
+    b = B(0); tube(b, [(0, 0, -.06), (0, 0, .07)], [.015, .012], "wood:6b4a2e"); a = np.linspace(-.35, 2.5, 18); c = np.stack([.0 * a, -.115 + .125 * np.cos(a), .125 + .125 * np.sin(a)], 1); w = np.interp(np.linspace(0, 1, 18), [0, .5, 1], [.010, .016, .002]); V = [(sd * .002, p[1] * 1 + o * q * math.cos(t), p[2] + o * q * math.sin(t)) for p, q, t in zip(c, w, a) for sd, o in ((-1, -1), (1, -1), (0, 1))]; b.add(V, [(i * 3 + j, i * 3 + (j + 1) % 3, i * 3 + 3 + (j + 1) % 3, i * 3 + 3 + j) for i in range(17) for j in range(3)], "metal:b9b0a0" if metal else "plain:a79f8c"); return b.mesh("sickle")
 def mallet():
     b = B(0); tube(b, [(0, 0, -.10), (0, 0, .30)], [.016, .014], "wood:7a5838"); b.box((0, 0, .33), (.085, .17, .095), "wood:5e4128"); return b.mesh("mallet")
 def post(L=2.6, r=.055, seed=0, col="6e5a46"):

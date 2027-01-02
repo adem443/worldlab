@@ -4,7 +4,7 @@ from pathlib import Path
 import bpy, bmesh
 import numpy as np
 from PIL import Image
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 
 UP = Vector((0, 0, 1))
 smooth = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))

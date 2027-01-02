@@ -36,7 +36,7 @@ def forest(g, pts, scale=(.7, 1.15), seed=0, pines=False):
 
 def hills(seed=0, y0=260, y1=2600, top=230, width=4200, col=("4c5c34", "66703f")):
     """Real relief in the distance, wooded, fading into the air."""
-    n = 420; L = G.Land(np.zeros((n, n)), width, 1024); X, Y = L.xy(n); YY = Y + width / 2; pk = G.peaks(n, seed + 70, 5, 60000); L.H = G.ss(y0, y1, YY) * top * (.35 + 1.2 * pk) + 6 * G.fbm(n, seed, 20, 5) - 2; a, b = G.fbm(1024, seed + 1, 20, 6, .6), G.fbm(1024, seed + 2, 90, 4, .7); L.paint = np.clip(G.mixc(lin(col[0]), lin(col[1]), G.ss(-.3, .3, a)) * (1 + .7 * b)[..., None], .004, 1); o = L.build(relief=.2, cliff=("5a5040", "9a8e74")); o.location = (0, width / 2, 0); return o
+    n = 420; L = G.Land(np.zeros((n, n)), width, 1024); X, Y = L.xy(n); YY = Y + width / 2; pk = G.peaks(n, seed + 70, 5, 60000); L.H = G.ss(y0, y1, YY) * top * np.clip(.18 + 1.25 * pk + .55 * G.fbm(n, seed + 75, 5, 6), .05, None) + 6 * G.fbm(n, seed, 20, 5) - 2; a, b = G.fbm(1024, seed + 1, 20, 6, .6), G.fbm(1024, seed + 2, 90, 4, .7); L.paint = np.clip(G.mixc(lin(col[0]), lin(col[1]), G.ss(-.3, .3, a)) * (1 + .7 * b)[..., None], .004, 1); o = L.build(relief=.2, cliff=("5a5040", "9a8e74")); o.location = (0, width / 2, 0); return o
 
 
 def prop(me, x=0, y=0, z=0, rot=0, s=1.0, name="prop"): o = C.obj(me, name, (x, y, z)); o.rotation_euler = (0, 0, rot); o.scale = (s, s, s); return o

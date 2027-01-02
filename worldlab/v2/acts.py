@@ -18,7 +18,7 @@ def carry(p, dist, v=1.05, kind="arms"):
     """Walking with a load: held in both arms, or on the right shoulder with one hand up."""
     k = p.w.k; w = p.w
     if kind == "arms": z = w.hipz + .17 * k; return p.walk(dist, v, hands={"R": np.array([-.185 * k, -.27 * k, z]), "L": np.array([.185 * k, -.27 * k, z])}, lean=.02, elbows=((-.7, .6, -.5), (.7, .6, -.5)), palms=((.8, 0, .6), (-.8, 0, .6)))
-    return p.walk(dist, v, hands={"R": np.array([-.20 * k, -.20 * k, w.shz + .15 * k])}, lean=.06, head=(0, .10, .07), elbows=((-.7, -.6, -.5), None))
+    return p.walk(dist, v, hands={"R": np.array([-.25 * k, -.22 * k, w.shz + .01 * k])}, lean=.06, head=(0, .10, .07), elbows=((-.7, -.6, -.5), None))
 
 
 def reap(p, t, seed=0, period=2.1):
@@ -36,8 +36,18 @@ def throw(p, t, seat, pot, r, h, lean=.34):
 
 def strike(p, t, target, seed=0, period=1.35, side="R", up=.62):
     """Hammering: slow lift over the shoulder, fast fall, a short rebound. Returns (pose, phase of the blow)."""
-    k = p.w.k; u = ((t + seed) % period) / period; a = E(u / .52) if u < .52 else 1 - min(1, (u - .52) / .13) ** 2.2 if u < .65 else .05 * math.sin(min(1, (u - .65) / .2) * math.pi); p.swing = float(np.clip(a, 0, 1)); tg = np.asarray(target, float); hi = np.array([-.27 * k, -.06 * k, p.w.shz + .27 * k]); H = mix(tg, hi, a) + np.array([0, -.16 * k * math.sin(a * math.pi), 0]); an = .045 * p.w.H
+    k = p.w.k; u = ((t + seed) % period) / period; a = E(u / .52) if u < .52 else 1 - min(1, (u - .52) / .13) ** 2.2 if u < .65 else .05 * math.sin(min(1, (u - .65) / .2) * math.pi); p.swing = float(np.clip(a, 0, 1)); tg = np.asarray(target, float); hi = np.array([-.46 * k, -.14 * k, p.w.shz + .20 * k]); H = mix(tg, hi, a) + np.array([-.07 * k * math.sin(a * math.pi), -.16 * k * math.sin(a * math.pi), 0]); an = .045 * p.w.H
     return p.pose(hip=(.0, .03 * k, -.035 * k), pel=(.10 - .06 * a, -.10 * a, 0), bend=(.26 - .24 * a, -.28 * a + .10, 0), head=(.16 + .06 * a, .12 * a, 0), hands={"R": H, "L": np.array([.16 * k, -.34 * k, tg[2] + .02])}, feet={"R": ((-.15 * k, .15 * k, an), 0, -.25), "L": ((.13 * k, -.16 * k, an), 0, .1)}, elbows=((-.45, .2, -.9), (.7, .6, -.6))), (1 if .62 < u < .70 else 0)
+
+
+def swing_tool(o, p, back=1.75, out=.45, grip=0.0):
+    """A hammer in the right fist: level and pointing forward when it lands, tipped back and away from the head when it is raised."""
+    from mathutils import Matrix
+    a = p.swing; f = back * a; d = np.array([-out * math.sin(min(f, 1.57)), -math.cos(f), math.sin(f)]); d /= np.linalg.norm(d); y = np.array([0, math.sin(f), math.cos(f)]); y = y - d * (y @ d); y /= np.linalg.norm(y); R = rotz(p.yaw) @ np.stack([np.cross(y, d), y, d], 1); h = p.hand("R")[0] - R[:, 2] * grip; M = Matrix.Identity(4)
+    for i in range(3):
+        for j in range(3): M[i][j] = float(R[i, j])
+        M[i][3] = float(h[i])
+    o.matrix_world = M; return h + R[:, 2] * .33
 
 
 def lift(p, t, z0, z1, T=3.0, x=.16):

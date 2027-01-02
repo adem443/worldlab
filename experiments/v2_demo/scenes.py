@@ -32,9 +32,9 @@ def landing(D):
     E.begin(); E.air("e3cdb4", 20, 700, .9, .95); shape = lambda x, y: .9 * G.ss(-1, 16, y) + .055 * np.minimum(y + 1.5, 6) + .5 * G.ss(12, 40, y); g = E.Ground(90, 900, 2048, .07, 3, shape, lambda x, y, a, b, c: G.mixc(G.mixc(E.earth("sand")(x, y, a, b, c), T.lin("7c684a") * (1 + .3 * c)[..., None], G.ss(.10, -.12, y * .055 + .08 + .05 * a)), E.earth("meadow")(x, y, a, b, c), G.ss(11, 15, y + 2 * a)), center=(0, 12)); sea = E.water(-45, 45, -33, 3.5, g, 0.0); E.hills(2, 300, 2400, 320)
     r = np.random.default_rng(1); E.forest(g, E.sprinkle(900, (-45, 15, 45, 56), lambda x, y: (y > 16.5 + 1.5 * np.sin(x * .3)) * .42, 2), seed=2); g.grow("grass", [P.grass(i, 90, .18, .22) for i in range(5)], E.sprinkle(26000, (-26, 11, 26, 24), lambda x, y: G.ss(11.5, 15, y) * .8, 3), (.7, 1.5), 3); g.grow("peb", [P.pebbles(i) for i in range(5)], E.sprinkle(900, (-14, -2, 14, 14), lambda x, y: .35 + 0 * x, 4), (.3, .8), 4); g.grow("rocks", [A.rock(i) for i in range(4)], (lambda q: q[(np.abs(q[:, 0]) > 7) | (q[:, 1] < 1.5)])(r.uniform((-30, -2), (30, 8), (26, 2))), (.15, .9), 5, .1)
     for i, (x, y, a) in enumerate(((-5.2, .2, 1.35), (2.6, -.4, 1.75), (8.8, .4, 1.5))): o = E.prop(A.boat(i), x, y, float(g.z(x, y)[0]) + .32, a, 20, "boat"); o.rotation_euler = (.10 * (-1) ** i, .06, a)
-    L = []; spec = [(0, -1.9, 2.0, "arms", "basket"), (1, -.5, .6, "arms", "jar"), (5, .45, 1.2, None, None), (2, 1.3, 2.9, "sho", "sack"), (4, 2.9, 1.4, None, None), (3, 3.7, 3.1, "arms", "basket"), (7, -3.1, 1.1, None, None), (6, -4.0, 2.6, None, None), (8, 5.3, .2, "sho", "sack"), (9, -6.0, .9, "arms", "basket"), (10, 1.0, -1.6, None, None), (11, -2.4, -1.9, "sho", "sack")]
+    L = []; spec = [(0, -1.9, 2.0, "arms", "basket"), (1, -.5, .6, "arms", "sack"), (5, .45, 1.2, None, None), (2, 1.3, 2.9, "sho", "sack"), (4, 2.9, 1.4, None, None), (3, 3.7, 3.1, "arms", "basket"), (7, -3.1, 1.1, None, None), (6, -4.0, 2.6, None, None), (8, 5.3, .2, "sho", "sack"), (9, -6.0, .9, "arms", "basket"), (10, 1.0, -1.6, None, None), (11, -2.4, -1.9, "sho", "sack")]
     for i, x, y, kind, load in spec: p = Person(who(i, hi=y > .3)); p.yaw = math.pi + .05 * math.sin(i * 3); o = None if load is None else E.prop({"basket": lambda: P.basket(i), "jar": lambda: P.jar("jar", "9a6a48", i), "sack": lambda: P.sack(i)}[load](), name=load); L.append((p, x, y, kind, load, o, i * .37, .92 + .05 * (i % 4)))
-    S.sun(17, 12, 5.2, "ffca94", 1.0, 1.4, zenith="5b86b8", horizon="f0c9a2", clouds=.6); cam = glide((-.5, 9.3, 1.35), (.5, 11.4, 1.5), (-.1, 1.0, 1.25), (.3, 2.8, 1.35), D, 32, 5.6)
+    S.sun(17, 12, 5.2, "ffca94", 1.0, 2.3, zenith="5b86b8", horizon="f0c9a2", clouds=.6); cam = glide((-.5, 9.3, 1.35), (.5, 11.4, 1.5), (-.1, 1.0, 1.25), (.3, 2.8, 1.35), D, 32, 5.6)
     def go(t):
         sea(t)
         for p, x, y, kind, load, o, ph, v in L:
@@ -43,8 +43,8 @@ def landing(D):
             else: p.walk(c, v)
             if o:
                 T_ = p.T[2]; R = T_[:, :3]
-                if load == "sack": q = R @ np.array([-.235 * p.w.k, .20, p.w.shz + .10 * p.w.k]) + T_[:, 3]; o.location = q; o.rotation_euler = (1.45, 0, p.yaw + .12)
-                else: h = (p.hand("R")[0] + p.hand("L")[0]) / 2; fw = R @ np.array([0, -1.0, 0]); o.location = h + fw * .07 - np.array([0, 0, .14 if load == "basket" else .16]); o.rotation_euler = (0, 0, p.yaw)
+                if load == "sack" and kind == "sho": q = R @ np.array([-.235 * p.w.k, .20, p.w.shz + .10 * p.w.k]) + T_[:, 3]; o.location = q; o.rotation_euler = (1.45, 0, p.yaw + .12)
+                else: h = (p.hand("R")[0] + p.hand("L")[0]) / 2; fw = R @ np.array([0, -1.0, 0]); o.location = h + fw * .07 - np.array([0, 0, .14 if load == "basket" else .02]); o.rotation_euler = (0, 0, p.yaw) if load == "basket" else (1.5, 1.57, p.yaw)
         cam(t)
     return go
 
@@ -63,11 +63,11 @@ def raising(D):
     for k in range(7): u = .05 + k * .13; o = E.prop(P.post(5.7, .018, 50 + k), x0 - .15, y1 + .28 - u * 1.86, z(0, 5) + 1.50 + u * 1.36); o.rotation_euler = (0, math.pi / 2, 0)
     b = T.B(4); P_ = A.thatch; rr = b.r; n = 5200
     u = rr.random(n) * .62; x = rr.uniform(x0 - .2, x1 - .9, n); L_ = rr.uniform(.35, .55, n); sl = math.hypot(1.86, 1.36); dy, dz = 1.86 / sl, -1.36 / sl; yy = y1 + .30 - u * 1.86; zz = 1.54 + u * 1.36 + rr.uniform(.0, .07, n); w = rr.uniform(.006, .012, n); j = rr.normal(0, .03, n); Q = np.stack([np.stack([x - w, yy - dy * L_ * .5, zz - dz * L_ * .5], 1), np.stack([x + w, yy - dy * L_ * .5, zz - dz * L_ * .5], 1), np.stack([x + w + j, yy + dy * L_ * .5, zz + dz * L_ * .5 + .02], 1), np.stack([x - w + j, yy + dy * L_ * .5, zz + dz * L_ * .5 + .02], 1)], 1).reshape(-1, 3); b.add(Q, [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(n)], "straw:b39a5f"); E.prop(b.mesh("roof"), 0, 0, z(0, 5))
-    st = [(-.2 + .9 * i, 1.55 + .0 * i) for i in range(1)]; E.prop(P.stump(.50, .20, 2), .95, 1.42, z(.95, 1.42)); [E.prop(P.post(2.3, .06, 60 + i), 3.6 + .16 * (i % 3), .6 + .14 * i, z(3.6, 1) + .07 + .11 * (i // 3)).__setattr__("rotation_euler", (math.pi / 2 * .99, 0, 1.2 + .1 * i)) for i in range(6)]
-    peg = E.prop(P.post(.55, .03, 70), .95, 1.42, z(.95, 1.42) + .50); M = P.mallet(); ham = C.obj(M, "mallet"); A1 = Person(who(2), grip=(1, .5)); A1.x, A1.y = .95 + .12, 2.02; A1.yaw = -.08; A2, A3 = Person(who(8), grip=(1, 1)), Person(who(10), grip=(1, 1)); beam = C.obj(P.post(3.4, .05, 80), "beam"); W1, W2, W3 = Person(who(1), grip=(0, 0)), Person(who(3, hi=False)), Person(who(5, hi=False)); bk = E.prop(P.basket(3))
+    st = [(-.2 + .9 * i, 1.55 + .0 * i) for i in range(1)]; [E.prop(P.post(1.15, .036, 70 + i), .95 + .62 * i, 1.42 + .02 * i, z(.95 + .62 * i, 1.42) - .28) for i in (1, 2, 3)]; [E.prop(P.post(2.3, .06, 60 + i), 3.6 + .16 * (i % 3), .6 + .14 * i, z(3.6, 1) + .07 + .11 * (i // 3)).__setattr__("rotation_euler", (math.pi / 2 * .99, 0, 1.2 + .1 * i)) for i in range(6)]
+    peg = E.prop(P.post(1.30, .036, 70), .95, 1.42, z(.95, 1.42) - .28); M = P.mallet(); ham = C.obj(M, "mallet"); A1 = Person(who(2), grip=(1, .5)); A1.x, A1.y = .95 + .12, 2.02; A1.yaw = -.08; A2, A3 = Person(who(8), grip=(1, 1)), Person(who(10), grip=(1, 1)); beam = C.obj(P.post(3.4, .05, 80), "beam"); W1, W2, W3 = Person(who(1), grip=(0, 0)), Person(who(3, hi=False)), Person(who(5, hi=False)); bk = E.prop(P.basket(3))
     S.sun(36, 232, 4.8, "ffe0b6", .9, 1.0, zenith="4c86c8", horizon="dfe3df", clouds=.5); cam = glide((3.3, -3.4, 1.15), (1.7, -3.0, 1.45), (.2, 2.6, 1.15), (.1, 2.8, 1.25), D, 32, 6.3)
     def go(t):
-        A1.z = z(A1.x, A1.y); X.strike(A1, t, (-.10, -.27, 1.12), .4); q = 1.25 - 1.15 * A1.swing; E.held(ham, A1, "R", np.array([[1, 0, 0], [0, math.cos(q), -math.sin(q)], [0, math.sin(q), math.cos(q)]]))
+        A1.z = z(A1.x, A1.y); X.strike(A1, t, (-.10, -.27, 1.12), .4); X.swing_tool(ham, A1)
         for p, x in ((A2, -2.1), (A3, -.6)): p.x, p.y, p.yaw = x, y0 - .50, math.pi; p.z = z(x, p.y); X.lift(p, t, .75, 1.80, D * .7)
         h = [(p.hand("R")[0] + p.hand("L")[0]) / 2 for p in (A2, A3)]; d = V(h[1] - h[0]).normalized(); beam.location = V(h[0]) - d * .9; beam.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
         W1.x, W1.y, W1.yaw = -6.2 + .95 * t, 1.0 + .05 * t, math.pi / 2; W1.z = z(W1.x, W1.y); X.carry(W1, .95 * t, .95); q = (W1.hand("R")[0] + W1.hand("L")[0]) / 2; bk.location = q + np.array([.06, 0, -.14])
@@ -80,12 +80,12 @@ def harvest(D):
     E.begin(); E.air("dfd6bd", 15, 600, .9); edge = lambda x: 1.2 + .35 * np.sin(x * .8); g = E.Ground(90, 800, 2048, .10, 21, None, lambda x, y, a, b, c: E.earth("dirt")(x, y, a, b, c) * np.array([1.15, 1.05, .9]), center=(0, 20)); E.hills(5, 220, 2000, 300); E.forest(g, E.sprinkle(700, (-45, 34, 45, 62), lambda x, y: .6 + 0 * x, 7), seed=8)
     for i, x, y, a in ((1, -11, 29, .2), (3, -4, 32, -.2), (5, 5, 30, .15), (0, 13, 31, -.3)): E.hut(i, x, y, a, g)
     g.grow("wheat", [P.wheat(i, 46, .24, .96, c) for i, c in enumerate(("cfa04a", "c49342", "d6aa58", "c99a48"))], E.sprinkle(16500, (-20, .6, 20, 27), lambda x, y: (y > edge(x)) * (1 - .55 * G.ss(10, 22, y)), 9), (.90, 1.10), 9); g.grow("stub", [P.stubble(i) for i in range(4)], E.sprinkle(2600, (-9, -4, 9, 2), lambda x, y: (y < edge(x) + .1) * 1.0, 10), (.8, 1.2), 10); z = lambda x, y: float(g.z(x, y)[0])
-    for x, y in ((.2, -2.2), (.75, -2.5), (5.4, -1.3), (6.1, -1.5)): E.prop(P.shock(int(x * 9) % 7), x, y, z(x, y), x)
-    R = [(Person(who(i), grip=(1, .7)), x, edge(x) - .62, a) for i, x, a in ((1, -.95, math.pi + .35), (2, 1.25, math.pi - .25), (9, 3.9, math.pi + .1))]; R2 = [(Person(who(i, hi=False), grip=(1, .7)), x, y, a) for i, x, y, a in ((8, 6.3, edge(6.3) - .6, math.pi), (3, 8.6, edge(8.6) - .6, math.pi + .2))]; K = [C.obj(P.sickle(), "sickle") for _ in R + R2]; W = Person(who(6)); bk = E.prop(P.shock(3))
-    S.sun(26, -158, 5.6, "ffcf92", .85, 1.0, zenith="4c86c8", horizon="f1ddba", clouds=.5); cam = glide((-4.1, -1.9, 1.30), (-3.3, -2.3, 1.42), (.4, 1.0, .92), (.9, 1.2, .95), D, 33, 4.0)
+    for x, y in ((-.2, -2.2), (-.75, -2.5), (-5.4, -1.3), (-6.1, -1.5)): E.prop(P.shock(int(x * 9) % 7), x, y, z(x, y), x)
+    R = [(Person(who(i), grip=(1, .7)), x, edge(x) - .78, a) for i, x, a in ((1, .95, math.pi - .35), (2, -1.25, math.pi + .25), (9, -3.9, math.pi - .1))]; R2 = [(Person(who(i, hi=False), grip=(1, .7)), x, y, a) for i, x, y, a in ((8, -6.3, edge(-6.3) - .6, math.pi), (3, -8.6, edge(-8.6) - .6, math.pi - .2))]; K = [C.obj(P.sickle(), "sickle") for _ in R + R2]; BN = [C.obj(P.shock(20 + i), "bunch") for i in range(5)]; W = Person(who(6)); bk = E.prop(P.shock(3))
+    S.sun(26, -22, 5.6, "ffcf92", .85, 1.0, zenith="4c86c8", horizon="f1ddba", clouds=.5); cam = glide((4.1, -1.9, 1.30), (3.3, -2.3, 1.42), (-.4, 1.0, .92), (-.9, 1.2, .95), D, 33, 4.0)
     def go(t):
-        for (p, x, y, a), o, i in zip(R + R2, K, range(9)): p.x, p.y, p.yaw = x, y, a; p.z = z(x, y); X.reap(p, t, i * .83, 2.1 + .17 * (i % 3)); E.held(o, p, "R")
-        W.x, W.y, W.yaw = 7.6 - .85 * t, -1.9, -math.pi / 2; W.z = z(W.x, W.y); X.carry(W, .85 * t, .85); q = (W.hand("R")[0] + W.hand("L")[0]) / 2; bk.location = q + np.array([-.04, -.45, -.04]); bk.rotation_euler = (-1.4, 0, 0); cam(t)
+        for (p, x, y, a), o, i in zip(R + R2, K, range(9)): p.x, p.y, p.yaw = x, y, a; p.z = z(x, y); X.reap(p, t, i * .83, 2.1 + .17 * (i % 3)); E.held(o, p, "R"); u_ = ((t + i * .83 * .7) % (2.1 + .17 * (i % 3))) / (2.1 + .17 * (i % 3)); E.held(BN[i], p, "L", along=-.30); k_ = .58 * G.ss(.40, .52, u_) * (1 - G.ss(.90, .98, u_)) + 1e-4; BN[i].matrix_world = BN[i].matrix_world @ C.Matrix.Diagonal((k_ * .8, k_ * .8, k_, 1))
+        W.x, W.y, W.yaw = -7.6 + .85 * t, -1.9, math.pi / 2; W.z = z(W.x, W.y); X.carry(W, .85 * t, .85); q = (W.hand("R")[0] + W.hand("L")[0]) / 2; bk.location = q + np.array([.04, .45, -.04]); bk.rotation_euler = (1.4, 0, 0); cam(t)
     return go
 
 
@@ -101,11 +101,11 @@ def potter(D):
     for x in (-1.0, 0, 1.0): b.box((x, 0, .55), (.05, .26, 1.15), "wood:5f4f3e")
     E.prop(b.mesh("shelf"), .1, 2.75, z0); r = np.random.default_rng(2)
     for z in (.57, 1.04):
-        for x in np.linspace(-.82, .92, 7): k = str(r.choice(["jar", "bowl", "squat", "jar"])); E.prop(P.jar(k, str(r.choice(["96694f", "86604c", "a5826a"])), 2, r.uniform(.72, .95)), .1 + x, 2.75 + r.normal(0, .02), z0 + z)
-    E.prop(P.jar("amphora", "96694f", 1, 1.1), -1.25, .9, z0); E.prop(P.jar("squat", "86604c", 1, 1.1), -.85, 1.2, z0); E.prop(P.jar("bowl", "7d5b47"), .55, .25, z0 + .30); E.prop(P.stump(.30, .15, 3), .55, .25, z0)
+        for x in ([.55] if z < 1 else [-.35]): k = str(r.choice(["jar", "bowl", "squat", "jar"])); E.prop(P.jar(k, str(r.choice(["96694f", "86604c", "a5826a"])), 2, r.uniform(.72, .95)), .1 + x, 2.75 + r.normal(0, .02), z0 + z)
+    [E.prop(P.basket(i), .1 + x_, 2.75, z0 + .57) for i, x_ in enumerate((-.6, -.1))]; E.prop(P.sack(2), .6, 2.75, z0 + 1.06); E.prop(P.jar("bowl", "7d5b47"), .55, .25, z0 + .30); E.prop(P.stump(.30, .15, 3), .55, .25, z0)
     S.sun(33, -38, 4.6, "ffdcae", 1.0, 1.4, zenith="5a90cc", horizon="e6e0d0"); C.point((-.9, -1.1, z0 + 1.9), (1, .88, .72), 14, .5); cam = glide((-.98, -1.28, z0 + 1.14), (-.62, -1.20, z0 + 1.20), (.03, .22, z0 + .93), (.02, .22, z0 + .98), D, 46, 2.8, .002)
     def go(t):
-        u = ease(min(1, t / D)); sz = .80 + .20 * u; fr = 1 + .0 * u; q = co.copy(); zz = q[:, 2] / .376; wob = 1 + .004 * np.sin(3 * np.arctan2(q[:, 1], q[:, 0])); rr = (1.12 - .12 * u) * (1 - .16 * (1 - u) * np.sin(np.clip(zz, 0, 1) * math.pi) * -1); q[:, 0] *= rr * wob; q[:, 1] *= rr * wob; q[:, 2] *= sz * .92; me.vertices.foreach_set("co", q.ravel()); me.update(); h = .376 * sz * .92; a = -t * 7.5; cl.rotation_euler = (0, 0, a); wh.rotation_euler = (0, 0, a); v = .5 - .5 * math.cos(t * .75); hz = .35 + .51 * v; R0 = float(np.interp(hz * .376, [0, .01, .09, .17, .25, .32, .345, .376], [.05, .085, .13, .145, .13, .075, .06, .078])) * (1.12 - .12 * u); X.throw(W, t, .40, (0, .62 * -1 + .0, .525), R0, h); cam(t)
+        u = ease(min(1, t / D)); sz = .80 + .20 * u; fr = 1 + .0 * u; q = co.copy(); zz = q[:, 2] / .376; wob = 1 + .004 * np.sin(3 * np.arctan2(q[:, 1], q[:, 0])); rr = (1.12 - .12 * u) * (1 - .16 * (1 - u) * np.sin(np.clip(zz, 0, 1) * math.pi) * -1); q[:, 0] *= rr * wob; q[:, 1] *= rr * wob; q[:, 2] *= sz * .92; me.vertices.foreach_set("co", q.ravel()); me.update(); h = .376 * sz * .92; a = -t * 1.1; cl.rotation_euler = (0, 0, a); wh.rotation_euler = (0, 0, a); v = .5 - .5 * math.cos(t * .75); hz = .35 + .51 * v; R0 = float(np.interp(hz * .376, [0, .01, .09, .17, .25, .32, .345, .376], [.05, .085, .13, .145, .13, .075, .06, .078])) * (1.12 - .12 * u); X.throw(W, t, .40, (0, .62 * -1 + .0, .525), R0, h); cam(t)
     return go
 
 

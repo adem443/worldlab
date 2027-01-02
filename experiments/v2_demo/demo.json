@@ -71,7 +71,7 @@
    "pre": 0.3,
    "post": 0.9,
    "say": [
-    "Then the wood near home runs short, and families move on. Seven villages. Seventeen. Thirty-three."
+    "Then the wood near home runs short, and families move on. Seven villages. Then seventeen."
    ],
    "mood": "tense",
    "amb": "wind"
@@ -81,7 +81,7 @@
    "pre": 0.3,
    "post": 0.9,
    "say": [
-    "The first village almost empties. By year three hundred, fifty-seven people are left. But it holds on, and learns to build in stone."
+    "The first village almost empties. In year three hundred, only fifty-seven people are left. But it holds on, and learns to build in stone."
    ],
    "mood": "hope",
    "amb": "village"
@@ -111,7 +111,7 @@
    "pre": 0.4,
    "post": 0.8,
    "say": [
-    "Twenty-three thousand people now call this island home. Nobody told them how to build it."
+    "Thirty-three villages. Twenty-three thousand people. And nobody told them how to build it."
    ],
    "mood": "wonder",
    "amb": "sea"
@@ -123,10 +123,10 @@
   "pop[10] == 138",
   "tech['ceramics'] == 37 and tech_need['ceramics'] == 'play' and min(tech.values()) == 37",
   "villages[200] == 7",
-  "villages[300] == 17",
   "last_founding == 517 and founded_total == 33",
   "tech['masonry'] < 300",
-  "final_pop == 23453 and villages[1000] == 33"
+  "final_pop == 23453 and villages[1000] == 33",
+  "villages[290] == 17"
  ],
  "edit": {
   "accent": [
@@ -153,9 +153,27 @@
     "rows": 1
    },
    "v04": {
-    "years": [
-     1,
-     40
+    "at": [
+     [
+      "start",
+      1
+     ],
+     [
+      "ten",
+      9
+     ],
+     [
+      "hundred",
+      10
+     ],
+     [
+      "people",
+      10
+     ],
+     [
+      "end",
+      34
+     ]
     ]
    },
    "v05": {
@@ -173,19 +191,57 @@
     "rows": 1
    },
    "v07": {
-    "years": [
-     100,
-     517
+    "at": [
+     [
+      "start",
+      40
+     ],
+     [
+      "runs",
+      110
+     ],
+     [
+      "seven",
+      199
+     ],
+     [
+      "villages",
+      200
+     ],
+     [
+      "seventeen",
+      290
+     ],
+     [
+      "end",
+      291
+     ]
     ]
    },
    "v08": {
-    "years": [
-     240,
-     1000
-    ],
     "home": 1,
-    "t0": 1.0,
-    "t1": 0.6
+    "at": [
+     [
+      "start",
+      291
+     ],
+     [
+      "year",
+      300
+     ],
+     [
+      "left",
+      301
+     ],
+     [
+      "stone",
+      820
+     ],
+     [
+      "end",
+      1000
+     ]
+    ]
    },
    "v09": {
     "years": [
