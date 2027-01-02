@@ -43,8 +43,8 @@ def landing(D):
             else: p.walk(c, v)
             if o:
                 T_ = p.T[2]; R = T_[:, :3]
-                if load == "sack" and kind == "sho": q = R @ np.array([-.235 * p.w.k, .20, p.w.shz + .10 * p.w.k]) + T_[:, 3]; o.location = q; o.rotation_euler = (1.45, 0, p.yaw + .12)
-                else: h = (p.hand("R")[0] + p.hand("L")[0]) / 2; fw = R @ np.array([0, -1.0, 0]); o.location = h + fw * .07 - np.array([0, 0, .14 if load == "basket" else .02]); o.rotation_euler = (0, 0, p.yaw) if load == "basket" else (1.5, 1.57, p.yaw)
+                if load == "sack" and kind == "sho": q = R @ np.array([-.225 * p.w.k, -.17, p.w.shz + .15 * p.w.k]) + T_[:, 3]; o.location = q; o.rotation_euler = (-1.40, 0, p.yaw + .12)
+                else: h = (p.hand("R")[0] + p.hand("L")[0]) / 2; fw = R @ np.array([0, -1.0, 0]); o.location = h + fw * .07 - np.array([0, 0, .14 if load == "basket" else .17]); o.rotation_euler = (0, 0, p.yaw)
         cam(t)
     return go
 
@@ -132,7 +132,7 @@ def street(D):
             else: p.walk(c, v)
             if o:
                 T_ = p.T[2]; R = T_[:, :3]
-                if kind == "sho": o.location = R @ np.array([-.235 * p.w.k, .20, p.w.shz + .10 * p.w.k]) + T_[:, 3]; o.rotation_euler = (1.45, 0, p.yaw + .12)
+                if kind == "sho": o.location = R @ np.array([-.225 * p.w.k, -.17, p.w.shz + .15 * p.w.k]) + T_[:, 3]; o.rotation_euler = (-1.40, 0, p.yaw + .12)
                 else: o.location = (p.hand("R")[0] + p.hand("L")[0]) / 2 + R @ np.array([0, -.06, 0.0]) - np.array([0, 0, .11])
         for p, x, y, a, k in s1: p.x, p.y, p.yaw, p.z = x, y, a, z(x, y); X.stand(p, t, x, 0, k)
         cam(t)
