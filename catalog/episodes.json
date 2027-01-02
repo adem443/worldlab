@@ -133,7 +133,7 @@
     "trade"
    ],
    "engine": "civ",
-   "status": "editing",
+   "status": "qc",
    "youtube_id": null,
    "history": [
     [
@@ -200,13 +200,18 @@
      "2027-01-02T07:11:02Z",
      "full",
      "editing"
+    ],
+    [
+     "2027-01-02T08:25:43Z",
+     "full",
+     "qc"
     ]
    ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "editing",
+     "status": "qc",
      "youtube_id": null
     }
    ]
