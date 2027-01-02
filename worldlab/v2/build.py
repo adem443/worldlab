@@ -32,9 +32,9 @@ def timber(seed):
     b.box((r.uniform(-.1, .1), -d / 2 - .003, .05), (.05, .012, .09), "plain:1a120b"); windows(b, L, d, 0, max(1, int(h / .1)), .105, r, .4); thatch(b, L, d, h, rise, r, col="straw:98845a"); return b.mesh("timber")
 
 
-def stone(seed):
+def stone(seed, pal=STONE):
     """Limestone house under clay tiles, one to three floors, often with a lower wing and an outside stair."""
-    b = B(seed); r = b.r; w, d = r.uniform(.34, .48), r.uniform(.25, .32); fl = int(r.choice([1, 2, 2, 2, 3])); h = fl * .125 + .02; W = "stone:" + str(r.choice(STONE["wall"])); R = "roof:" + str(r.choice(STONE["roof"])); rise = d * .20
+    b = B(seed); r = b.r; w, d = r.uniform(.34, .48), r.uniform(.25, .32); fl = int(r.choice([1, 2, 2, 2, 3])); h = fl * .125 + .02; W = "stone:" + str(r.choice(pal["wall"])); R = "roof:" + str(r.choice(pal["roof"])); rise = d * .20
     b.box((0, 0, h / 2 - .2), (w, d, h + .4), W); b.add([(-w / 2, -d / 2, h), (-w / 2, d / 2, h), (-w / 2, 0, h + rise), (w / 2, -d / 2, h), (w / 2, d / 2, h), (w / 2, 0, h + rise)], [(2, 1, 0), (3, 4, 5)], W); windows(b, w, d, .02, fl, .125, r, .55); gable(b, -w / 2, w / 2, d, h, rise, R, 11, .030); b.box((r.uniform(-.1, .1), -d / 2 - .002, .052), (.055, .012, .10), "wood:3a2818")
     if r.random() < .7: w2, d2, h2 = w * r.uniform(.5, .7), d * .8, .125 * r.integers(1, fl + 1); sx = r.choice([-1, 1]) * (w - w2) / 2; b.box((sx, d / 2 + d2 / 2, h2 / 2 - .2), (w2, d2, h2 + .42), W); q = B(seed + 1); gable(q, -d2 / 2 - .05, d2 / 2, w2, 0, w2 * .2, R, 8, .026); b.add([(sx - p[1], d / 2 + d2 / 2 + p[0], h2 + .01 + p[2]) for p in q.v], q.f, R); b.add([(sx - w2 / 2, d / 2 + d2, h2), (sx + w2 / 2, d / 2 + d2, h2), (sx, d / 2 + d2, h2 + w2 * .2)], [(2, 1, 0)], W)
     if fl > 1 and r.random() < .5: [b.box((w / 2 + .03, -d / 2 + .05 + .022 * i, .0105 * i), (.06, .024, .021 * (i + 1)), W) for i in range(9)]
@@ -43,9 +43,9 @@ def stone(seed):
     return b.mesh("stone")
 
 
-def hall():
+def hall(R="roof:9a5a3a"):
     """Council hall: a broad stone house with a porch of plain posts, on a stepped base."""
-    b = B(5); W = "stone:d6caad"; [b.box((0, 0, -.12 + .03 * i), (1.30 - .07 * i, .84 - .07 * i, .30), "stone:b8ab8e") for i in range(4)]; z = .12; b.box((0, .06, z + .17), (.94, .50, .34), W); [b.box((x, -.26, z + .15), (.045, .045, .30), W) for x in np.linspace(-.44, .44, 7)]; b.box((0, -.26, z + .315), (.98, .07, .05), W); b.add([(-.49, -.30, z + .34), (-.49, .32, z + .34), (-.49, .01, z + .47), (.49, -.30, z + .34), (.49, .32, z + .34), (.49, .01, z + .47)], [(2, 1, 0), (3, 4, 5)], W); b.v = b.v; q = B(6); gable(q, -.49, .49, .62, 0, .13, "roof:9a5a3a", 14, .03); b.add([(p[0], p[1] + .01, z + .34 + p[2]) for p in q.v], q.f, "roof:9a5a3a"); windows(b, .94, .5, z + .05, 1, .2, b.r, .0); [b.box((x, -.192, z + .10), (.07, .01, .18), "wood:33231a") for x in (-.25, 0, .25)]; return b.mesh("hall")
+    b = B(5); W = "stone:d6caad"; [b.box((0, 0, -.12 + .03 * i), (1.30 - .07 * i, .84 - .07 * i, .30), "stone:b8ab8e") for i in range(4)]; z = .12; b.box((0, .06, z + .17), (.94, .50, .34), W); [b.box((x, -.26, z + .15), (.045, .045, .30), W) for x in np.linspace(-.44, .44, 7)]; b.box((0, -.26, z + .315), (.98, .07, .05), W); b.add([(-.49, -.30, z + .34), (-.49, .32, z + .34), (-.49, .01, z + .47), (.49, -.30, z + .34), (.49, .32, z + .34), (.49, .01, z + .47)], [(2, 1, 0), (3, 4, 5)], W); b.v = b.v; q = B(6); gable(q, -.49, .49, .62, 0, .13, R, 14, .03); b.add([(p[0], p[1] + .01, z + .34 + p[2]) for p in q.v], q.f, R); windows(b, .94, .5, z + .05, 1, .2, b.r, .0); [b.box((x, -.192, z + .10), (.07, .01, .18), "wood:33231a") for x in (-.25, 0, .25)]; return b.mesh("hall")
 
 
 def boat(seed, sail=False):

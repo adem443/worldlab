@@ -106,6 +106,14 @@ def place(land, towns, ok, gap=.18, dep=.30, fill=.97, dens=None):
     return H[out], ST
 
 
+def thin(H, gap):
+    """Fewer, larger houses: keeps one wherever two stand closer than gap."""
+    out = []; P = np.zeros((0, 2))
+    for i, h in enumerate(H):
+        if len(P) == 0 or np.hypot(P[:, 0] - h[0], P[:, 1] - h[1]).min() > gap: out.append(i); P = np.r_[P, h[None, :2]]
+    return H[out]
+
+
 def streets(land, ST, H, col="b9a684", w=.11, yard="8a7a5c"):
     """Paint streets and trodden yards under the houses."""
     n = land.px; k = n / land.size; M = np.zeros((n, n), np.float32); Y = np.zeros((n, n), np.float32); f = lambda q: ((q + land.size / 2) * k).astype(int).clip(0, n - 1); np.add.at(Y, (f(H[:, 1]), f(H[:, 0])), 1); Y = np.clip(nd.gaussian_filter(Y, .30 * k) * (.30 * k) ** 2 * 6.28 * .75, 0, 1)
@@ -135,7 +143,7 @@ def level(land, towns, keep=.25):
 
 def homes(land, H, pals, kinds=14, lit=0.0, seed=0, name="town", size=1.0):
     """pals: one palette per town index (or a function (x, y, k) -> palette index)."""
-    r = np.random.default_rng(seed); L = pals["list"]; me = [T.house(i + 40 * j, p) for j, p in enumerate(L) for i in range(kinds)]; w = pals["pick"](H[:, 0], H[:, 1], H[:, 4].astype(int), r).astype(int); z = land.z(H[:, 0], H[:, 1]); scatter(name, me, np.c_[H[:, :2], z], w * kinds + r.integers(0, kinds, len(H)), H[:, 3] * size, H[:, 2], lit)
+    r = np.random.default_rng(seed); from ..v2 import build as A_; L = pals["list"]; me = [(A_.stone(i + 40 * j, p) if p.get("v2") else T.house(i + 40 * j, p)) for j, p in enumerate(L) for i in range(kinds)]; w = pals["pick"](H[:, 0], H[:, 1], H[:, 4].astype(int), r).astype(int); z = land.z(H[:, 0], H[:, 1]); scatter(name, me, np.c_[H[:, :2], z], w * kinds + r.integers(0, kinds, len(H)), H[:, 3] * size, H[:, 2], lit)
 
 
 def rampart(land, t, R, k="stone:a39a88", roof="roof:8f3f28", gates=(0,), tow=14, h=1.0):

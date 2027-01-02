@@ -39,7 +39,7 @@ def captions(im, t, tl):
             if cur and (len(" ".join(x[0] for x in cur)) + len(w[0]) > 44 or cur[-1][0][-1] in ".?!" and len(" ".join(x[0] for x in cur)) > 16): out.append(cur); cur = []
             cur.append(w)
         out.append(cur)
-        if len(out) > 1 and len(out[-1]) < 3 and len(" ".join(x[0] for x in out[-2] + out[-1])) < 56: out[-2] += out.pop()
+        if len(out) > 1 and len(out[-1]) < 3 and len(" ".join(x[0] for x in out[-2] + out[-1])) < 56: z = out.pop(); out[-1] = out[-1] + z
         c = next((c for i, c in enumerate(out) if i == len(out) - 1 or t < out[i + 1][0][1] - .04), out[-1]); s = " ".join(x[0] for x in c); a = ease((t - c[0][1] + .08) / .14); f = font(43 * k, 560, 100); tw = f.getlength(s); x, y = W / 2, H * .915
         g = Image.new("L", (int(tw + 160 * k), int(150 * k))); ImageDraw.Draw(g).text((g.size[0] / 2, 95 * k), s, font=f, fill=255, anchor="ms", stroke_width=int(8 * k)); g = g.filter(ImageFilter.GaussianBlur(14 * k)).point(lambda v: min(int(v * .75 * a), 190)); im.paste(Image.new("RGBA", g.size, (0, 0, 0, 255)), (int(x - g.size[0] / 2), int(y - 95 * k)), g); shadow_text(im, (x, y), s, f, WHITE, "ms", alpha=a)
 
