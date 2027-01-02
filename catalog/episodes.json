@@ -133,7 +133,7 @@
     "trade"
    ],
    "engine": "civ",
-   "status": "failed",
+   "status": "producing",
    "youtube_id": null,
    "history": [
     [
@@ -185,13 +185,18 @@
      "2027-01-02T03:47:42Z",
      "full",
      "failed"
+    ],
+    [
+     "2027-01-02T03:47:51Z",
+     "full",
+     "producing"
     ]
    ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "failed",
+     "status": "producing",
      "youtube_id": null
     }
    ]
