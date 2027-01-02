@@ -152,7 +152,27 @@ def anvil(d, s): return hits(d, s, lambda g: sum(np.sin(2 * np.pi * f * T(.9)) *
 def thunder(d, s): return hits(max(d, 2), s, lambda g: bp(np.cumsum(g.normal(size=int(3 * SR))) * .02, 30, 160) * np.exp(-T(3) * 1.3) * np.minimum(1, T(3) / .05), (3, 5))[:int(d * SR)]
 
 
-def long(tl, lines, spec):
+def bed(tl, spec, seen, fx):
+    """Environment made from what each shot shows (seen.py): a sound starts and stops with the picture that carries it."""
+    S = []
+    for sh, sp in zip(tl["shots"], spec["shots"]):
+        v = seen[sh["id"]]; look, air, amb = v["look"], v["aerial"], sp["amb"]; day = look in ("day", "gold", "dawn", "mist", "grey"); beach = v["mode"] == "beach"; n = v["people"]
+        S.append(dict(wind=.34 if air else .16, sea=.30 if air or look is None else .34 if beach else 0, crickets=0 if look != "night" else .30 if air else .62, birds=0 if not day or look == "grey" else .14 if air else .40, fire=.75 * v["fire"], murmur=0 if n < 4 else min(.34, .05 + .011 * n),
+                      chops=.5 if v["chop"] else 0, anvil=.3 if amb == "forge" else 0, storm=1.0 if amb == "storm" else 0))
+    make = dict(wind=lambda d, s: wind(d, s), sea=lambda d, s: sea(d, s), crickets=lambda d, s: crickets(d, s), birds=lambda d, s: birds(d, s, max(3, int(d))), fire=lambda d, s: fire(d, s, 20), murmur=lambda d, s: murmur(d, s, 26), chops=lambda d, s: chops(d, s), anvil=lambda d, s: anvil(d, s),
+                storm=lambda d, s: .16 * filt(fades(noise_bed(d, s)), 900, 9000) + .9 * wind(d, s, 700) + .8 * sea(d, s) + thunder(d, s))
+    for q, (k, f) in enumerate(make.items()):
+        fade = .30 if k in ("wind", "sea", "birds", "crickets") else .10; i = 0                       # the air crossfades, a thing that is seen goes with its picture
+        while i < len(S):
+            if not S[i][k]: i += 1; continue
+            j = i
+            while j + 1 < len(S) and S[j + 1][k]: j += 1
+            a, e = tl["shots"][i]["start"], tl["shots"][j]["end"]; x = f(e - a + 1.2, 40 + 50 * q + i); t = np.arange(len(x)) / SR + a - .6; p, g = [a - fade / 2, a + fade / 2], [0, S[i][k]]
+            for m in range(i, j): c = tl["shots"][m + 1]["start"]; p += [c - fade / 2, c + fade / 2]; g += [S[m][k], S[m + 1][k]]
+            y = x * np.interp(t, p + [e - fade / 2, e + fade / 2], g + [S[j][k], 0])[:, None]; n0 = max(0, int(round((.6 - a) * SR))); fx.add(y[n0:], max(a - .6, 0), .8); i = j + 1
+
+
+def long(tl, lines, spec, seen=None):
     """Cold open keeps its hand-made cue; then every scene gets a block that follows its own length and mood."""
     n0 = next(i for i, s in enumerate(spec["shots"]) if s["mood"] != "open"); T0 = tl["shots"][n0]["start"]; mu, fx = Bus(tl["duration"]), Bus(tl["duration"])
     B = []
@@ -161,10 +181,12 @@ def long(tl, lines, spec):
         k = sh["id"][:3]
         if B and B[-1][0] == k: B[-1][2] = sh["end"]
         else: B.append([k, sh["start"], sh["end"], sp["mood"], sp["amb"]])
+    if seen is not None: bed(tl, spec, seen, fx)
     kept = 0
     for q, (k, t, e, mood, amb) in enumerate(B):
         d = e - t; P, lay, bar = MOOD[mood]; kept = kept + 1 if q and B[q - 1][3] == mood else 0; n = max(1, round(d / bar)); c = d / n; nxt = B[q + 1][3] if q + 1 < len(B) else None; key = (0, 0, 2, -3, 0, 5, 2, -2)[q * 8 // len(B)]
-        for x, g in ambience(amb, d + .5, 40 + q): fx.add(x, max(t - .15, 0), g * .8)
+        if seen is None:
+            for x, g in ambience(amb, d + .5, 40 + q): fx.add(x, max(t - .15, 0), g * .8)
         for i in range(n):
             ch = [m + key for m in P[(i + kept * n) % 4]]; u = t + i * c
             mu.add(strings(ch, c, dict(dread=800, sad=800, tense=1100, calm=1200, hope=1600, wonder=2000)[mood], .9 if i else 1.2, 1.3, q * 9 + i), u, .85)
@@ -188,8 +210,8 @@ def long(tl, lines, spec):
     w = int(20 * SR); r = np.array([np.sqrt((mu.b[i:i + w] ** 2).mean() + 1e-9) for i in range(0, len(mu.b), w // 2)]); g = (np.median(r) / np.maximum(r, np.median(r) * .3)) ** .5; mu.b *= np.interp(np.arange(len(mu.b)), np.arange(len(r)) * (w // 2) + w // 4, g)[:, None]; return mu, fx
 
 
-def mix(audio: Path, spec=None):
-    cue = (lambda tl, L: long(tl, L, spec)) if (spec or {}).get("score") == "long" else pilot
+def mix(audio: Path, spec=None, seen=None):
+    cue = (lambda tl, L: long(tl, L, spec, seen)) if (spec or {}).get("score") == "long" else pilot
     tl = json.loads((audio / "timeline.json").read_text()); v, _ = sf.read(audio / "voice.wav"); mu, fx = cue(tl, tl["lines"]); n = int(tl["duration"] * SR)
     m = mu.b + .32 * reverb(mu.b); e = fx.b + .12 * reverb(fx.b, 1.6, 10); m, e = m[:n], e[:n]; v = np.pad(v, (0, max(0, n - len(v))))[:n]
     v = bp(v, 75, None); v = v + .22 * bp(v, 2600, 6500, 1); env = np.sqrt(np.maximum(fftconvolve(v ** 2, np.ones(2400) / 2400, "same"), 0)); v = v * (np.maximum(env, 1e-4) / .11).clip(.3, 4) ** -.28

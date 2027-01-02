@@ -82,7 +82,7 @@ def council(D, a=0, look="gold", n=7, whites=0, she=False, out=0, rs=7, empty=0,
         q = 1.571 + (i - (n - 1) / 2) * 4.6 / n; x, y = math.cos(q) * R, 3.4 + math.sin(q) * R; s.item(A.stump(i), x, y, i, .92)
         if i < empty: continue
         k = dict(stern=sad); mid = i == n // 2; p = s.her(x, y, q + math.pi, "sit") if mid and she else s.first(x, y, q + math.pi, "sit", 25, **k) if abs(i - n // 2) <= (whites + she) // 2 and whites else s.person(x, y, q + math.pi, "sit", 52 + i * 4, **k); p.lift = .34
-        f = p.pose; p.pose = (lambda t, p=p, f=f: (f(t), setattr(p.root, "location", p.root.location + Vector((0, 0, .27)))))
+        p.lift = .27
     if out:
         for i in range(5): s.item(A.wall_part(i, 2.6, .55), -5.2 + 2.6 * i, .15, 0)
         for i in range(out): s.person(-4.4 + 8.8 * (i + .5) / out + s.r.normal(0, .08), -.75 - .75 * (i % 2), 1.57 + s.r.normal(0, .1), "idle", 24, stern=True)
@@ -126,8 +126,8 @@ def farewell(D, a=0):
 def seat(D, who="her", a=0, look="gold"):
     """One stump, one seat."""
     s = Set(D, look, CELL, "meadow", 12, 5000, 26, 23); houses(s, .9 if look == "dusk" else 0); s.item(A.stump(2), 0, 1.6, .3, .95)
-    for i, x in enumerate((-2.1, 2.1, -3.0, 3.0)): s.item(A.stump(i), x, 2.1 + .9 * (i // 2), i, .9); p = s.person(x, 2.1 + .9 * (i // 2), -1.57 - x * .25, "sit", 25); f = p.pose; p.pose = (lambda t, p=p, f=f: (f(t), setattr(p.root, "location", p.root.location + Vector((0, 0, .27)))))
-    if who != "none": p = s.her(0, 1.6, -1.57, "sit") if who == "her" else s.first(0, 1.6, -1.57, "sit", 25, False) if who == "his" else dress(s.person(0, 1.6, -1.57, "sit", 25, True), "#2f7f86"); f = p.pose; p.pose = (lambda t, p=p, f=f: (f(t), setattr(p.root, "location", p.root.location + Vector((0, 0, .27)))))
+    for i, x in enumerate((-2.1, 2.1, -3.0, 3.0)): s.item(A.stump(i), x, 2.1 + .9 * (i // 2), i, .9); p = s.person(x, 2.1 + .9 * (i // 2), -1.57 - x * .25, "sit", 25); p.lift = .27
+    if who != "none": p = s.her(0, 1.6, -1.57, "sit") if who == "her" else s.first(0, 1.6, -1.57, "sit", 25, False) if who == "his" else dress(s.person(0, 1.6, -1.57, "sit", 25, True), "#2f7f86"); p.lift = .27
     crowd(s, 8, 6, 9, seed=6); return s.cam(*[((0, (-1.9, -3.2, 1.5), (0, 1.6, .85), 38, 2.0), (1, (-.5, -2.4, 1.35), (0, 1.6, .9), 42, 2.0)), ((0, (1.3, -2.2, 1.2), (0, 1.6, .8), 42, 1.9), (1, (.4, -3.2, 1.5), (0, 1.8, .85), 38, 2.1))][a])
 
 

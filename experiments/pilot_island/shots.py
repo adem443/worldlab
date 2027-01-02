@@ -48,6 +48,7 @@ def s1_hundred(D):
     cam = Cam([(0, (.25, -4.0, z + .86), (.1, 1.6, z + .86), 45, 1.6), (D * .42, (-.1, -5.0, z + 1.35), (0, 2, z + 1.0), 37, 2.2), (D, (-3.4, -16.5, z + 6.4), (.5, 9, z + 1.2), 29, 5)], .05)
     def up(t):
         for (p, R, v), l, fc in base:
+            p.v, p.dist = v, v * (t if R else t - D / 2)
             if R: a = fc + v * t / R; q = l + Vector((math.cos(a) * R, math.sin(a) * R, 0)); p.face = a + math.pi / 2
             else:
                 q = l + Vector((math.cos(fc), math.sin(fc), 0)) * v * (t - D / 2)
@@ -82,7 +83,7 @@ def s4_war(D):
     for side, n in ((-1, 26), (1, 17)):
         for i in range(n):
             row = i // 9; x = side * (4.4 + row * 1.5 + r.uniform(-.35, .35)); y = 1.2 + (i % 9) * 1.25 + r.uniform(-.3, .3); torch = i % 4 == 1; fem = r.random() < .22
-            p = A.Person(r, (x, y, g.z(x, y)), 0 if side < 0 else math.pi, fem, int(r.integers(17, 48)), "spear", carry=to if torch else sp, stern=True); p.side = side; p.stop = 2.25 + row * .95 + r.uniform(-.2, .2); p.sp0 = r.uniform(.8, 1.15); P.append(p)
+            p = A.Person(r, (x, y, g.z(x, y)), 0 if side < 0 else math.pi, fem, int(r.integers(17, 48)), "spear", carry=to if torch else sp, stern=True); p.side = side; p.v = 1.5; p.stop = 2.25 + row * .95 + r.uniform(-.2, .2); p.sp0 = r.uniform(.8, 1.15); P.append(p)
             if torch and len(lights) < 9: lights.append((C.point((0, 0, 0), (1, .47, .16), 75, .10), p))
     logs = A.log_pile(); g.put(logs, 0, 6.2, .12)
     fl = [A.Flame((l[1].loc.x, l[1].loc.y, -5), .30, 0, 20 + i) for i, l in enumerate(lights)]
@@ -142,7 +143,7 @@ def light(p): h, s = p; _haze(*h); return lambda: sky(*s[:6], hexc(s[6]), hexc(s
 
 def air(D, y0, y1, look, k0, k1, c=(0, 0), n=8, lights=0.0, dark=None, fires=False, sun=0, lens=36, f=4, pause=(.3, .8), seed=4, extra=None):
     """Aerial move over the island. k = (offset, target) relative to c; the island runs from y0 to y1 during the shot."""
-    mk = light(AIR[look]); isl = _aerial(y0, y1); s = mk(); c = isl.cent[c][:2] if isinstance(c, int) else c; o = lambda q: (c[0] + q[0], c[1] + q[1], q[2])
+    A.SCENE.update(look=look, aerial=True); mk = light(AIR[look]); isl = _aerial(y0, y1); s = mk(); c = isl.cent[c][:2] if isinstance(c, int) else c; o = lambda q: (c[0] + q[0], c[1] + q[1], q[2])
     cl = I.clouds(n, isl.L, 27, seed, (6, 11), (o(k1[0])[0], o(k1[0])[1], 60)); cam = Cam([(0, o(k0[0]), o(k0[1]), lens, f), (D, o(k1[0]), o(k1[1]), lens, f)], dof_scale=60); wf = [e for e in EV if e["kind"] == "wildfire" and y0 < e["year"] < y1] if fires else []; z0 = s.rotation_euler.z
     if y0 == y1: isl.update(y0, 0, 0, lights=lights)
     if extra: extra(isl)
@@ -164,7 +165,7 @@ def _ground(*a):
 class Set:
     """Ground scene helper: people, props, fires and a camera that never dips under the terrain."""
     def __init__(self, D, look, cell=(74, 35), mode="beach", seed=5, grass=7000, clear=26, rs=11):
-        mk = light(LIGHT[look]); self.D, self.r, self.g = D, np.random.default_rng(rs), _ground(W, cell, mode, seed, grass, clear); self.sun = mk(); self.P, self.F, self.mv, self.fn = [], [], [], []
+        A.SCENE.update(look=look, mode=mode); mk = light(LIGHT[look]); self.D, self.r, self.g = D, np.random.default_rng(rs), _ground(W, cell, mode, seed, grass, clear); self.sun = mk(); self.P, self.F, self.mv, self.fn = [], [], [], []
     def z(self, x, y): return self.g.z(x, y)
     def put(self, me, x, y, rot=0, s=1.0, dz=0): return self.g.put(me, x, y, rot, s, dz)
     def fire(self, x, y, s=1.0, e=90, pit=True):
@@ -172,7 +173,7 @@ class Set:
         self.F.append(A.Flame((x, y, self.z(x, y) + .12 * s), s, e, len(self.F)))
     def person(self, x, y, face, act="idle", age=None, fem=None, v=0, **k):
         r = self.r; p = A.Person(r, (x, y, self.z(x, y)), face, bool(r.random() < .5) if fem is None else fem, int(r.integers(18, 50)) if age is None else age, act, **k); self.P.append(p)
-        if v: self.mv.append((p, p.loc.copy(), face, v))
+        if v: p.v = v; self.mv.append((p, p.loc.copy(), face, v))
         return p
     def ring(self, x, y, n, R=2.0, act="sit", gap=None, **k):
         for i in range(n):
@@ -359,7 +360,7 @@ def f21(D, a):                                    # herbs, well, sewer trench
 
 
 def f24(D, a):                                    # one old tree
-    s = Set(D, "dusk", (60, 24), "stumps", 8, 5000, 30, 10); o = s.put(A.tree_broad(3), 0, 9, .5, 1.7); p = s.person(-2.3, 7.4, .9, "idle", 61, True)
+    s = Set(D, "dusk", (60, 24), "stumps", 8, 5000, 30, 10); o = s.put(A.tree_broad(3), 0, 9, .5, 1.7); p = s.person(1.9, 6.9, 2.2, "idle", 61, True)
     s.fn.append(lambda t: setattr(o, "rotation_euler", (.012 * math.sin(t * 1.3), .02 * math.sin(t * .9), .5))); return s.cam(*[((0, (-6, -7.5, 1.0), (0, 9, 4.5), 27, 3), (1, (-3, -8.5, 1.2), (0, 9, 4.8), 27, 3)), ((0, (-3.4, 2.4, 1.4), (-1.9, 7.8, 1.5), 34, 2.2), (1, (-4.6, -1.0, 1.8), (-1.2, 8, 2.8), 30, 2.6))][a])
 
 

@@ -232,10 +232,13 @@ def firepit(seed=0):
     return b.mesh("firepit", [mat("rock"), mat("char"), mat("ember")])
 
 
+SCENE = dict(flames=[], people=[], look=None, aerial=False, mode=None)                 # what the current shot holds; the sound is made from this
+
+
 class Flame:
     """Flickering flame tongues, re-shaped every frame (no volumes, no cached sim)."""
     def __init__(self, loc, size=1.0, energy=60, seed=0):
-        self.t, self.s, self.seed = [], size, seed
+        self.t, self.s, self.seed = [], size, seed; SCENE["flames"].append(self)
         b = Build(1); v = b.ico((0, 0, .5), .5, 0, 3, (.42, .42, 1))
         for p in v: k = max(0, 1 - p.co.z) ** .55; p.co.x *= k * 1.5; p.co.y *= k * 1.5
         me = b.mesh("flame", [mat("flame")])
@@ -263,6 +266,15 @@ TUNIC = ["#b5532f", "#c98b2e", "#3f6b6a", "#e0cfa8", "#7b3b3f", "#5d7a45", "#d9a
 _pm = {}
 
 
+HIP, LEG, ARM, ANKLE = .80, .35, (.27, .30), .075      # pivot of the torso, thigh = shin length, upper arm / forearm, ankle height (metres, adult)
+HEM = ((.60, .235), (.43, .285))                       # hem height and radius: short tunic, long dress
+
+
+def _ik(dx, dz, a, b, knee):
+    """Two bones in the x-z plane from a joint to a point. Angles about y, 0 = hanging down, negative = forward. knee +1 bends forward (leg), -1 backward (arm)."""
+    d = min(max(math.hypot(dx, dz), abs(a - b) + .05), (a + b) * .9995); t = math.atan2(-dx, -dz); q = t - knee * math.acos(max(-1, min(1, (a * a + d * d - b * b) / (2 * a * d)))); ex, ez = -math.sin(t) * d + a * math.sin(q), -math.cos(t) * d + a * math.cos(q); return q, math.atan2(-ex, -ez)
+
+
 def _parts():
     try:
         if _pm and _pm["body00"].name: return _pm
@@ -270,7 +282,7 @@ def _parts():
     _pm.clear(); ph = [mat("skina86f48"), mat("#1c1410"), mat("#b5532f"), mat("eye"), mat("leather")]
     for g, stern in ((0, 0), (1, 0), (0, 1), (1, 1)):    # male / female silhouettes, calm / stern faces
         b = Build(g); w = .20 if g == 0 else .175
-        b.tube([(0, 0, z) for z in ((.60, .72, .95, 1.15, 1.30, 1.38) if g == 0 else (.42, .62, .95, 1.13, 1.28, 1.36))], [.235, .225, .175, w, w * .92, .075] if g == 0 else [.29, .25, .155, w, w * .88, .07], 2, 20)
+        b.tube([(0, 0, z) for z in (.70, .74, .82, .95, 1.15, 1.30, 1.38)], [.07, .135, .170, .175 if g == 0 else .155, w, w * (.92 if g == 0 else .88), .075 if g == 0 else .07], 2, 20)
         b.tube([(0, 0, .925), (0, 0, .975)], [.187, .187] if g == 0 else [.172, .172], 4, 20)
         b.tube([(0, 0, 1.33), (0, 0, 1.47)], [.062, .06], 0, 12)
         b.ico((0, 0, 1.62), .175, 0, 4, (.95, .92, 1.08)); b.ico((.168, 0, 1.60), .026, 0, 2, (1, .9, 1))
@@ -282,17 +294,23 @@ def _parts():
         kill = [p for p in v if p.co.x > .055 and p.co.z < 1.735 + .10 * (abs(p.co.y) / .19) ** 2 * -1 or p.co.z < (1.52 if g == 0 else 1.44)]
         import bmesh; bmesh.ops.delete(b.bm, geom=kill, context="VERTS")
         if g: b.tube([(-.13, 0, 1.70), (-.215, 0, 1.55), (-.20, 0, 1.30), (-.185, 0, 1.12)], [.12, .115, .075, .02], 1, 12)
+        for q in b.bm.verts: q.co.z -= HIP
         _pm[f"body{g}{stern}"] = b.mesh("body", ph)
-    b = Build(2); b.tube([(0, 0, 0), (0, 0, -.10), (0, 0, -.22)], [.066, .072, .069], 2, 10); b.tube([(0, 0, -.2), (.015, 0, -.32), (.05, 0, -.53)], [.046, .042, .034], 0, 10); b.ico((.058, 0, -.58), .05, 0, 2, (1, .7, 1.2)); _pm["arm"] = b.mesh("arm", ph)
-    b = Build(3); b.tube([(0, 0, .02), (0, 0, -.38), (0, 0, -.70)], [.088, .062, .048], 0, 10); b.ico((.045, 0, -.735), .068, 4, 2, (1.6, .85, .6)); _pm["leg"] = b.mesh("leg", ph)
-    b = Build(4); b.ico((0, 0, 1.40), .13, 1, 3, (.8, 1, 1.3), .2, 4); _pm["beard"] = b.mesh("beard", ph)
+    for g, (hem, rb) in enumerate(HEM): b = Build(7); b.tube([(0, 0, z - HIP) for z in ((hem, hem + .015, .72, .84, .955))], [rb - .012, rb, .228 if g == 0 else .225, .200 if g == 0 else .185, .178 if g == 0 else .158], 2, 24); _pm[f"skirt{g}"] = b.mesh("skirt", ph)
+    b = Build(2); b.ico((0, 0, -.005), .060, 2, 3); b.tube([(0, 0, 0), (0, 0, -.10), (0, 0, -.20)], [.060, .063, .064], 2, 12); b.tube([(0, 0, -.18), (0, 0, -ARM[0])], [.046, .043], 0, 12); b.ico((0, 0, -ARM[0]), .043, 0, 3); _pm["upper"] = b.mesh("upper", ph)
+    b = Build(3); b.tube([(0, 0, 0), (0, 0, -.25)], [.043, .034], 0, 12); b.ico((.004, 0, -ARM[1]), .050, 0, 3, (1, .72, 1.2)); _pm["fore"] = b.mesh("fore", ph)
+    b = Build(4); b.ico((0, 0, 0), .086, 0, 3); b.tube([(0, 0, 0), (0, 0, -LEG)], [.086, .063], 0, 14); b.ico((0, 0, -LEG), .063, 0, 3); _pm["thigh0"] = b.mesh("thigh", ph)
+    b = Build(4); b.ico((0, 0, 0), .125, 2, 3); b.tube([(0, 0, 0), (0, 0, -LEG * .5), (0, 0, -LEG + .01)], [.125, .112, .092], 2, 16); b.ico((0, 0, -LEG), .063, 0, 3); _pm["thigh1"] = b.mesh("thighc", ph)          # seated: the cloth lies over the legs
+    b = Build(5); b.tube([(0, 0, 0), (0, 0, -LEG * .45), (0, 0, -LEG)], [.062, .060, .044], 0, 14); b.tube([(0, 0, -LEG + .085), (0, 0, -LEG - .01)], [.054, .056], 4, 14); _pm["shin"] = b.mesh("shin", ph)
+    b = Build(6); b.ico((.045, 0, -.040), .068, 4, 3, (1.6, .88, .62)); b.ico((0, 0, -.005), .056, 4, 3); _pm["foot"] = b.mesh("foot", ph)
+    b = Build(4); b.ico((0, 0, 1.40 - HIP), .13, 1, 3, (.8, 1, 1.3), .2, 4); _pm["beard"] = b.mesh("beard", ph)
     return _pm
 
 
 class Person:
     """Toy-figurine human. pose(t) drives procedural walk / idle / sit / cheer / fight cycles."""
     def __init__(self, rng, loc, face, fem=False, age=25, act="idle", carry=None, stern=False):
-        P = _parts(); self.loc, self.face, self.act, self.ph = Vector(loc), face, act, rng.uniform(0, 6.28)
+        SCENE["people"].append(self); P = _parts(); self.loc, self.face, self.act, self.ph = Vector(loc), face, act, rng.uniform(0, 6.28)
         k = np.interp(age, [0, 3, 10, 16, 60, 80], [.42, .55, .78, .98, 1, .95]) * rng.uniform(.95, 1.05); self.k = k; self.sp = rng.uniform(.85, 1.15)
         grey = age > 48; ms = [mat(SKIN[rng.integers(5)]), mat("#8b8580" if grey else HAIR[rng.integers(4)]), mat(TUNIC[rng.integers(8)]), mat("eye"), mat("leather")]
         self.root = obj(None, "person"); self.root.scale = (k,) * 3
@@ -300,10 +318,11 @@ class Person:
             o = obj(me, "part", at); o.parent = self.root
             for s, m in zip(o.material_slots, ms): s.link = "OBJECT"; s.material = m
             return o
-        self.body = part(P[f"body{int(fem)}{int(stern)}"], (0, 0, 0)); w = .215 if not fem else .19
-        self.arm = [part(P["arm"], (0, s * w, 1.27)) for s in (-1, 1)]; self.leg = [part(P["leg"], (0, s * .095, .76)) for s in (-1, 1)]
+        self.fem, self.lift, self.v, self.dist, self.w = int(fem), 0.0, 0.0, None, .198 if not fem else .174; self.body = part(P[f"body{self.fem}{int(stern)}"], (0, 0, HIP)); self.skirt = part(P[f"skirt{self.fem}"], (0, 0, HIP)); c = int(act == "sit")
+        self.up, self.fo = [part(P["upper"], (0, 0, 1.27)) for _ in (0, 1)], [part(P["fore"], (0, 0, 1)) for _ in (0, 1)]; self.th, self.sh, self.ft = [part(P[f"thigh{c}"], (0, 0, .76)) for _ in (0, 1)], [part(P["shin"], (0, 0, .4)) for _ in (0, 1)], [part(P["foot"], (0, 0, ANKLE)) for _ in (0, 1)]
+        self.arm = [*self.up, *self.fo, self.skirt] + (self.th if c else []); self.leg = ([] if c else self.th) + [*self.sh, *self.ft]          # everything that wears the tunic colour / the rest
         if not fem and age > 22 and rng.random() < .55:
-            bd = part(P["beard"], (.085, 0, .12)); bd.scale = (1, 1, 1)
+            bd = part(P["beard"], (.085, 0, .12)); bd.parent = self.body
         self.item = None
         if carry is not None: self.item = obj(carry, "item"); self.item.parent = self.root
 
@@ -311,30 +330,47 @@ class Person:
         rm = Matrix.Translation(self.root.location) @ Matrix.Rotation(self.root.rotation_euler.z, 4, "Z") @ Matrix.Scale(self.k, 4)
         return rm @ (self.item.location + self.item.rotation_euler.to_matrix() @ Vector((0, 0, .50)))
 
+    def gait(self, u, S, du, lift):
+        """Ankle of one foot during a step: on the ground it moves back exactly as fast as the body moves forward."""
+        u %= 1.0; f = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(max(0., min(1., (x - a) / (b - a))))
+        if u < du: q = u / du; h = f(.66, 1, q); return S * (.5 - q), .055 * h, .55 * h - .22 * (1 - f(0, .16, q))
+        q = (u - du) / (1 - du); return S * (f(0, 1, q) - .5), .055 * (1 - q) ** 2 + lift * math.sin(math.pi * q) ** 1.2, .55 * (1 - f(0, .5, q)) - .22 * f(.55, 1, q)
+
     def pose(self, t, speed=1.0):
-        w = t * 6.2 * self.sp + self.ph; s, L, x = math.sin, self.leg, self.act; z = 0; lean = 0
-        a = [0, 0]; g = [0, 0]; out = [.10, -.10]
-        if x == "walk": g = [.55 * s(w), -.55 * s(w)]; a = [-.45 * s(w), .45 * s(w)]; z = .03 * abs(math.cos(w)); lean = .06
-        elif x == "carry": g = [.45 * s(w), -.45 * s(w)]; a = [-1.05, -1.05]; z = .025 * abs(math.cos(w)); lean = -.05
-        elif x == "sit": g = [-1.45, -1.40]; a = [-.75 + .12 * s(w * .2), -.7]; z = -.60; lean = .10 + .03 * s(w * .15)
-        elif x == "cheer": a = [-2.6 + .3 * s(w * 1.3), -2.7 + .3 * s(w * 1.3 + 1)]; z = .10 * abs(s(w * .65))
-        elif x == "tend": a = [-1.0 + .22 * s(w * .5), -1.1 + .22 * s(w * .5 + 1.4)]; lean = .38 + .05 * s(w * .25)
-        elif x == "run": g = [.95 * s(w * 1.6), -.95 * s(w * 1.6)]; a = [-.95 * s(w * 1.6), .95 * s(w * 1.6)]; z = .07 * abs(math.cos(w * 1.6)); lean = .20
-        elif x == "spear": a = [-.95 + .10 * s(w * .45), -.35]; g = [-.22, .22]; lean = .10 + .04 * s(w * .3)
-        elif x == "charge": a = [-1.45 + .2 * s(w), -.5 * s(w * 1.5)]; g = [.9 * s(w * 1.5), -.9 * s(w * 1.5)]; z = .06 * abs(math.cos(w * 1.5)); lean = .26
-        elif x == "chop": u = (w * .16) % 1; v = 1 - (1 - u / .7) ** 2 if u < .7 else 1 - ((u - .7) / .3) ** 2; a = [-.55 - 1.9 * v, -.50 - 1.9 * v]; g = [-.18, .22]; lean = .30 - .28 * v; out = [.28, -.28]
-        elif x == "plant": g = [-1.5, -1.3]; a = [-1.0 + .10 * s(w * .3), -.95 + .10 * s(w * .3 + 1)]; z = -.60; lean = .55 + .03 * s(w * .2)
-        elif x == "talk": a = [-.55 + .35 * s(w * .45), -.2 + .15 * s(w * .3 + 2)]; lean = .03 * s(w * .3)
-        else: a = [.05 * s(w * .18), -.05 * s(w * .18)]; lean = .015 * s(w * .2)
-        self.root.location = self.loc + Vector((0, 0, z * self.k)); self.root.rotation_euler = (0, 0, self.face + (.10 * s(w * .11) if x in ("idle", "sit") else 0))
-        self.body.rotation_euler = (0, lean, 0); sh = Vector((1.27 * s(lean), 0, 1.27 * math.cos(lean)))
-        for i in (0, 1):
-            self.arm[i].location = (sh.x, self.arm[i].location.y, sh.z); self.arm[i].rotation_euler = (out[i], a[i] + lean, 0); L[i].rotation_euler = (0, g[i], 0)
+        w = t * 6.2 * self.sp + self.ph; s, x, k = math.sin, self.act, self.k; z = lean = hx = tw = 0.0; hz = .762; feet = [(.02, 0, 0), (-.02, 0, 0)]; wide = .098; out = (-.09, .09)
+        ang, hand = [(.04 * s(w * .18), .16), (-.04 * s(w * .18), .16)], [None, None]                                 # arm: (shoulder angle, elbow bend) or a point for the hand
+        if x in ("walk", "carry", "run", "charge"):
+            fast = x in ("run", "charge"); du, S, up = (.36, .48 - .08 * self.fem, .15 - .05 * self.fem) if fast else (.60, min(.60, .34 + .26 * (self.v or .8)), .085)
+            u = (self.loc.x * math.cos(self.face) + self.loc.y * s(self.face) if self.dist is None else self.dist) / k * du / S + self.ph / 6.283 if self.v else w / 6.283      # steps follow the ground covered: no sliding feet
+            feet = [self.gait(u, S, du, up), self.gait(u + .5, S, du, up)]; c = .5 + .5 * math.cos(4 * math.pi * u); hz = .758 - .055 * (S / .6) ** 2 * c if not fast else .715; z = .05 * (1 - c) if fast else 0; lean = .24 if fast else .05; q = [2 * f[0] / S for f in feet]; tw = .07 * (q[0] - q[1]) / 2
+            ang = [(-.42 * q[1 - i] * (1.7 if fast else 1), 1.35 if fast else .32) for i in (0, 1)]
+            if x == "carry": lean = -.05; tw = 0; hand = [(.36, .95), (.36, .95)]
+            elif self.item: hand = [(.33, 1.14 + .015 * math.cos(4 * math.pi * u)), None]; ang[1] = (ang[1][0] * .6, .5)
+        elif x == "sit":
+            h = self.lift / k; hx, hz = -.06, .165 + h + .04 * (h > 0); feet = [(.40 - .10 * min(h, .5), 0, 0), (.44 - .10 * min(h, .5), 0, 0)]; wide = .125; lean = .07 + .03 * s(w * .15); tw = .10 * s(w * .11); hand = ["knee", "knee"]
+            if self.ph < 1.6: hand[0] = None; ang[0] = (-.55 + .10 * s(w * .3), 1.1 + .25 * s(w * .45))
+        elif x == "cheer": out = (-.24, .24); j = abs(s(w * .65)); z = .10 * j; hz = .762 - .07 * (1 - j) ** 2; ang = [(-2.55 + .25 * s(w * 1.3), .35), (-2.65 + .25 * s(w * 1.3 + 1), .35)]
+        elif x == "tend": hx, hz = .05, .735; lean = .34 + .04 * s(w * .25); feet = [(.17, 0, 0), (-.09, .02, .18)]; hand = [(.60 + .05 * s(w * .5), .93 + .035 * s(w * .5 + 1)), (.58 + .05 * s(w * .5 + 2), .93 + .035 * s(w * .5 + 3))]
+        elif x == "spear": hx, hz = .02, .735; lean = .08 + .03 * s(w * .3); feet = [(-.17, 0, 0), (.19, 0, 0)]; hand = [(.33, 1.12 + .03 * s(w * .45)), None]; ang[1] = (-.25, .5)
+        elif x == "chop":
+            u = (w * .16) % 1; v = 1 - (1 - u / .7) ** 2 if u < .7 else 1 - ((u - .7) / .3) ** 2; hx, hz = .04, .70 + .04 * v; lean = .36 - .40 * v; feet = [(-.15, 0, 0), (.20, 0, 0)]; wide = .13; out = (.28, -.28); ang = [(-.55 - 1.75 * v, .18 + .55 * v)] * 2
+        elif x == "plant": hx, hz = .26, .425; lean = .88 + .03 * s(w * .2); feet = [(-.06, .03, 1.15), (-.03, .03, 1.15)]; hand = [(.84 + .04 * s(w * .3), .20 + .04 * s(w * .3 + 1)), (.80 + .04 * s(w * .3 + 2), .20 + .04 * s(w * .3 + 3))]
+        elif x == "talk": lean = .03 * s(w * .3); tw = .10 * s(w * .13); ang = [(-.35 + .12 * s(w * .45), 1.0 + .38 * s(w * .45 + .6)), (-.08, .45 + .2 * s(w * .3 + 2))]
+        else: lean = .012 * s(w * .2); tw = .10 * s(w * .11); hx = .008 * s(w * .13)
+        self.root.location = self.loc + Vector((0, 0, z * k)); self.root.rotation_euler = (0, 0, self.face); self.body.location = (hx, 0, hz + HIP - .762); self.body.rotation_euler = (0, lean, tw); knee = []; hem, rb = HEM[self.fem]; D = .762 - hem; far = [0.0]
+        for i, sd in enumerate((-1, 1)):                                          # legs reach the ground from the hip, knees bend forward
+            fx, fz, pt = feet[i]; a, b = _ik(fx - hx, ANKLE + fz - hz, LEG, LEG, 1); kx, kz = hx - LEG * s(a), hz - LEG * math.cos(a); y0, y1 = sd * .088, sd * wide; self.th[i].location = (hx, y0, hz); self.th[i].rotation_euler = (math.asin((y1 - y0) / 2 / LEG), a, 0); self.sh[i].location = (kx, (y0 + y1) / 2, kz); self.sh[i].rotation_euler = (math.asin((y1 - y0) / 2 / LEG), b, 0)
+            self.ft[i].location = (kx - LEG * s(b), y1, kz - LEG * math.cos(b)); self.ft[i].rotation_euler = (0, pt, sd * .10); knee.append((kx + .03, kz + .085)); far += [(kx - hx) * min(1, D / max(hz - kz, .01))] + ([(kx - hx) - s(b) * max(0, D - hz + kz) / max(math.cos(b), .5)] if hz - kz < D else [])
+        fo, ba = max(far), min(far); mid, half = (fo + ba) / 2, (fo - ba) / 2 + .09; q = min(1.0, (.13 if x == "sit" else .245 if x == "plant" else hz - .035) / (HIP - hem)); self.skirt.location = (hx, 0, hz + HIP - .762); self.skirt.rotation_euler = (0, -math.atan2(mid, D) * .9 if x != "sit" else 0, tw * .5); self.skirt.scale = (1.0 if x == "sit" else min(max(1.0, half / (rb - .01)), 1.25), 1.0, q)
+        H = []; cl, sl, ct, st = math.cos(lean), s(lean), math.cos(tw), s(tw)
+        for i, sd in enumerate((-1, 1)):
+            y = sd * self.w; X = .47 * sl; S0 = Vector((hx + X * ct - y * st, X * st + y * ct, hz + HIP - .762 + .47 * cl)); h = knee[i] if hand[i] == "knee" else hand[i]
+            if h: a, b = _ik(h[0] - S0.x, h[1] - S0.z, *ARM, -1)
+            else: a = ang[i][0] + lean; b = a - ang[i][1]
+            o = out[i] if h is None else 0.0; M = lambda q_: Matrix.Rotation(q_, 4, "Y") @ Matrix.Rotation(o, 4, "X"); E = S0 + M(a) @ Vector((0, 0, -ARM[0])); self.up[i].location = S0; self.up[i].rotation_euler = (o, a, 0); self.fo[i].location = E; self.fo[i].rotation_euler = (o, b, 0); H.append((E + M(b) @ Vector((.02, 0, -ARM[1])), b))
         if self.item:
             if x == "carry": self.item.location = (.44, 0, .92); self.item.rotation_euler = (0, 0, 0)
-            else:
-                q = Matrix.Rotation(a[0] + lean, 4, "Y") @ Vector((.055, 0, -.56)); self.item.location = Vector((sh.x, self.arm[0].location.y - .03, sh.z)) + q
-                self.item.rotation_euler = (0, .10 if x == "spear" else a[0] + 2.2 if x == "chop" else .75, 0)
+            else: self.item.location = H[0][0]; self.item.rotation_euler = (0, .10 if x == "spear" else H[0][1] + 2.0 if x == "chop" else .45, 0)
 
 
 def log_pile(seed=0):

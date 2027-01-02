@@ -213,7 +213,7 @@ def rent(D, a=0, look="day", rs=29, n=2):
     s = Set(D, look, CELL, "meadow", 10, 4200, 30, rs); s.town([(-5.6, 6.2), (0, 6.6), (5.6, 6.2), (-9.5, 13), (-2.5, 14), (4.5, 14), (11, 12)], [2, 2, 2, 1, 2, 1, 2], 5.6, .9 if look in ("dusk", "night") else 0, lambda x, y: 0); cn = C.asset_collection("cn", [coin(.13, .045)]); s.item(table(1.3), 0, 1.5)
     k = 14; S = C.Scatter("r", np.array([(-.3 + .3 * (i // 5), 1.45, s.z(0, 1.5) + .775 + (i % 5) * .047) for i in range(k)]), 0, cn, 1, 0); s.fn.append(lambda t: S.set("scl", np.clip(t / D * 1.5 * k - np.arange(k), 0, 1)))
     s.person(1.35, 1.6, 3.14, "idle", 57, False); s.person(-1.35, 1.6, .05, "talk", 29, True, stern=True); s.person(-1.9, 2.2, -.1, "idle", 31, False, stern=True); s.person(-2.2, 1.3, .2, "idle", 7)
-    for i in range(6): s.person(-7 + i * 2.7, 3.6 + .5 * (i % 2), .05 + 3.1 * (i % 2), "walk", v=.9)
+    for i in range(6): s.person(-7 + i * 2.7, 2.85 + .3 * (i % 2), .05 + 3.1 * (i % 2), "walk", v=.9)
     return s.cam(*[((0, (-3.0, -3.3, 1.7), (0, 1.9, 1.0), 34, 2.4), (1, (-1.0, -3.6, 1.6), (0, 1.9, 1.0), 34, 2.4)), ((0, (1.7, -.9, 1.5), (-.5, 1.6, .95), 38, 1.9), (1, (.7, -1.2, 1.4), (-.3, 1.6, .9), 40, 1.9))][a])
 
 
