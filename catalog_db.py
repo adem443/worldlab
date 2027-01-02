@@ -71,6 +71,7 @@ def set_status(d, slug, cut, status, youtube_id=None, now=None):
 
 def next_cut(d):
     """Strictly in plan order. An unprepared episode is never skipped and nothing is ever made twice."""
+    if d.get("hold"): return None, "production is on hold: " + d["hold"]        # only the owner's approval lifts this
     for e in sorted(d["episodes"], key=lambda e: e["order"]):
         for c in e["cuts"]:
             if c["status"] in DONE: continue

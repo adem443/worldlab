@@ -1,5 +1,6 @@
 {
  "note": "Owner's fixed 30-episode order (31 Dec 2026). Titles may be sharpened before production, never misleading. States: see catalog_db.py.",
+ "hold": "visual engine V2 is waiting for the owner's approval (2027-01-02)",
  "next_review_at": 5,
  "reviews": [],
  "episodes": [
