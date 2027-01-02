@@ -282,7 +282,7 @@ def _parts():
     _pm.clear(); ph = [mat("skina86f48"), mat("#1c1410"), mat("#b5532f"), mat("eye"), mat("leather")]
     for g, stern in ((0, 0), (1, 0), (0, 1), (1, 1)):    # male / female silhouettes, calm / stern faces
         b = Build(g); w = .20 if g == 0 else .175
-        b.tube([(0, 0, z) for z in (.70, .74, .82, .95, 1.15, 1.30, 1.38)], [.07, .135, .170, .175 if g == 0 else .155, w, w * (.92 if g == 0 else .88), .075 if g == 0 else .07], 2, 20)
+        b.tube([(0, 0, z) for z in (.70, .74, .82, .95, 1.14, 1.26, 1.315, 1.355, 1.385)], [.07, .135, .170, .175 if g == 0 else .155, w, w * 1.0, w * .90, w * .66, .068], 2, 24)
         b.tube([(0, 0, .925), (0, 0, .975)], [.187, .187] if g == 0 else [.172, .172], 4, 20)
         b.tube([(0, 0, 1.33), (0, 0, 1.47)], [.062, .06], 0, 12)
         b.ico((0, 0, 1.62), .175, 0, 4, (.95, .92, 1.08)); b.ico((.168, 0, 1.60), .026, 0, 2, (1, .9, 1))
@@ -361,7 +361,7 @@ class Person:
         for i, sd in enumerate((-1, 1)):                                          # legs reach the ground from the hip, knees bend forward
             fx, fz, pt = feet[i]; a, b = _ik(fx - hx, ANKLE + fz - hz, LEG, LEG, 1); kx, kz = hx - LEG * s(a), hz - LEG * math.cos(a); y0, y1 = sd * .088, sd * wide; self.th[i].location = (hx, y0, hz); self.th[i].rotation_euler = (math.asin((y1 - y0) / 2 / LEG), a, 0); self.sh[i].location = (kx, (y0 + y1) / 2, kz); self.sh[i].rotation_euler = (math.asin((y1 - y0) / 2 / LEG), b, 0)
             self.ft[i].location = (kx - LEG * s(b), y1, kz - LEG * math.cos(b)); self.ft[i].rotation_euler = (0, pt, sd * .10); knee.append((kx + .03, kz + .085)); far += [(kx - hx) * min(1, D / max(hz - kz, .01))] + ([(kx - hx) - s(b) * max(0, D - hz + kz) / max(math.cos(b), .5)] if hz - kz < D else [])
-        fo, ba = max(far), min(far); mid, half = (fo + ba) / 2, (fo - ba) / 2 + .09; q = min(1.0, (.13 if x == "sit" else .245 if x == "plant" else hz - .035) / (HIP - hem)); self.skirt.location = (hx, 0, hz + HIP - .762); self.skirt.rotation_euler = (0, -math.atan2(mid, D) * .9 if x != "sit" else 0, tw * .5); self.skirt.scale = (1.0 if x == "sit" else min(max(1.0, half / (rb - .01)), 1.25), 1.0, q)
+        fo, ba = max(far), min(far); mid, half = (fo + ba) / 2, (fo - ba) / 2 + .09; q = min(1.0, (.13 if x == "sit" else .245 if x == "plant" else hz - .035) / (HIP - hem)); self.skirt.location = (hx, 0, hz + HIP - .762); self.skirt.rotation_euler = (0, -math.atan2(mid, D) * .9 if x != "sit" else 0, tw * .5); self.skirt.scale = (.80, .74, q) if x == "sit" else (min(max(1.0, half / (rb - .01)), 1.25), 1.0, q)
         H = []; cl, sl, ct, st = math.cos(lean), s(lean), math.cos(tw), s(tw)
         for i, sd in enumerate((-1, 1)):
             y = sd * self.w; X = .47 * sl; S0 = Vector((hx + X * ct - y * st, X * st + y * ct, hz + HIP - .762 + .47 * cl)); h = knee[i] if hand[i] == "knee" else hand[i]

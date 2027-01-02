@@ -360,7 +360,7 @@ def f21(D, a):                                    # herbs, well, sewer trench
 
 
 def f24(D, a):                                    # one old tree
-    s = Set(D, "dusk", (60, 24), "stumps", 8, 5000, 30, 10); o = s.put(A.tree_broad(3), 0, 9, .5, 1.7); p = s.person(1.9, 6.9, 2.2, "idle", 61, True)
+    s = Set(D, "dusk", (60, 24), "stumps", 8, 5000, 30, 10); o = s.put(A.tree_broad(3), 0, 9, .5, 1.7); p = s.person(*((-2.3, 7.4, .9) if a else (1.9, 6.9, 2.2)), "idle", 61, True)
     s.fn.append(lambda t: setattr(o, "rotation_euler", (.012 * math.sin(t * 1.3), .02 * math.sin(t * .9), .5))); return s.cam(*[((0, (-6, -7.5, 1.0), (0, 9, 4.5), 27, 3), (1, (-3, -8.5, 1.2), (0, 9, 4.8), 27, 3)), ((0, (-3.4, 2.4, 1.4), (-1.9, 7.8, 1.5), 34, 2.2), (1, (-4.6, -1.0, 1.8), (-1.2, 8, 2.8), 30, 2.6))][a])
 
 
