@@ -244,14 +244,25 @@
     "power"
    ],
    "engine": "civ",
-   "status": "planned",
+   "status": "simulating",
    "youtube_id": null,
-   "history": [],
+   "history": [
+    [
+     "2027-01-02T02:38:50Z",
+     "full",
+     "researching"
+    ],
+    [
+     "2027-01-02T02:38:50Z",
+     "full",
+     "simulating"
+    ]
+   ],
    "cuts": [
     {
      "id": "full",
      "kind": "long",
-     "status": "planned",
+     "status": "simulating",
      "youtube_id": null
     }
    ]

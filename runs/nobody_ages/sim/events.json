@@ -1,0 +1,3708 @@
+[
+{
+"year": 0,
+"kind": "landing",
+"weight": 1.0,
+"pop": 100,
+"women": 50,
+"children": 24
+},
+{
+"year": 36,
+"kind": "epidemic",
+"weight": 0.126,
+"killed": 43,
+"before": 340,
+"towns": 1,
+"source": 0,
+"fatality": 0.196
+},
+{
+"year": 41,
+"kind": "epidemic",
+"weight": 0.11,
+"killed": 36,
+"before": 326,
+"towns": 1,
+"source": 0,
+"fatality": 0.201
+},
+{
+"year": 42,
+"kind": "wildfire",
+"weight": 0.228,
+"forest_lost": 0.128,
+"y": 35,
+"x": 25,
+"radius": 13.1
+},
+{
+"year": 45,
+"kind": "storm",
+"weight": 0.206,
+"killed": 7,
+"before": 330
+},
+{
+"year": 58,
+"kind": "founding",
+"weight": 0.25,
+"settlement": 1,
+"parent": 0,
+"settlers": 99
+},
+{
+"year": 64,
+"kind": "founding",
+"weight": 0.2,
+"settlement": 2,
+"parent": 0,
+"settlers": 86
+},
+{
+"year": 69,
+"kind": "discovery",
+"weight": 0.187,
+"tech": "herbs",
+"label": "Herbal medicine",
+"settlement": 0,
+"need": "disease",
+"pop": 503
+},
+{
+"year": 69,
+"kind": "population",
+"weight": 0.2,
+"pop": 500
+},
+{
+"year": 71,
+"kind": "founding",
+"weight": 0.175,
+"settlement": 3,
+"parent": 0,
+"settlers": 55
+},
+{
+"year": 73,
+"kind": "founding",
+"weight": 0.16,
+"settlement": 4,
+"parent": 0,
+"settlers": 41
+},
+{
+"year": 76,
+"kind": "founding",
+"weight": 0.15,
+"settlement": 5,
+"parent": 0,
+"settlers": 47
+},
+{
+"year": 88,
+"kind": "founding",
+"weight": 0.143,
+"settlement": 6,
+"parent": 0,
+"settlers": 39
+},
+{
+"year": 98,
+"kind": "population",
+"weight": 0.2,
+"pop": 1000
+},
+{
+"year": 105,
+"kind": "founding",
+"weight": 0.138,
+"settlement": 7,
+"parent": 2,
+"settlers": 37
+},
+{
+"year": 106,
+"kind": "epidemic",
+"weight": 0.286,
+"killed": 331,
+"before": 1159,
+"towns": 8,
+"source": 1,
+"fatality": 0.292
+},
+{
+"year": 108,
+"kind": "discovery",
+"weight": 0.17,
+"tech": "rafts",
+"label": "Rafts",
+"settlement": 5,
+"need": "play",
+"pop": 937
+},
+{
+"year": 112,
+"kind": "founding",
+"weight": 0.133,
+"settlement": 8,
+"parent": 0,
+"settlers": 29
+},
+{
+"year": 117,
+"kind": "founding",
+"weight": 0.13,
+"settlement": 9,
+"parent": 1,
+"settlers": 42
+},
+{
+"year": 124,
+"kind": "founding",
+"weight": 0.127,
+"settlement": 10,
+"parent": 2,
+"settlers": 38
+},
+{
+"year": 124,
+"kind": "founding",
+"weight": 0.125,
+"settlement": 11,
+"parent": 4,
+"settlers": 51
+},
+{
+"year": 131,
+"kind": "founding",
+"weight": 0.123,
+"settlement": 12,
+"parent": 1,
+"settlers": 46
+},
+{
+"year": 132,
+"kind": "founding",
+"weight": 0.121,
+"settlement": 13,
+"parent": 2,
+"settlers": 52
+},
+{
+"year": 132,
+"kind": "storm",
+"weight": 0.212,
+"killed": 37,
+"before": 1647
+},
+{
+"year": 137,
+"kind": "war",
+"weight": 0.251,
+"killed": 46,
+"before": 1818,
+"a": 1,
+"b": 4,
+"first": true
+},
+{
+"year": 138,
+"kind": "storm",
+"weight": 0.221,
+"killed": 44,
+"before": 1823
+},
+{
+"year": 139,
+"kind": "founding",
+"weight": 0.12,
+"settlement": 14,
+"parent": 4,
+"settlers": 28
+},
+{
+"year": 144,
+"kind": "founding",
+"weight": 0.119,
+"settlement": 15,
+"parent": 0,
+"settlers": 24
+},
+{
+"year": 151,
+"kind": "founding",
+"weight": 0.118,
+"settlement": 16,
+"parent": 1,
+"settlers": 35
+},
+{
+"year": 153,
+"kind": "founding",
+"weight": 0.117,
+"settlement": 17,
+"parent": 5,
+"settlers": 31
+},
+{
+"year": 154,
+"kind": "founding",
+"weight": 0.116,
+"settlement": 18,
+"parent": 4,
+"settlers": 29
+},
+{
+"year": 156,
+"kind": "founding",
+"weight": 0.115,
+"settlement": 19,
+"parent": 5,
+"settlers": 17
+},
+{
+"year": 158,
+"kind": "founding",
+"weight": 0.114,
+"settlement": 20,
+"parent": 3,
+"settlers": 53
+},
+{
+"year": 161,
+"kind": "founding",
+"weight": 0.114,
+"settlement": 21,
+"parent": 4,
+"settlers": 24
+},
+{
+"year": 168,
+"kind": "epidemic",
+"weight": 0.197,
+"killed": 665,
+"before": 3376,
+"towns": 22,
+"source": 3,
+"fatality": 0.223
+},
+{
+"year": 168,
+"kind": "founding",
+"weight": 0.113,
+"settlement": 22,
+"parent": 2,
+"settlers": 43
+},
+{
+"year": 168,
+"kind": "founding",
+"weight": 0.113,
+"settlement": 23,
+"parent": 4,
+"settlers": 26
+},
+{
+"year": 168,
+"kind": "discovery",
+"weight": 0.167,
+"tech": "carpentry",
+"label": "Carpentry",
+"settlement": 4,
+"need": "timber",
+"pop": 2821
+},
+{
+"year": 169,
+"kind": "war",
+"weight": 0.161,
+"killed": 8,
+"before": 2916,
+"a": 4,
+"b": 18,
+"first": false
+},
+{
+"year": 170,
+"kind": "forest",
+"weight": 0.35,
+"remaining": 0.75,
+"pop": 2973
+},
+{
+"year": 171,
+"kind": "founding",
+"weight": 0.112,
+"settlement": 24,
+"parent": 1,
+"settlers": 48
+},
+{
+"year": 181,
+"kind": "founding",
+"weight": 0.112,
+"settlement": 25,
+"parent": 5,
+"settlers": 24
+},
+{
+"year": 183,
+"kind": "founding",
+"weight": 0.111,
+"settlement": 26,
+"parent": 9,
+"settlers": 34
+},
+{
+"year": 184,
+"kind": "war",
+"weight": 0.172,
+"killed": 24,
+"before": 4277,
+"a": 2,
+"b": 3,
+"first": false
+},
+{
+"year": 188,
+"kind": "founding",
+"weight": 0.111,
+"settlement": 27,
+"parent": 22,
+"settlers": 19
+},
+{
+"year": 191,
+"kind": "population",
+"weight": 0.2,
+"pop": 5000
+},
+{
+"year": 193,
+"kind": "war",
+"weight": 0.193,
+"killed": 56,
+"before": 5246,
+"a": 1,
+"b": 9,
+"first": false
+},
+{
+"year": 202,
+"kind": "war",
+"weight": 0.165,
+"killed": 23,
+"before": 6271,
+"a": 4,
+"b": 18,
+"first": false
+},
+{
+"year": 204,
+"kind": "war",
+"weight": 0.151,
+"killed": 2,
+"before": 6534,
+"a": 5,
+"b": 10,
+"first": false
+},
+{
+"year": 210,
+"kind": "founding",
+"weight": 0.11,
+"settlement": 28,
+"parent": 6,
+"settlers": 35
+},
+{
+"year": 213,
+"kind": "founding",
+"weight": 0.11,
+"settlement": 29,
+"parent": 20,
+"settlers": 66
+},
+{
+"year": 216,
+"kind": "forest",
+"weight": 0.45,
+"remaining": 0.5,
+"pop": 8330
+},
+{
+"year": 221,
+"kind": "epidemic",
+"weight": 0.088,
+"killed": 765,
+"before": 8727,
+"towns": 29,
+"source": 11,
+"fatality": 0.1
+},
+{
+"year": 221,
+"kind": "founding",
+"weight": 0.11,
+"settlement": 30,
+"parent": 7,
+"settlers": 85
+},
+{
+"year": 227,
+"kind": "founding",
+"weight": 0.109,
+"settlement": 31,
+"parent": 25,
+"settlers": 55
+},
+{
+"year": 231,
+"kind": "population",
+"weight": 0.2,
+"pop": 10000
+},
+{
+"year": 235,
+"kind": "war",
+"weight": 0.163,
+"killed": 34,
+"before": 10564,
+"a": 2,
+"b": 10,
+"first": false
+},
+{
+"year": 237,
+"kind": "war",
+"weight": 0.168,
+"killed": 49,
+"before": 10871,
+"a": 1,
+"b": 4,
+"first": false
+},
+{
+"year": 245,
+"kind": "war",
+"weight": 0.193,
+"killed": 129,
+"before": 11888,
+"a": 22,
+"b": 27,
+"first": false
+},
+{
+"year": 248,
+"kind": "war",
+"weight": 0.173,
+"killed": 69,
+"before": 11927,
+"a": 1,
+"b": 14,
+"first": false
+},
+{
+"year": 251,
+"kind": "war",
+"weight": 0.186,
+"killed": 110,
+"before": 12324,
+"a": 19,
+"b": 29,
+"first": false
+},
+{
+"year": 253,
+"kind": "discovery",
+"weight": 0.175,
+"tech": "ceramics",
+"label": "Ceramics",
+"settlement": 11,
+"need": "play",
+"pop": 12444
+},
+{
+"year": 254,
+"kind": "war",
+"weight": 0.162,
+"killed": 39,
+"before": 12557,
+"a": 20,
+"b": 27,
+"first": false
+},
+{
+"year": 260,
+"kind": "war",
+"weight": 0.16,
+"killed": 34,
+"before": 13109,
+"a": 7,
+"b": 30,
+"first": false
+},
+{
+"year": 261,
+"kind": "epidemic",
+"weight": 0.046,
+"killed": 587,
+"before": 12788,
+"towns": 32,
+"source": 23,
+"fatality": 0.134
+},
+{
+"year": 264,
+"kind": "war",
+"weight": 0.171,
+"killed": 67,
+"before": 12991,
+"a": 3,
+"b": 5,
+"first": false
+},
+{
+"year": 265,
+"kind": "war",
+"weight": 0.184,
+"killed": 112,
+"before": 13059,
+"a": 20,
+"b": 24,
+"first": false
+},
+{
+"year": 267,
+"kind": "war",
+"weight": 0.181,
+"killed": 103,
+"before": 13167,
+"a": 2,
+"b": 3,
+"first": false
+},
+{
+"year": 270,
+"kind": "war",
+"weight": 0.161,
+"killed": 37,
+"before": 13317,
+"a": 10,
+"b": 17,
+"first": false
+},
+{
+"year": 270,
+"kind": "war",
+"weight": 0.19,
+"killed": 133,
+"before": 13280,
+"a": 12,
+"b": 21,
+"first": false
+},
+{
+"year": 272,
+"kind": "war",
+"weight": 0.178,
+"killed": 94,
+"before": 13357,
+"a": 19,
+"b": 31,
+"first": false
+},
+{
+"year": 274,
+"kind": "war",
+"weight": 0.164,
+"killed": 46,
+"before": 13468,
+"a": 0,
+"b": 6,
+"first": false
+},
+{
+"year": 275,
+"kind": "war",
+"weight": 0.163,
+"killed": 45,
+"before": 13521,
+"a": 11,
+"b": 24,
+"first": false
+},
+{
+"year": 279,
+"kind": "war",
+"weight": 0.167,
+"killed": 58,
+"before": 13776,
+"a": 7,
+"b": 30,
+"first": false
+},
+{
+"year": 279,
+"kind": "war",
+"weight": 0.179,
+"killed": 99,
+"before": 13718,
+"a": 8,
+"b": 25,
+"first": false
+},
+{
+"year": 280,
+"kind": "war",
+"weight": 0.169,
+"killed": 66,
+"before": 13657,
+"a": 1,
+"b": 18,
+"first": false
+},
+{
+"year": 282,
+"kind": "war",
+"weight": 0.174,
+"killed": 81,
+"before": 13781,
+"a": 9,
+"b": 16,
+"first": false
+},
+{
+"year": 283,
+"kind": "war",
+"weight": 0.17,
+"killed": 69,
+"before": 13764,
+"a": 6,
+"b": 28,
+"first": false
+},
+{
+"year": 285,
+"kind": "war",
+"weight": 0.158,
+"killed": 28,
+"before": 13891,
+"a": 23,
+"b": 26,
+"first": false
+},
+{
+"year": 285,
+"kind": "forest",
+"weight": 0.55,
+"remaining": 0.25,
+"pop": 13863
+},
+{
+"year": 286,
+"kind": "epidemic",
+"weight": 0.035,
+"killed": 470,
+"before": 13534,
+"towns": 32,
+"source": 9,
+"fatality": 0.052
+},
+{
+"year": 287,
+"kind": "war",
+"weight": 0.195,
+"killed": 152,
+"before": 13605,
+"a": 8,
+"b": 30,
+"first": false
+},
+{
+"year": 291,
+"kind": "war",
+"weight": 0.175,
+"killed": 88,
+"before": 13828,
+"a": 13,
+"b": 30,
+"first": false
+},
+{
+"year": 299,
+"kind": "epidemic",
+"weight": 0.048,
+"killed": 668,
+"before": 13927,
+"towns": 32,
+"source": 24,
+"fatality": 0.204
+},
+{
+"year": 299,
+"kind": "discovery",
+"weight": 0.177,
+"tech": "ritual",
+"label": "Shared ritual",
+"settlement": 31,
+"need": "conflict",
+"pop": 13712
+},
+{
+"year": 299,
+"kind": "war",
+"weight": 0.161,
+"killed": 38,
+"before": 13712,
+"a": 1,
+"b": 4,
+"first": false
+},
+{
+"year": 300,
+"kind": "war",
+"weight": 0.158,
+"killed": 28,
+"before": 13816,
+"a": 22,
+"b": 23,
+"first": false
+},
+{
+"year": 302,
+"kind": "war",
+"weight": 0.159,
+"killed": 33,
+"before": 14042,
+"a": 6,
+"b": 20,
+"first": false
+},
+{
+"year": 303,
+"kind": "discovery",
+"weight": 0.2,
+"tech": "wells",
+"label": "Covered wells",
+"settlement": 27,
+"need": "disease",
+"pop": 14100
+},
+{
+"year": 303,
+"kind": "war",
+"weight": 0.16,
+"killed": 34,
+"before": 14100,
+"a": 12,
+"b": 29,
+"first": false
+},
+{
+"year": 304,
+"kind": "war",
+"weight": 0.154,
+"killed": 14,
+"before": 14156,
+"a": 13,
+"b": 17,
+"first": false
+},
+{
+"year": 307,
+"kind": "war",
+"weight": 0.197,
+"killed": 171,
+"before": 14427,
+"a": 16,
+"b": 28,
+"first": false
+},
+{
+"year": 309,
+"kind": "epidemic",
+"weight": 0.088,
+"killed": 1237,
+"before": 13980,
+"towns": 32,
+"source": 24,
+"fatality": 0.263
+},
+{
+"year": 309,
+"kind": "war",
+"weight": 0.168,
+"killed": 59,
+"before": 13118,
+"a": 16,
+"b": 21,
+"first": false
+},
+{
+"year": 312,
+"kind": "war",
+"weight": 0.176,
+"killed": 89,
+"before": 13554,
+"a": 22,
+"b": 23,
+"first": false
+},
+{
+"year": 312,
+"kind": "uprising",
+"weight": 0.227,
+"settlement": 10,
+"killed": 12,
+"before": 450,
+"council_age": 167,
+"founders": 0,
+"locked": 0.362,
+"first": true
+},
+{
+"year": 314,
+"kind": "war",
+"weight": 0.167,
+"killed": 59,
+"before": 13703,
+"a": 19,
+"b": 29,
+"first": false
+},
+{
+"year": 317,
+"kind": "epidemic",
+"weight": 0.054,
+"killed": 734,
+"before": 13690,
+"towns": 32,
+"source": 7,
+"fatality": 0.252
+},
+{
+"year": 317,
+"kind": "war",
+"weight": 0.169,
+"killed": 62,
+"before": 13354,
+"a": 15,
+"b": 31,
+"first": false
+},
+{
+"year": 319,
+"kind": "war",
+"weight": 0.161,
+"killed": 37,
+"before": 13611,
+"a": 26,
+"b": 27,
+"first": false
+},
+{
+"year": 322,
+"kind": "war",
+"weight": 0.192,
+"killed": 145,
+"before": 13971,
+"a": 3,
+"b": 14,
+"first": false
+},
+{
+"year": 322,
+"kind": "war",
+"weight": 0.188,
+"killed": 130,
+"before": 13826,
+"a": 8,
+"b": 15,
+"first": false
+},
+{
+"year": 323,
+"kind": "war",
+"weight": 0.156,
+"killed": 22,
+"before": 13860,
+"a": 20,
+"b": 31,
+"first": false
+},
+{
+"year": 325,
+"kind": "epidemic",
+"weight": 0.04,
+"killed": 548,
+"before": 13644,
+"towns": 32,
+"source": 25,
+"fatality": 0.222
+},
+{
+"year": 332,
+"kind": "war",
+"weight": 0.183,
+"killed": 118,
+"before": 14164,
+"a": 8,
+"b": 30,
+"first": false
+},
+{
+"year": 333,
+"kind": "war",
+"weight": 0.16,
+"killed": 37,
+"before": 14205,
+"a": 5,
+"b": 17,
+"first": false
+},
+{
+"year": 333,
+"kind": "war",
+"weight": 0.164,
+"killed": 48,
+"before": 14168,
+"a": 22,
+"b": 27,
+"first": false
+},
+{
+"year": 335,
+"kind": "war",
+"weight": 0.157,
+"killed": 26,
+"before": 14330,
+"a": 1,
+"b": 3,
+"first": false
+},
+{
+"year": 336,
+"kind": "war",
+"weight": 0.191,
+"killed": 147,
+"before": 14449,
+"a": 4,
+"b": 9,
+"first": false
+},
+{
+"year": 336,
+"kind": "war",
+"weight": 0.191,
+"killed": 147,
+"before": 14302,
+"a": 8,
+"b": 12,
+"first": false
+},
+{
+"year": 337,
+"kind": "war",
+"weight": 0.178,
+"killed": 100,
+"before": 14250,
+"a": 21,
+"b": 22,
+"first": false
+},
+{
+"year": 337,
+"kind": "war",
+"weight": 0.167,
+"killed": 59,
+"before": 14150,
+"a": 23,
+"b": 28,
+"first": false
+},
+{
+"year": 338,
+"kind": "epidemic",
+"weight": 0.117,
+"killed": 1608,
+"before": 13787,
+"towns": 32,
+"source": 24,
+"fatality": 0.22
+},
+{
+"year": 344,
+"kind": "war",
+"weight": 0.17,
+"killed": 68,
+"before": 13611,
+"a": 7,
+"b": 13,
+"first": false
+},
+{
+"year": 346,
+"kind": "war",
+"weight": 0.197,
+"killed": 164,
+"before": 13833,
+"a": 24,
+"b": 28,
+"first": false
+},
+{
+"year": 350,
+"kind": "war",
+"weight": 0.151,
+"killed": 4,
+"before": 14069,
+"a": 20,
+"b": 29,
+"first": false
+},
+{
+"year": 353,
+"kind": "war",
+"weight": 0.158,
+"killed": 27,
+"before": 14376,
+"a": 11,
+"b": 23,
+"first": false
+},
+{
+"year": 353,
+"kind": "storm",
+"weight": 0.128,
+"killed": 79,
+"before": 14349
+},
+{
+"year": 359,
+"kind": "war",
+"weight": 0.175,
+"killed": 93,
+"before": 14854,
+"a": 2,
+"b": 10,
+"first": false
+},
+{
+"year": 365,
+"kind": "epidemic",
+"weight": 0.063,
+"killed": 930,
+"before": 14766,
+"towns": 32,
+"source": 20,
+"fatality": 0.098
+},
+{
+"year": 366,
+"kind": "war",
+"weight": 0.172,
+"killed": 80,
+"before": 14299,
+"a": 6,
+"b": 14,
+"first": false
+},
+{
+"year": 367,
+"kind": "war",
+"weight": 0.181,
+"killed": 111,
+"before": 14350,
+"a": 0,
+"b": 2,
+"first": false
+},
+{
+"year": 368,
+"kind": "war",
+"weight": 0.164,
+"killed": 50,
+"before": 14391,
+"a": 19,
+"b": 31,
+"first": false
+},
+{
+"year": 371,
+"kind": "war",
+"weight": 0.204,
+"killed": 200,
+"before": 14720,
+"a": 19,
+"b": 20,
+"first": false
+},
+{
+"year": 371,
+"kind": "war",
+"weight": 0.193,
+"killed": 156,
+"before": 14520,
+"a": 22,
+"b": 23,
+"first": false
+},
+{
+"year": 375,
+"kind": "war",
+"weight": 0.199,
+"killed": 181,
+"before": 14659,
+"a": 13,
+"b": 25,
+"first": false
+},
+{
+"year": 377,
+"kind": "war",
+"weight": 0.174,
+"killed": 89,
+"before": 14638,
+"a": 3,
+"b": 12,
+"first": false
+},
+{
+"year": 379,
+"kind": "epidemic",
+"weight": 0.062,
+"killed": 892,
+"before": 14304,
+"towns": 32,
+"source": 18,
+"fatality": 0.258
+},
+{
+"year": 380,
+"kind": "war",
+"weight": 0.18,
+"killed": 105,
+"before": 13994,
+"a": 11,
+"b": 16,
+"first": false
+},
+{
+"year": 384,
+"kind": "epidemic",
+"weight": 0.042,
+"killed": 583,
+"before": 13925,
+"towns": 32,
+"source": 4,
+"fatality": 0.174
+},
+{
+"year": 384,
+"kind": "war",
+"weight": 0.159,
+"killed": 30,
+"before": 13749,
+"a": 13,
+"b": 31,
+"first": false
+},
+{
+"year": 384,
+"kind": "war",
+"weight": 0.176,
+"killed": 88,
+"before": 13719,
+"a": 19,
+"b": 31,
+"first": false
+},
+{
+"year": 385,
+"kind": "war",
+"weight": 0.153,
+"killed": 10,
+"before": 13813,
+"a": 6,
+"b": 24,
+"first": false
+},
+{
+"year": 385,
+"kind": "war",
+"weight": 0.161,
+"killed": 39,
+"before": 13803,
+"a": 7,
+"b": 25,
+"first": false
+},
+{
+"year": 388,
+"kind": "discovery",
+"weight": 0.2,
+"tech": "tally",
+"label": "Tally marks",
+"settlement": 23,
+"need": "crowding",
+"pop": 14164
+},
+{
+"year": 388,
+"kind": "uprising",
+"weight": 0.268,
+"settlement": 6,
+"killed": 15,
+"before": 222,
+"council_age": 170,
+"founders": 0,
+"locked": 0.352,
+"first": false
+},
+{
+"year": 396,
+"kind": "war",
+"weight": 0.187,
+"killed": 139,
+"before": 14967,
+"a": 21,
+"b": 28,
+"first": false
+},
+{
+"year": 396,
+"kind": "last_founder",
+"weight": 1.0,
+"id": 62,
+"woman": true,
+"age": 34,
+"died": 396,
+"cause": "sickness",
+"children": 17,
+"seat_years": 199,
+"lived": 429
+},
+{
+"year": 401,
+"kind": "war",
+"weight": 0.16,
+"killed": 37,
+"before": 15193,
+"a": 2,
+"b": 7,
+"first": false
+},
+{
+"year": 405,
+"kind": "war",
+"weight": 0.153,
+"killed": 13,
+"before": 15410,
+"a": 24,
+"b": 27,
+"first": false
+},
+{
+"year": 406,
+"kind": "epidemic",
+"weight": 0.072,
+"killed": 1078,
+"before": 15032,
+"towns": 32,
+"source": 21,
+"fatality": 0.164
+},
+{
+"year": 410,
+"kind": "war",
+"weight": 0.169,
+"killed": 70,
+"before": 14864,
+"a": 25,
+"b": 31,
+"first": false
+},
+{
+"year": 411,
+"kind": "war",
+"weight": 0.156,
+"killed": 24,
+"before": 14878,
+"a": 0,
+"b": 2,
+"first": false
+},
+{
+"year": 412,
+"kind": "discovery",
+"weight": 0.208,
+"tech": "masonry",
+"label": "Stone masonry",
+"settlement": 20,
+"need": "timber",
+"pop": 14999
+},
+{
+"year": 415,
+"kind": "war",
+"weight": 0.175,
+"killed": 97,
+"before": 15395,
+"a": 15,
+"b": 31,
+"first": false
+},
+{
+"year": 417,
+"kind": "war",
+"weight": 0.159,
+"killed": 33,
+"before": 15502,
+"a": 4,
+"b": 11,
+"first": false
+},
+{
+"year": 418,
+"kind": "war",
+"weight": 0.17,
+"killed": 80,
+"before": 15627,
+"a": 19,
+"b": 22,
+"first": false
+},
+{
+"year": 420,
+"kind": "war",
+"weight": 0.157,
+"killed": 29,
+"before": 15887,
+"a": 12,
+"b": 29,
+"first": false
+},
+{
+"year": 422,
+"kind": "war",
+"weight": 0.159,
+"killed": 36,
+"before": 16412,
+"a": 1,
+"b": 18,
+"first": false
+},
+{
+"year": 425,
+"kind": "epidemic",
+"weight": 0.051,
+"killed": 858,
+"before": 16747,
+"towns": 32,
+"source": 19,
+"fatality": 0.098
+},
+{
+"year": 425,
+"kind": "war",
+"weight": 0.162,
+"killed": 49,
+"before": 16558,
+"a": 3,
+"b": 10,
+"first": false
+},
+{
+"year": 435,
+"kind": "war",
+"weight": 0.165,
+"killed": 74,
+"before": 19976,
+"a": 15,
+"b": 25,
+"first": false
+},
+{
+"year": 441,
+"kind": "war",
+"weight": 0.168,
+"killed": 95,
+"before": 21315,
+"a": 19,
+"b": 31,
+"first": false
+},
+{
+"year": 443,
+"kind": "war",
+"weight": 0.166,
+"killed": 86,
+"before": 21635,
+"a": 11,
+"b": 21,
+"first": false
+},
+{
+"year": 445,
+"kind": "epidemic",
+"weight": 0.125,
+"killed": 2655,
+"before": 21275,
+"towns": 32,
+"source": 30,
+"fatality": 0.321
+},
+{
+"year": 448,
+"kind": "war",
+"weight": 0.177,
+"killed": 136,
+"before": 20350,
+"a": 5,
+"b": 30,
+"first": false
+},
+{
+"year": 450,
+"kind": "war",
+"weight": 0.173,
+"killed": 120,
+"before": 20668,
+"a": 13,
+"b": 30,
+"first": false
+},
+{
+"year": 451,
+"kind": "war",
+"weight": 0.158,
+"killed": 41,
+"before": 20828,
+"a": 19,
+"b": 20,
+"first": false
+},
+{
+"year": 454,
+"kind": "war",
+"weight": 0.183,
+"killed": 179,
+"before": 21604,
+"a": 7,
+"b": 10,
+"first": false
+},
+{
+"year": 455,
+"kind": "wildfire",
+"weight": 0.131,
+"forest_lost": 0.031,
+"y": 40,
+"x": 25,
+"radius": 3.4
+},
+{
+"year": 462,
+"kind": "discovery",
+"weight": 0.233,
+"tech": "replant",
+"label": "Forest replanting",
+"settlement": 8,
+"need": "timber",
+"pop": 22661
+},
+{
+"year": 462,
+"kind": "war",
+"weight": 0.163,
+"killed": 75,
+"before": 22661,
+"a": 5,
+"b": 30,
+"first": false
+},
+{
+"year": 464,
+"kind": "storm",
+"weight": 0.116,
+"killed": 74,
+"before": 22931
+},
+{
+"year": 465,
+"kind": "war",
+"weight": 0.167,
+"killed": 96,
+"before": 23041,
+"a": 16,
+"b": 23,
+"first": false
+},
+{
+"year": 470,
+"kind": "war",
+"weight": 0.157,
+"killed": 43,
+"before": 23531,
+"a": 15,
+"b": 25,
+"first": false
+},
+{
+"year": 472,
+"kind": "epidemic",
+"weight": 0.035,
+"killed": 805,
+"before": 23144,
+"towns": 32,
+"source": 14,
+"fatality": 0.109
+},
+{
+"year": 479,
+"kind": "war",
+"weight": 0.166,
+"killed": 99,
+"before": 24357,
+"a": 0,
+"b": 1,
+"first": false
+},
+{
+"year": 480,
+"kind": "war",
+"weight": 0.191,
+"killed": 252,
+"before": 24433,
+"a": 8,
+"b": 15,
+"first": false
+},
+{
+"year": 480,
+"kind": "war",
+"weight": 0.165,
+"killed": 93,
+"before": 24181,
+"a": 19,
+"b": 22,
+"first": false
+},
+{
+"year": 481,
+"kind": "war",
+"weight": 0.201,
+"killed": 309,
+"before": 24298,
+"a": 10,
+"b": 30,
+"first": false
+},
+{
+"year": 483,
+"kind": "war",
+"weight": 0.173,
+"killed": 138,
+"before": 24338,
+"a": 25,
+"b": 30,
+"first": false
+},
+{
+"year": 486,
+"kind": "war",
+"weight": 0.161,
+"killed": 66,
+"before": 24638,
+"a": 13,
+"b": 17,
+"first": false
+},
+{
+"year": 489,
+"kind": "population",
+"weight": 0.2,
+"pop": 25000
+},
+{
+"year": 490,
+"kind": "war",
+"weight": 0.176,
+"killed": 165,
+"before": 25182,
+"a": 20,
+"b": 24,
+"first": false
+},
+{
+"year": 492,
+"kind": "epidemic",
+"weight": 0.066,
+"killed": 1625,
+"before": 24588,
+"towns": 32,
+"source": 1,
+"fatality": 0.115
+},
+{
+"year": 493,
+"kind": "war",
+"weight": 0.175,
+"killed": 149,
+"before": 23887,
+"a": 3,
+"b": 14,
+"first": false
+},
+{
+"year": 494,
+"kind": "discovery",
+"weight": 0.267,
+"tech": "writing",
+"label": "Writing",
+"settlement": 19,
+"need": "crowding",
+"pop": 24017
+},
+{
+"year": 495,
+"kind": "war",
+"weight": 0.169,
+"killed": 116,
+"before": 24297,
+"a": 2,
+"b": 3,
+"first": false
+},
+{
+"year": 495,
+"kind": "war",
+"weight": 0.17,
+"killed": 122,
+"before": 24181,
+"a": 19,
+"b": 29,
+"first": false
+},
+{
+"year": 495,
+"kind": "wildfire",
+"weight": 0.186,
+"forest_lost": 0.086,
+"y": 61,
+"x": 49,
+"radius": 7.0
+},
+{
+"year": 496,
+"kind": "war",
+"weight": 0.162,
+"killed": 71,
+"before": 24262,
+"a": 12,
+"b": 20,
+"first": false
+},
+{
+"year": 497,
+"kind": "war",
+"weight": 0.17,
+"killed": 122,
+"before": 24419,
+"a": 6,
+"b": 21,
+"first": false
+},
+{
+"year": 499,
+"kind": "war",
+"weight": 0.157,
+"killed": 41,
+"before": 24715,
+"a": 5,
+"b": 10,
+"first": false
+},
+{
+"year": 502,
+"kind": "storm",
+"weight": 0.158,
+"killed": 292,
+"before": 25178
+},
+{
+"year": 503,
+"kind": "war",
+"weight": 0.166,
+"killed": 99,
+"before": 24985,
+"a": 11,
+"b": 23,
+"first": false
+},
+{
+"year": 506,
+"kind": "epidemic",
+"weight": 0.048,
+"killed": 1192,
+"before": 24582,
+"towns": 32,
+"source": 13,
+"fatality": 0.354
+},
+{
+"year": 507,
+"kind": "war",
+"weight": 0.196,
+"killed": 282,
+"before": 24399,
+"a": 9,
+"b": 11,
+"first": false
+},
+{
+"year": 509,
+"kind": "war",
+"weight": 0.168,
+"killed": 112,
+"before": 24578,
+"a": 4,
+"b": 9,
+"first": false
+},
+{
+"year": 510,
+"kind": "war",
+"weight": 0.19,
+"killed": 248,
+"before": 24718,
+"a": 1,
+"b": 14,
+"first": false
+},
+{
+"year": 511,
+"kind": "epidemic",
+"weight": 0.044,
+"killed": 1046,
+"before": 23954,
+"towns": 32,
+"source": 29,
+"fatality": 0.116
+},
+{
+"year": 514,
+"kind": "war",
+"weight": 0.174,
+"killed": 149,
+"before": 24444,
+"a": 25,
+"b": 31,
+"first": false
+},
+{
+"year": 515,
+"kind": "wildfire",
+"weight": 0.244,
+"forest_lost": 0.144,
+"y": 45,
+"x": 55,
+"radius": 12.0
+},
+{
+"year": 519,
+"kind": "war",
+"weight": 0.17,
+"killed": 129,
+"before": 25459,
+"a": 21,
+"b": 23,
+"first": false
+},
+{
+"year": 519,
+"kind": "war",
+"weight": 0.168,
+"killed": 115,
+"before": 25330,
+"a": 25,
+"b": 30,
+"first": false
+},
+{
+"year": 527,
+"kind": "storm",
+"weight": 0.165,
+"killed": 348,
+"before": 26581
+},
+{
+"year": 529,
+"kind": "discovery",
+"weight": 0.267,
+"tech": "copper",
+"label": "Copper working",
+"settlement": 23,
+"need": "play",
+"pop": 26408
+},
+{
+"year": 531,
+"kind": "epidemic",
+"weight": 0.166,
+"killed": 4314,
+"before": 25999,
+"towns": 32,
+"source": 24,
+"fatality": 0.325
+},
+{
+"year": 538,
+"kind": "war",
+"weight": 0.173,
+"killed": 144,
+"before": 24725,
+"a": 0,
+"b": 2,
+"first": false
+},
+{
+"year": 539,
+"kind": "epidemic",
+"weight": 0.054,
+"killed": 1306,
+"before": 24060,
+"towns": 32,
+"source": 21,
+"fatality": 0.15
+},
+{
+"year": 541,
+"kind": "war",
+"weight": 0.174,
+"killed": 143,
+"before": 24184,
+"a": 1,
+"b": 3,
+"first": false
+},
+{
+"year": 541,
+"kind": "war",
+"weight": 0.198,
+"killed": 291,
+"before": 24041,
+"a": 7,
+"b": 15,
+"first": false
+},
+{
+"year": 542,
+"kind": "war",
+"weight": 0.175,
+"killed": 151,
+"before": 24035,
+"a": 16,
+"b": 27,
+"first": false
+},
+{
+"year": 548,
+"kind": "war",
+"weight": 0.161,
+"killed": 69,
+"before": 25175,
+"a": 21,
+"b": 27,
+"first": false
+},
+{
+"year": 551,
+"kind": "war",
+"weight": 0.183,
+"killed": 211,
+"before": 25516,
+"a": 7,
+"b": 15,
+"first": false
+},
+{
+"year": 551,
+"kind": "war",
+"weight": 0.188,
+"killed": 238,
+"before": 25305,
+"a": 11,
+"b": 16,
+"first": false
+},
+{
+"year": 553,
+"kind": "war",
+"weight": 0.161,
+"killed": 71,
+"before": 25481,
+"a": 7,
+"b": 13,
+"first": false
+},
+{
+"year": 558,
+"kind": "uprising",
+"weight": 0.234,
+"settlement": 18,
+"killed": 5,
+"before": 145,
+"council_age": 280,
+"founders": 0,
+"locked": 0.366,
+"first": false
+},
+{
+"year": 559,
+"kind": "war",
+"weight": 0.159,
+"killed": 59,
+"before": 26574,
+"a": 6,
+"b": 9,
+"first": false
+},
+{
+"year": 560,
+"kind": "war",
+"weight": 0.169,
+"killed": 124,
+"before": 26707,
+"a": 1,
+"b": 14,
+"first": false
+},
+{
+"year": 565,
+"kind": "war",
+"weight": 0.155,
+"killed": 37,
+"before": 27714,
+"a": 2,
+"b": 10,
+"first": false
+},
+{
+"year": 567,
+"kind": "war",
+"weight": 0.164,
+"killed": 100,
+"before": 28058,
+"a": 7,
+"b": 13,
+"first": false
+},
+{
+"year": 567,
+"kind": "war",
+"weight": 0.2,
+"killed": 348,
+"before": 27958,
+"a": 12,
+"b": 16,
+"first": false
+},
+{
+"year": 569,
+"kind": "war",
+"weight": 0.151,
+"killed": 8,
+"before": 27908,
+"a": 2,
+"b": 30,
+"first": false
+},
+{
+"year": 570,
+"kind": "epidemic",
+"weight": 0.107,
+"killed": 2933,
+"before": 27292,
+"towns": 32,
+"source": 24,
+"fatality": 0.181
+},
+{
+"year": 571,
+"kind": "war",
+"weight": 0.183,
+"killed": 209,
+"before": 25388,
+"a": 19,
+"b": 29,
+"first": false
+},
+{
+"year": 573,
+"kind": "discovery",
+"weight": 0.225,
+"tech": "council",
+"label": "Councils",
+"settlement": 0,
+"need": "conflict",
+"pop": 25859
+},
+{
+"year": 580,
+"kind": "war",
+"weight": 0.179,
+"killed": 202,
+"before": 27686,
+"a": 24,
+"b": 27,
+"first": false
+},
+{
+"year": 586,
+"kind": "war",
+"weight": 0.165,
+"killed": 109,
+"before": 28172,
+"a": 19,
+"b": 25,
+"first": false
+},
+{
+"year": 590,
+"kind": "war",
+"weight": 0.19,
+"killed": 291,
+"before": 28757,
+"a": 6,
+"b": 21,
+"first": false
+},
+{
+"year": 591,
+"kind": "war",
+"weight": 0.161,
+"killed": 80,
+"before": 28725,
+"a": 7,
+"b": 10,
+"first": false
+},
+{
+"year": 593,
+"kind": "war",
+"weight": 0.158,
+"killed": 61,
+"before": 28942,
+"a": 3,
+"b": 5,
+"first": false
+},
+{
+"year": 597,
+"kind": "war",
+"weight": 0.204,
+"killed": 396,
+"before": 29434,
+"a": 7,
+"b": 13,
+"first": false
+},
+{
+"year": 599,
+"kind": "war",
+"weight": 0.164,
+"killed": 106,
+"before": 29363,
+"a": 1,
+"b": 2,
+"first": false
+},
+{
+"year": 600,
+"kind": "epidemic",
+"weight": 0.077,
+"killed": 2216,
+"before": 28621,
+"towns": 32,
+"source": 24,
+"fatality": 0.309
+},
+{
+"year": 602,
+"kind": "war",
+"weight": 0.224,
+"killed": 515,
+"before": 27724,
+"a": 8,
+"b": 20,
+"first": false
+},
+{
+"year": 607,
+"kind": "war",
+"weight": 0.173,
+"killed": 160,
+"before": 28230,
+"a": 22,
+"b": 31,
+"first": false
+},
+{
+"year": 611,
+"kind": "war",
+"weight": 0.158,
+"killed": 61,
+"before": 28830,
+"a": 1,
+"b": 18,
+"first": false
+},
+{
+"year": 618,
+"kind": "epidemic",
+"weight": 0.038,
+"killed": 1107,
+"before": 28871,
+"towns": 32,
+"source": 22,
+"fatality": 0.086
+},
+{
+"year": 619,
+"kind": "war",
+"weight": 0.156,
+"killed": 43,
+"before": 28807,
+"a": 29,
+"b": 31,
+"first": false
+},
+{
+"year": 627,
+"kind": "epidemic",
+"weight": 0.035,
+"killed": 1023,
+"before": 29401,
+"towns": 32,
+"source": 28,
+"fatality": 0.151
+},
+{
+"year": 628,
+"kind": "war",
+"weight": 0.154,
+"killed": 29,
+"before": 29388,
+"a": 8,
+"b": 22,
+"first": false
+},
+{
+"year": 635,
+"kind": "war",
+"weight": 0.173,
+"killed": 171,
+"before": 30140,
+"a": 0,
+"b": 3,
+"first": false
+},
+{
+"year": 643,
+"kind": "war",
+"weight": 0.185,
+"killed": 272,
+"before": 30805,
+"a": 5,
+"b": 30,
+"first": false
+},
+{
+"year": 646,
+"kind": "discovery",
+"weight": 0.35,
+"tech": "iron",
+"label": "Iron",
+"settlement": 3,
+"need": "timber",
+"pop": 30548
+},
+{
+"year": 648,
+"kind": "war",
+"weight": 0.22,
+"killed": 540,
+"before": 30856,
+"a": 8,
+"b": 15,
+"first": false
+},
+{
+"year": 651,
+"kind": "war",
+"weight": 0.2,
+"killed": 382,
+"before": 30650,
+"a": 9,
+"b": 14,
+"first": false
+},
+{
+"year": 652,
+"kind": "war",
+"weight": 0.174,
+"killed": 179,
+"before": 30403,
+"a": 19,
+"b": 20,
+"first": false
+},
+{
+"year": 652,
+"kind": "war",
+"weight": 0.182,
+"killed": 243,
+"before": 30224,
+"a": 22,
+"b": 24,
+"first": false
+},
+{
+"year": 657,
+"kind": "war",
+"weight": 0.196,
+"killed": 344,
+"before": 30158,
+"a": 2,
+"b": 5,
+"first": false
+},
+{
+"year": 659,
+"kind": "war",
+"weight": 0.176,
+"killed": 193,
+"before": 30153,
+"a": 4,
+"b": 11,
+"first": false
+},
+{
+"year": 661,
+"kind": "war",
+"weight": 0.185,
+"killed": 268,
+"before": 30252,
+"a": 16,
+"b": 26,
+"first": false
+},
+{
+"year": 661,
+"kind": "war",
+"weight": 0.188,
+"killed": 284,
+"before": 29984,
+"a": 19,
+"b": 24,
+"first": false
+},
+{
+"year": 663,
+"kind": "war",
+"weight": 0.187,
+"killed": 277,
+"before": 29973,
+"a": 20,
+"b": 29,
+"first": false
+},
+{
+"year": 666,
+"kind": "war",
+"weight": 0.173,
+"killed": 170,
+"before": 30213,
+"a": 14,
+"b": 21,
+"first": false
+},
+{
+"year": 667,
+"kind": "epidemic",
+"weight": 0.039,
+"killed": 1131,
+"before": 29366,
+"towns": 32,
+"source": 21,
+"fatality": 0.114
+},
+{
+"year": 667,
+"kind": "discovery",
+"weight": 0.217,
+"tech": "sail",
+"label": "Sailing boats",
+"settlement": 11,
+"need": "play",
+"pop": 29002
+},
+{
+"year": 669,
+"kind": "war",
+"weight": 0.164,
+"killed": 105,
+"before": 29518,
+"a": 19,
+"b": 24,
+"first": false
+},
+{
+"year": 674,
+"kind": "war",
+"weight": 0.176,
+"killed": 193,
+"before": 30246,
+"a": 0,
+"b": 5,
+"first": false
+},
+{
+"year": 677,
+"kind": "war",
+"weight": 0.176,
+"killed": 194,
+"before": 30412,
+"a": 2,
+"b": 10,
+"first": false
+},
+{
+"year": 679,
+"kind": "epidemic",
+"weight": 0.047,
+"killed": 1408,
+"before": 29746,
+"towns": 32,
+"source": 20,
+"fatality": 0.248
+},
+{
+"year": 680,
+"kind": "war",
+"weight": 0.179,
+"killed": 213,
+"before": 29374,
+"a": 23,
+"b": 26,
+"first": false
+},
+{
+"year": 684,
+"kind": "war",
+"weight": 0.204,
+"killed": 406,
+"before": 30057,
+"a": 6,
+"b": 20,
+"first": false
+},
+{
+"year": 684,
+"kind": "uprising",
+"weight": 0.236,
+"settlement": 18,
+"killed": 6,
+"before": 166,
+"council_age": 306,
+"founders": 0,
+"locked": 0.482,
+"first": false
+},
+{
+"year": 685,
+"kind": "war",
+"weight": 0.156,
+"killed": 43,
+"before": 29790,
+"a": 1,
+"b": 18,
+"first": false
+},
+{
+"year": 686,
+"kind": "war",
+"weight": 0.186,
+"killed": 266,
+"before": 29937,
+"a": 24,
+"b": 27,
+"first": false
+},
+{
+"year": 687,
+"kind": "war",
+"weight": 0.209,
+"killed": 437,
+"before": 29795,
+"a": 16,
+"b": 21,
+"first": false
+},
+{
+"year": 687,
+"kind": "war",
+"weight": 0.194,
+"killed": 323,
+"before": 29358,
+"a": 20,
+"b": 22,
+"first": false
+},
+{
+"year": 690,
+"kind": "epidemic",
+"weight": 0.158,
+"killed": 4525,
+"before": 28701,
+"towns": 32,
+"source": 3,
+"fatality": 0.307
+},
+{
+"year": 693,
+"kind": "discovery",
+"weight": 0.333,
+"tech": "sewers",
+"label": "Sewers",
+"settlement": 2,
+"need": "disease",
+"pop": 26062
+},
+{
+"year": 700,
+"kind": "war",
+"weight": 0.158,
+"killed": 59,
+"before": 29172,
+"a": 19,
+"b": 30,
+"first": false
+},
+{
+"year": 706,
+"kind": "war",
+"weight": 0.184,
+"killed": 281,
+"before": 33153,
+"a": 9,
+"b": 21,
+"first": false
+},
+{
+"year": 718,
+"kind": "war",
+"weight": 0.166,
+"killed": 155,
+"before": 39272,
+"a": 2,
+"b": 10,
+"first": false
+},
+{
+"year": 720,
+"kind": "war",
+"weight": 0.23,
+"killed": 797,
+"before": 40032,
+"a": 3,
+"b": 30,
+"first": false
+},
+{
+"year": 720,
+"kind": "war",
+"weight": 0.16,
+"killed": 99,
+"before": 39235,
+"a": 4,
+"b": 18,
+"first": false
+},
+{
+"year": 721,
+"kind": "war",
+"weight": 0.181,
+"killed": 309,
+"before": 39581,
+"a": 13,
+"b": 25,
+"first": false
+},
+{
+"year": 722,
+"kind": "war",
+"weight": 0.164,
+"killed": 144,
+"before": 39883,
+"a": 1,
+"b": 4,
+"first": false
+},
+{
+"year": 727,
+"kind": "epidemic",
+"weight": 0.042,
+"killed": 1720,
+"before": 40937,
+"towns": 32,
+"source": 13,
+"fatality": 0.144
+},
+{
+"year": 728,
+"kind": "war",
+"weight": 0.167,
+"killed": 171,
+"before": 40774,
+"a": 11,
+"b": 26,
+"first": false
+},
+{
+"year": 729,
+"kind": "epidemic",
+"weight": 0.072,
+"killed": 2889,
+"before": 40038,
+"towns": 32,
+"source": 8,
+"fatality": 0.19
+},
+{
+"year": 733,
+"kind": "war",
+"weight": 0.159,
+"killed": 95,
+"before": 40571,
+"a": 9,
+"b": 11,
+"first": false
+},
+{
+"year": 733,
+"kind": "war",
+"weight": 0.232,
+"killed": 829,
+"before": 40476,
+"a": 20,
+"b": 21,
+"first": false
+},
+{
+"year": 736,
+"kind": "epidemic",
+"weight": 0.039,
+"killed": 1547,
+"before": 40098,
+"towns": 32,
+"source": 0,
+"fatality": 0.147
+},
+{
+"year": 737,
+"kind": "war",
+"weight": 0.238,
+"killed": 883,
+"before": 40174,
+"a": 19,
+"b": 22,
+"first": false
+},
+{
+"year": 745,
+"kind": "war",
+"weight": 0.192,
+"killed": 455,
+"before": 43007,
+"a": 2,
+"b": 10,
+"first": false
+},
+{
+"year": 745,
+"kind": "war",
+"weight": 0.183,
+"killed": 355,
+"before": 42552,
+"a": 6,
+"b": 14,
+"first": false
+},
+{
+"year": 747,
+"kind": "war",
+"weight": 0.226,
+"killed": 820,
+"before": 43128,
+"a": 12,
+"b": 21,
+"first": false
+},
+{
+"year": 759,
+"kind": "war",
+"weight": 0.17,
+"killed": 237,
+"before": 46350,
+"a": 6,
+"b": 20,
+"first": false
+},
+{
+"year": 759,
+"kind": "war",
+"weight": 0.195,
+"killed": 521,
+"before": 46113,
+"a": 25,
+"b": 31,
+"first": false
+},
+{
+"year": 760,
+"kind": "war",
+"weight": 0.205,
+"killed": 632,
+"before": 45914,
+"a": 7,
+"b": 15,
+"first": false
+},
+{
+"year": 770,
+"kind": "war",
+"weight": 0.159,
+"killed": 103,
+"before": 48335,
+"a": 0,
+"b": 2,
+"first": false
+},
+{
+"year": 771,
+"kind": "war",
+"weight": 0.184,
+"killed": 412,
+"before": 48606,
+"a": 5,
+"b": 17,
+"first": false
+},
+{
+"year": 774,
+"kind": "war",
+"weight": 0.225,
+"killed": 926,
+"before": 49256,
+"a": 8,
+"b": 30,
+"first": false
+},
+{
+"year": 777,
+"kind": "epidemic",
+"weight": 0.057,
+"killed": 2751,
+"before": 48115,
+"towns": 32,
+"source": 16,
+"fatality": 0.128
+},
+{
+"year": 778,
+"kind": "war",
+"weight": 0.164,
+"killed": 166,
+"before": 46741,
+"a": 14,
+"b": 18,
+"first": false
+},
+{
+"year": 780,
+"kind": "war",
+"weight": 0.177,
+"killed": 324,
+"before": 47464,
+"a": 19,
+"b": 22,
+"first": false
+},
+{
+"year": 788,
+"kind": "population",
+"weight": 0.2,
+"pop": 50000
+},
+{
+"year": 789,
+"kind": "epidemic",
+"weight": 0.038,
+"killed": 1892,
+"before": 49280,
+"towns": 32,
+"source": 23,
+"fatality": 0.121
+},
+{
+"year": 793,
+"kind": "war",
+"weight": 0.246,
+"killed": 1204,
+"before": 50070,
+"a": 12,
+"b": 24,
+"first": false
+},
+{
+"year": 793,
+"kind": "war",
+"weight": 0.186,
+"killed": 440,
+"before": 48866,
+"a": 16,
+"b": 27,
+"first": false
+},
+{
+"year": 794,
+"kind": "war",
+"weight": 0.237,
+"killed": 1058,
+"before": 48699,
+"a": 4,
+"b": 14,
+"first": false
+},
+{
+"year": 796,
+"kind": "war",
+"weight": 0.228,
+"killed": 935,
+"before": 48240,
+"a": 1,
+"b": 3,
+"first": false
+},
+{
+"year": 796,
+"kind": "war",
+"weight": 0.168,
+"killed": 216,
+"before": 47305,
+"a": 5,
+"b": 30,
+"first": false
+},
+{
+"year": 798,
+"kind": "war",
+"weight": 0.165,
+"killed": 179,
+"before": 47663,
+"a": 4,
+"b": 9,
+"first": false
+},
+{
+"year": 798,
+"kind": "war",
+"weight": 0.18,
+"killed": 352,
+"before": 47484,
+"a": 8,
+"b": 19,
+"first": false
+},
+{
+"year": 799,
+"kind": "war",
+"weight": 0.208,
+"killed": 693,
+"before": 47471,
+"a": 8,
+"b": 13,
+"first": false
+},
+{
+"year": 805,
+"kind": "war",
+"weight": 0.16,
+"killed": 116,
+"before": 48105,
+"a": 27,
+"b": 29,
+"first": false
+},
+{
+"year": 809,
+"kind": "war",
+"weight": 0.219,
+"killed": 852,
+"before": 49145,
+"a": 0,
+"b": 3,
+"first": false
+},
+{
+"year": 809,
+"kind": "war",
+"weight": 0.233,
+"killed": 1008,
+"before": 48293,
+"a": 12,
+"b": 22,
+"first": false
+},
+{
+"year": 813,
+"kind": "war",
+"weight": 0.215,
+"killed": 792,
+"before": 48510,
+"a": 6,
+"b": 14,
+"first": false
+},
+{
+"year": 817,
+"kind": "epidemic",
+"weight": 0.124,
+"killed": 5924,
+"before": 47611,
+"towns": 32,
+"source": 4,
+"fatality": 0.404
+},
+{
+"year": 817,
+"kind": "war",
+"weight": 0.187,
+"killed": 393,
+"before": 42601,
+"a": 3,
+"b": 30,
+"first": false
+},
+{
+"year": 819,
+"kind": "war",
+"weight": 0.185,
+"killed": 383,
+"before": 43297,
+"a": 2,
+"b": 30,
+"first": false
+},
+{
+"year": 821,
+"kind": "war",
+"weight": 0.228,
+"killed": 860,
+"before": 43871,
+"a": 20,
+"b": 27,
+"first": false
+},
+{
+"year": 823,
+"kind": "war",
+"weight": 0.179,
+"killed": 322,
+"before": 43915,
+"a": 19,
+"b": 25,
+"first": false
+},
+{
+"year": 827,
+"kind": "war",
+"weight": 0.152,
+"killed": 18,
+"before": 45041,
+"a": 16,
+"b": 24,
+"first": false
+},
+{
+"year": 830,
+"kind": "war",
+"weight": 0.194,
+"killed": 503,
+"before": 45482,
+"a": 3,
+"b": 30,
+"first": false
+},
+{
+"year": 830,
+"kind": "war",
+"weight": 0.166,
+"killed": 179,
+"before": 44979,
+"a": 16,
+"b": 28,
+"first": false
+},
+{
+"year": 833,
+"kind": "storm",
+"weight": 0.119,
+"killed": 178,
+"before": 45864
+},
+{
+"year": 834,
+"kind": "epidemic",
+"weight": 0.061,
+"killed": 2750,
+"before": 44963,
+"towns": 32,
+"source": 31,
+"fatality": 0.149
+},
+{
+"year": 836,
+"kind": "war",
+"weight": 0.216,
+"killed": 729,
+"before": 44189,
+"a": 15,
+"b": 19,
+"first": false
+},
+{
+"year": 843,
+"kind": "war",
+"weight": 0.191,
+"killed": 469,
+"before": 45401,
+"a": 8,
+"b": 22,
+"first": false
+},
+{
+"year": 844,
+"kind": "war",
+"weight": 0.252,
+"killed": 1154,
+"before": 45258,
+"a": 7,
+"b": 13,
+"first": false
+},
+{
+"year": 849,
+"kind": "war",
+"weight": 0.163,
+"killed": 152,
+"before": 45453,
+"a": 10,
+"b": 30,
+"first": false
+},
+{
+"year": 849,
+"kind": "war",
+"weight": 0.157,
+"killed": 74,
+"before": 45301,
+"a": 20,
+"b": 27,
+"first": false
+},
+{
+"year": 850,
+"kind": "war",
+"weight": 0.198,
+"killed": 551,
+"before": 45596,
+"a": 1,
+"b": 14,
+"first": false
+},
+{
+"year": 852,
+"kind": "war",
+"weight": 0.183,
+"killed": 380,
+"before": 45690,
+"a": 9,
+"b": 16,
+"first": false
+},
+{
+"year": 853,
+"kind": "war",
+"weight": 0.186,
+"killed": 407,
+"before": 45700,
+"a": 2,
+"b": 10,
+"first": false
+},
+{
+"year": 853,
+"kind": "war",
+"weight": 0.207,
+"killed": 645,
+"before": 45293,
+"a": 5,
+"b": 17,
+"first": false
+},
+{
+"year": 856,
+"kind": "war",
+"weight": 0.178,
+"killed": 316,
+"before": 45757,
+"a": 23,
+"b": 26,
+"first": false
+},
+{
+"year": 856,
+"kind": "war",
+"weight": 0.157,
+"killed": 82,
+"before": 45441,
+"a": 25,
+"b": 30,
+"first": false
+},
+{
+"year": 859,
+"kind": "war",
+"weight": 0.196,
+"killed": 527,
+"before": 46257,
+"a": 11,
+"b": 28,
+"first": false
+},
+{
+"year": 861,
+"kind": "war",
+"weight": 0.174,
+"killed": 273,
+"before": 46435,
+"a": 3,
+"b": 6,
+"first": false
+},
+{
+"year": 866,
+"kind": "war",
+"weight": 0.173,
+"killed": 267,
+"before": 46471,
+"a": 5,
+"b": 7,
+"first": false
+},
+{
+"year": 867,
+"kind": "war",
+"weight": 0.197,
+"killed": 552,
+"before": 46626,
+"a": 15,
+"b": 31,
+"first": false
+},
+{
+"year": 873,
+"kind": "war",
+"weight": 0.169,
+"killed": 235,
+"before": 48218,
+"a": 15,
+"b": 25,
+"first": false
+},
+{
+"year": 874,
+"kind": "war",
+"weight": 0.172,
+"killed": 262,
+"before": 48394,
+"a": 19,
+"b": 29,
+"first": false
+},
+{
+"year": 879,
+"kind": "war",
+"weight": 0.233,
+"killed": 1039,
+"before": 49812,
+"a": 8,
+"b": 31,
+"first": false
+},
+{
+"year": 880,
+"kind": "war",
+"weight": 0.231,
+"killed": 990,
+"before": 49001,
+"a": 7,
+"b": 10,
+"first": false
+},
+{
+"year": 880,
+"kind": "war",
+"weight": 0.155,
+"killed": 60,
+"before": 48011,
+"a": 23,
+"b": 26,
+"first": false
+},
+{
+"year": 881,
+"kind": "epidemic",
+"weight": 0.098,
+"killed": 4635,
+"before": 47196,
+"towns": 32,
+"source": 2,
+"fatality": 0.152
+},
+{
+"year": 882,
+"kind": "war",
+"weight": 0.2,
+"killed": 548,
+"before": 43967,
+"a": 13,
+"b": 17,
+"first": false
+},
+{
+"year": 883,
+"kind": "war",
+"weight": 0.186,
+"killed": 390,
+"before": 43848,
+"a": 21,
+"b": 27,
+"first": false
+},
+{
+"year": 885,
+"kind": "war",
+"weight": 0.172,
+"killed": 245,
+"before": 44322,
+"a": 3,
+"b": 6,
+"first": false
+},
+{
+"year": 890,
+"kind": "war",
+"weight": 0.183,
+"killed": 379,
+"before": 45817,
+"a": 9,
+"b": 11,
+"first": false
+},
+{
+"year": 893,
+"kind": "epidemic",
+"weight": 0.053,
+"killed": 2406,
+"before": 45519,
+"towns": 32,
+"source": 16,
+"fatality": 0.328
+},
+{
+"year": 893,
+"kind": "war",
+"weight": 0.172,
+"killed": 238,
+"before": 44172,
+"a": 0,
+"b": 1,
+"first": false
+},
+{
+"year": 895,
+"kind": "war",
+"weight": 0.164,
+"killed": 152,
+"before": 44976,
+"a": 1,
+"b": 18,
+"first": false
+},
+{
+"year": 895,
+"kind": "war",
+"weight": 0.164,
+"killed": 152,
+"before": 44824,
+"a": 27,
+"b": 29,
+"first": false
+},
+{
+"year": 903,
+"kind": "war",
+"weight": 0.179,
+"killed": 343,
+"before": 47677,
+"a": 7,
+"b": 13,
+"first": false
+},
+{
+"year": 904,
+"kind": "war",
+"weight": 0.183,
+"killed": 395,
+"before": 47729,
+"a": 14,
+"b": 28,
+"first": false
+},
+{
+"year": 908,
+"kind": "war",
+"weight": 0.164,
+"killed": 176,
+"before": 48772,
+"a": 12,
+"b": 29,
+"first": false
+},
+{
+"year": 912,
+"kind": "war",
+"weight": 0.169,
+"killed": 232,
+"before": 48971,
+"a": 4,
+"b": 18,
+"first": false
+},
+{
+"year": 912,
+"kind": "war",
+"weight": 0.204,
+"killed": 660,
+"before": 48739,
+"a": 11,
+"b": 14,
+"first": false
+},
+{
+"year": 915,
+"kind": "war",
+"weight": 0.159,
+"killed": 112,
+"before": 49132,
+"a": 7,
+"b": 13,
+"first": false
+},
+{
+"year": 917,
+"kind": "war",
+"weight": 0.157,
+"killed": 87,
+"before": 49721,
+"a": 10,
+"b": 30,
+"first": false
+},
+{
+"year": 921,
+"kind": "war",
+"weight": 0.192,
+"killed": 540,
+"before": 50973,
+"a": 6,
+"b": 30,
+"first": false
+},
+{
+"year": 922,
+"kind": "war",
+"weight": 0.18,
+"killed": 384,
+"before": 50790,
+"a": 7,
+"b": 13,
+"first": false
+},
+{
+"year": 924,
+"kind": "epidemic",
+"weight": 0.031,
+"killed": 1553,
+"before": 49795,
+"towns": 32,
+"source": 29,
+"fatality": 0.282
+},
+{
+"year": 924,
+"kind": "war",
+"weight": 0.156,
+"killed": 71,
+"before": 49315,
+"a": 8,
+"b": 15,
+"first": false
+},
+{
+"year": 925,
+"kind": "war",
+"weight": 0.197,
+"killed": 583,
+"before": 49626,
+"a": 21,
+"b": 24,
+"first": false
+},
+{
+"year": 927,
+"kind": "war",
+"weight": 0.197,
+"killed": 584,
+"before": 49749,
+"a": 13,
+"b": 15,
+"first": false
+},
+{
+"year": 928,
+"kind": "war",
+"weight": 0.203,
+"killed": 648,
+"before": 49357,
+"a": 4,
+"b": 9,
+"first": false
+},
+{
+"year": 929,
+"kind": "epidemic",
+"weight": 0.11,
+"killed": 5268,
+"before": 47923,
+"towns": 32,
+"source": 15,
+"fatality": 0.243
+},
+{
+"year": 933,
+"kind": "war",
+"weight": 0.206,
+"killed": 636,
+"before": 45708,
+"a": 11,
+"b": 24,
+"first": false
+},
+{
+"year": 937,
+"kind": "war",
+"weight": 0.188,
+"killed": 441,
+"before": 46832,
+"a": 1,
+"b": 9,
+"first": false
+},
+{
+"year": 939,
+"kind": "war",
+"weight": 0.194,
+"killed": 516,
+"before": 47271,
+"a": 14,
+"b": 28,
+"first": false
+},
+{
+"year": 940,
+"kind": "war",
+"weight": 0.198,
+"killed": 560,
+"before": 46544,
+"a": 2,
+"b": 5,
+"first": false
+},
+{
+"year": 945,
+"kind": "war",
+"weight": 0.207,
+"killed": 677,
+"before": 47651,
+"a": 23,
+"b": 27,
+"first": false
+},
+{
+"year": 947,
+"kind": "war",
+"weight": 0.211,
+"killed": 721,
+"before": 47587,
+"a": 3,
+"b": 14,
+"first": false
+},
+{
+"year": 951,
+"kind": "epidemic",
+"weight": 0.044,
+"killed": 2053,
+"before": 46910,
+"towns": 32,
+"source": 20,
+"fatality": 0.146
+},
+{
+"year": 951,
+"kind": "war",
+"weight": 0.152,
+"killed": 21,
+"before": 45931,
+"a": 15,
+"b": 31,
+"first": false
+},
+{
+"year": 955,
+"kind": "war",
+"weight": 0.206,
+"killed": 666,
+"before": 47452,
+"a": 8,
+"b": 25,
+"first": false
+},
+{
+"year": 956,
+"kind": "war",
+"weight": 0.208,
+"killed": 683,
+"before": 47184,
+"a": 19,
+"b": 20,
+"first": false
+},
+{
+"year": 958,
+"kind": "war",
+"weight": 0.191,
+"killed": 489,
+"before": 47152,
+"a": 16,
+"b": 23,
+"first": false
+},
+{
+"year": 959,
+"kind": "war",
+"weight": 0.178,
+"killed": 333,
+"before": 47051,
+"a": 6,
+"b": 20,
+"first": false
+},
+{
+"year": 964,
+"kind": "epidemic",
+"weight": 0.054,
+"killed": 2503,
+"before": 46341,
+"towns": 32,
+"source": 4,
+"fatality": 0.194
+},
+{
+"year": 967,
+"kind": "war",
+"weight": 0.175,
+"killed": 288,
+"before": 46403,
+"a": 12,
+"b": 27,
+"first": false
+},
+{
+"year": 969,
+"kind": "discovery",
+"weight": 0.35,
+"tech": "storeys",
+"label": "Multi-storey houses",
+"settlement": 1,
+"need": "crowding",
+"pop": 46894
+},
+{
+"year": 969,
+"kind": "war",
+"weight": 0.221,
+"killed": 836,
+"before": 46894,
+"a": 7,
+"b": 30,
+"first": false
+},
+{
+"year": 969,
+"kind": "war",
+"weight": 0.19,
+"killed": 466,
+"before": 46058,
+"a": 20,
+"b": 22,
+"first": false
+},
+{
+"year": 970,
+"kind": "war",
+"weight": 0.162,
+"killed": 137,
+"before": 45677,
+"a": 21,
+"b": 26,
+"first": false
+},
+{
+"year": 976,
+"kind": "war",
+"weight": 0.183,
+"killed": 400,
+"before": 48841,
+"a": 4,
+"b": 18,
+"first": false
+},
+{
+"year": 977,
+"kind": "epidemic",
+"weight": 0.04,
+"killed": 1906,
+"before": 47751,
+"towns": 32,
+"source": 0,
+"fatality": 0.264
+},
+{
+"year": 977,
+"kind": "war",
+"weight": 0.2,
+"killed": 595,
+"before": 47287,
+"a": 2,
+"b": 10,
+"first": false
+},
+{
+"year": 977,
+"kind": "war",
+"weight": 0.186,
+"killed": 421,
+"before": 46692,
+"a": 12,
+"b": 22,
+"first": false
+},
+{
+"year": 978,
+"kind": "war",
+"weight": 0.169,
+"killed": 226,
+"before": 47400,
+"a": 5,
+"b": 17,
+"first": false
+},
+{
+"year": 979,
+"kind": "epidemic",
+"weight": 0.042,
+"killed": 1974,
+"before": 46565,
+"towns": 32,
+"source": 21,
+"fatality": 0.206
+},
+{
+"year": 982,
+"kind": "war",
+"weight": 0.183,
+"killed": 410,
+"before": 49925,
+"a": 19,
+"b": 22,
+"first": false
+},
+{
+"year": 986,
+"kind": "war",
+"weight": 0.167,
+"killed": 232,
+"before": 53963,
+"a": 1,
+"b": 3,
+"first": false
+},
+{
+"year": 988,
+"kind": "epidemic",
+"weight": 0.062,
+"killed": 3334,
+"before": 53968,
+"towns": 32,
+"source": 24,
+"fatality": 0.198
+},
+{
+"year": 998,
+"kind": "epidemic",
+"weight": 0.038,
+"killed": 2261,
+"before": 59624,
+"towns": 32,
+"source": 5,
+"fatality": 0.187
+},
+{
+"year": 999,
+"kind": "war",
+"weight": 0.213,
+"killed": 944,
+"before": 60082,
+"a": 17,
+"b": 25,
+"first": false
+}
+]

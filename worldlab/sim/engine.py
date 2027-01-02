@@ -62,6 +62,9 @@ class Simulation:
     def _inherit(self, mum, dad): pass
     def _new_village(self, new, parent): pass
     def _war_done(self, t, a, b, killed): pass
+    def wish(self, w): return 1.0              # how much a woman still wants a child
+    def may_leave(self): return True            # who can join a new village
+    def _died(self, dead, parts): pass         # yearly deaths, with the risks that caused them
 
     def __init__(self, rules: Rules, world: World | None = None):
         self.r = rules
@@ -178,6 +181,7 @@ class Simulation:
         exposure = .012 * homeless[h]
         m = m + infant * (1 + 3.0 * self.F_in) + endemic + exposure + .25 * hunger[h]
         dead = g.random(len(a)) < m
+        self._died(dead, lambda: dict(body=.0015 + .00009 * np.exp(.092 * a), childhood=infant * (1 + 3.0 * self.F_in), sickness=endemic, exposure=exposure, hunger=.25 * hunger[h]))
         self.kill(dead)
 
         # epidemics: sparks scale with crowded people, spread follows contact ---
@@ -204,7 +208,7 @@ class Simulation:
         partnered = np.minimum(1, mc / np.maximum(wc, 1) * 1.05)
         peak = np.exp(-((self.age[w] - 25) / 9.0) ** 2)
         # crowding and housing lower wanted family size; abundance alone does not raise it forever
-        p = self.r.base_fertility * peak * partnered[h[w]] / (1 + .55 * crowd[h[w]] ** 1.6) * (1 - .5 * homeless[h[w]]) * (1 - .8 * hunger[h[w]])
+        p = self.r.base_fertility * peak * partnered[h[w]] / (1 + .55 * crowd[h[w]] ** 1.6) * (1 - .5 * homeless[h[w]]) * (1 - .8 * hunger[h[w]]) * self.wish(w)
         mum = w[g.random(len(w)) < p]
         if not len(mum):
             return
@@ -275,7 +279,7 @@ class Simulation:
                 S = S * np.exp(-d / (4.0 * (1 + s.fx("trade"))))
                 i = np.unravel_index(np.argmax(S), S.shape)
                 if S[i] > .035:
-                    cand = np.where((self.home == s.id) & (self.age < 40))[0]
+                    cand = np.where((self.home == s.id) & (self.age < 40) & self.may_leave())[0]
                     k = min(int(n * g.uniform(.12, .3)), len(cand), 160)
                     if k >= 16:
                         new = Settlement(len(self.sett), int(i[0]), int(i[1]), t, s.id, set(s.techs), houses=k * .5)
