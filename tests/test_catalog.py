@@ -37,7 +37,7 @@ class Catalog(unittest.TestCase):
 
 class Gate(unittest.TestCase):
     def setUp(s): s.d = fresh(); mark(s.d, 0, "ready"); mark(s.d, 1, "ready")
-    def test_hold_stops_everything(s): s.d["hold"] = "waiting for approval"; s.assertIsNone(gate.decide(s.d, [], U(30, 20))[0]); s.assertIsNone(gate.decide(s.d, [], U(30, 20), True)[0])
+    def test_hold_stops_everything(s): s.d["hold"] = "waiting for approval"; s.assertIsNone(decide(s.d, [], U(30, 20))[0]); s.assertIsNone(decide(s.d, [], U(30, 20), True)[0])
     def go(s, f, now, **k): return decide(s.d, f, now, **k)[0]
     def test_window(s): s.assertIsNone(s.go([], U(30, 19, 59))); s.assertEqual(s.go([], U(30, 20)), ("pilot_island", "full")); s.assertEqual(s.go([], U(31, 1)), ("pilot_island", "full")); s.assertIsNone(s.go([], U(31, 4)))
     def test_one_episode_per_night(s): mark(s.d, 0, "produced", U(30, 21)); s.assertIsNone(s.go([], U(31, 1))); s.assertEqual(s.go([], U(31, 20)), ("two_civilizations", "full"))
