@@ -1,0 +1,221 @@
+{
+ "title": "OTHERCOSM V2 quality demo",
+ "voice": "am_michael",
+ "speed": 0.95,
+ "fps": 30,
+ "tail": 2.4,
+ "score": "long",
+ "shots": [
+  {
+   "id": "v01",
+   "pre": 1.0,
+   "post": 0.5,
+   "say": [
+    "One hundred people. One empty island. And food that never runs out."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  },
+  {
+   "id": "v02",
+   "pre": 0.3,
+   "post": 0.5,
+   "say": [
+    "They come ashore with what they can carry. Twenty-four of them are children."
+   ],
+   "mood": "wonder",
+   "amb": "beach"
+  },
+  {
+   "id": "v03",
+   "pre": 0.3,
+   "post": 0.5,
+   "say": [
+    "Nobody here can starve. So the first thing they make is shelter."
+   ],
+   "mood": "hope",
+   "amb": "build"
+  },
+  {
+   "id": "v04",
+   "pre": 0.3,
+   "post": 0.5,
+   "say": [
+    "Ten years in, a hundred and thirty-eight people live beside this river."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "v05",
+   "pre": 0.3,
+   "post": 0.5,
+   "say": [
+    "The harvest never fails. And that gives them something rare. Time."
+   ],
+   "mood": "calm",
+   "amb": "field"
+  },
+  {
+   "id": "v06",
+   "pre": 0.3,
+   "post": 0.6,
+   "say": [
+    "In year thirty-seven, somebody uses it. The first invention of this world is a clay pot."
+   ],
+   "mood": "calm",
+   "amb": "room"
+  },
+  {
+   "id": "v07",
+   "pre": 0.3,
+   "post": 0.9,
+   "say": [
+    "Then the wood near home runs short, and families move on. Seven villages. Seventeen. Thirty-three."
+   ],
+   "mood": "tense",
+   "amb": "wind"
+  },
+  {
+   "id": "v08",
+   "pre": 0.3,
+   "post": 0.9,
+   "say": [
+    "The first village almost empties. By year three hundred, fifty-seven people are left. But it holds on, and learns to build in stone."
+   ],
+   "mood": "hope",
+   "amb": "village"
+  },
+  {
+   "id": "v09",
+   "pre": 0.4,
+   "post": 1.3,
+   "say": [
+    "A thousand years later, the same ground is a town."
+   ],
+   "mood": "hope",
+   "amb": "crowd"
+  },
+  {
+   "id": "v10",
+   "pre": 0.4,
+   "post": 2.2,
+   "say": [
+    "Same river. Same shore. A thousand years apart."
+   ],
+   "mood": "wonder",
+   "amb": "wind"
+  },
+  {
+   "id": "v12",
+   "pre": 0.4,
+   "post": 0.8,
+   "say": [
+    "Twenty-three thousand people now call this island home. Nobody told them how to build it."
+   ],
+   "mood": "wonder",
+   "amb": "sea"
+  }
+ ],
+ "claims": [
+  "founders == 100",
+  "children0 == 24",
+  "pop[10] == 138",
+  "tech['ceramics'] == 37 and tech_need['ceramics'] == 'play' and min(tech.values()) == 37",
+  "villages[200] == 7",
+  "villages[300] == 17",
+  "last_founding == 517 and founded_total == 33",
+  "tech['masonry'] < 300",
+  "final_pop == 23453 and villages[1000] == 33"
+ ],
+ "edit": {
+  "accent": [
+   255,
+   196,
+   112
+  ],
+  "wipe": {
+   "v10": "v11"
+  },
+  "hud": {
+   "v02": {
+    "years": [
+     0,
+     0
+    ]
+   },
+   "v03": {
+    "years": [
+     1,
+     1
+    ]
+   },
+   "v04": {
+    "years": [
+     1,
+     40
+    ]
+   },
+   "v05": {
+    "years": [
+     36,
+     36
+    ]
+   },
+   "v06": {
+    "years": [
+     37,
+     37
+    ]
+   },
+   "v07": {
+    "years": [
+     100,
+     517
+    ]
+   },
+   "v08": {
+    "years": [
+     240,
+     1000
+    ],
+    "home": 1,
+    "t0": 1.0,
+    "t1": 0.6
+   },
+   "v09": {
+    "years": [
+     1000,
+     1000
+    ],
+    "home": 1
+   },
+   "v12": {
+    "years": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "transitions": {
+   "v04": "dissolve",
+   "v07": "dissolve",
+   "v08": "dissolve",
+   "v10": "dissolve",
+   "v12": "dissolve"
+  },
+  "cards": [
+   {
+    "shot": "v12",
+    "text": "OTHERCOSM",
+    "x": 0.5,
+    "y": 0.47,
+    "size": 104,
+    "w": 620,
+    "wd": 112,
+    "track": 26,
+    "from": 6.3
+   }
+  ]
+ }
+}

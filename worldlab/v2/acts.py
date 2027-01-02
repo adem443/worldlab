@@ -31,13 +31,13 @@ def reap(p, t, seed=0, period=2.1):
 def throw(p, t, seat, pot, r, h, lean=.34):
     """Sitting at the wheel: wet hands hold the wall of the turning pot and draw it up."""
     k = p.w.k; u = .5 - .5 * math.cos(t * .75); z = pot[2] + mix(.35, .86, u) * h; d = .006 * math.sin(t * 2.3); w = p.w; an = .045 * w.H; hipd = seat - w.hipz + .07 * k; q = r + .030
-    return p.pose(hip=(0, .0, hipd), pel=(-.05, 0, 0), bend=(lean + .05 + .012 * math.sin(t * 1.4), .0, .01 * math.sin(t * .6)), head=(.44 + .03 * math.sin(t * .5), .05 * math.sin(t * .33), .05), hands={"R": np.array([pot[0] - q * .93, pot[1] + .135 * k, z + .05 + d]), "L": np.array([pot[0] + q * .93, pot[1] + .135 * k, z + .065 - d])}, feet={"R": ((-.33 * k, -.40 * k, an), 0, -.35), "L": ((.33 * k, -.40 * k, an), 0, .35)}, knees=((-.9, -.9, .5), (.9, -.9, .5)), elbows=((-.8, .2, -.7), (.8, .2, -.7)), palms=((.95, -.2, -.1), (-.95, -.2, -.1)), gaze=(.12, 0))
+    return p.pose(hip=(0, .0, hipd), pel=(-.05, 0, 0), bend=(lean + .05 + .012 * math.sin(t * 1.4), .0, .01 * math.sin(t * .6)), head=(.44 + .03 * math.sin(t * .5), .05 * math.sin(t * .33), .05), hands={"R": np.array([pot[0] - q * .93, pot[1] + .135 * k, z + .05 + d]), "L": np.array([pot[0] + q * .93, pot[1] + .135 * k, z + .065 - d])}, feet={"R": ((-.33 * k, -.40 * k, an), 0, -.35), "L": ((.33 * k, -.40 * k, an), 0, .35)}, knees=((-.9, -.9, .5), (.9, -.9, .5)), elbows=((-.8, .2, -.7), (.8, .2, -.7)), palms=((.95, -.2, -.1), (-.95, -.2, -.1)), gaze=(.38, 0))
 
 
 def strike(p, t, target, seed=0, period=1.35, side="R", up=.62):
     """Hammering: slow lift over the shoulder, fast fall, a short rebound. Returns (pose, phase of the blow)."""
-    k = p.w.k; u = ((t + seed) % period) / period; a = E(u / .52) if u < .52 else 1 - min(1, (u - .52) / .13) ** 2.2 if u < .65 else .05 * math.sin(min(1, (u - .65) / .2) * math.pi); tg = np.asarray(target, float); hi = np.array([-.24 * k, -.16 * k, p.w.shz + .20 * k]); H = mix(tg, hi, a) + np.array([0, -.16 * k * math.sin(a * math.pi), 0]); an = .045 * p.w.H
-    return p.pose(hip=(.0, .03 * k, -.035 * k), pel=(.10 - .06 * a, -.10 * a, 0), bend=(.26 - .24 * a, -.28 * a + .10, 0), head=(.16 + .06 * a, .12 * a, 0), hands={"R": H, "L": np.array([.16 * k, -.34 * k, tg[2] + .02])}, feet={"R": ((-.15 * k, .15 * k, an), 0, -.25), "L": ((.13 * k, -.16 * k, an), 0, .1)}, elbows=((-.8, .6, -.2), (.7, .6, -.6))), (1 if .62 < u < .70 else 0)
+    k = p.w.k; u = ((t + seed) % period) / period; a = E(u / .52) if u < .52 else 1 - min(1, (u - .52) / .13) ** 2.2 if u < .65 else .05 * math.sin(min(1, (u - .65) / .2) * math.pi); p.swing = float(np.clip(a, 0, 1)); tg = np.asarray(target, float); hi = np.array([-.27 * k, -.06 * k, p.w.shz + .27 * k]); H = mix(tg, hi, a) + np.array([0, -.16 * k * math.sin(a * math.pi), 0]); an = .045 * p.w.H
+    return p.pose(hip=(.0, .03 * k, -.035 * k), pel=(.10 - .06 * a, -.10 * a, 0), bend=(.26 - .24 * a, -.28 * a + .10, 0), head=(.16 + .06 * a, .12 * a, 0), hands={"R": H, "L": np.array([.16 * k, -.34 * k, tg[2] + .02])}, feet={"R": ((-.15 * k, .15 * k, an), 0, -.25), "L": ((.13 * k, -.16 * k, an), 0, .1)}, elbows=((-.45, .2, -.9), (.7, .6, -.6))), (1 if .62 < u < .70 else 0)
 
 
 def lift(p, t, z0, z1, T=3.0, x=.16):

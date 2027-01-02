@@ -64,6 +64,9 @@ def grow(w, v, f, info, r):
 
 
 # ------------------------------------------------------------------ the person
+CLOCK = [0.0]                                                                                          # seconds; set by the scene, drives blinking
+
+
 class Person:
     def __init__(s, w, grip=(0, 0), L=None, sleeve=None, boots=True):
         s.w = w; s.J = joints(w); s.parts = []; r = np.random.default_rng(w.seed); s.r = r; s.x = s.y = s.z = s.yaw = 0.0; main, second = w.cloth[:2]; f = w.f
@@ -74,6 +77,9 @@ class Person:
         irises = ["4a2f1a", "3a2415", "5b4a2a", "4f5a3c", "56707a"]; iris = irises[int(r.integers(0, 5))]
         for c, er in eyes:                                                                            # eyeballs
             u_, q_ = np.mgrid[0:25, 0:33]; a, b = u_ / 24 * math.pi, q_ / 32 * 2 * math.pi; n = np.stack([np.sin(a) * np.cos(b), -np.cos(a), np.sin(a) * np.sin(b)], -1).reshape(-1, 3); F = np.array([(i * 33 + j, (i + 1) * 33 + j, (i + 1) * 33 + j + 1, i * 33 + j + 1) for i in range(24) for j in range(32)]); W1 = np.zeros((len(n), len(BONES)), np.float32); W1[:, BI["head"]] = 1; co = (n * er + c) * w.head + s.ho; s.part("eye", co, F, W1, "eye:" + iris, rest=n * (1, 1, 1)); s.eyes = getattr(s, "eyes", []) + [(len(s.parts) - 1, n * er * w.head, np.asarray(c) * w.head + s.ho)]
+        s.lids = []; s.bp = (r.uniform(2.6, 5.2), r.uniform(0, 5))
+        for c, er in eyes:                                                                            # upper lids: a thin shell that turns down with the gaze and to blink
+            u_, q_ = np.mgrid[0:17, 0:25]; a, b = (.03 + .94 * u_ / 16) * math.pi, math.radians(34) + q_ / 24 * math.radians(95); n = np.stack([np.cos(a), -np.sin(a) * np.cos(b), np.sin(a) * np.sin(b)], -1).reshape(-1, 3); F = np.array([(i * 25 + j, (i + 1) * 25 + j, (i + 1) * 25 + j + 1, i * 25 + j + 1) for i in range(16) for j in range(24)]); W1 = np.zeros((len(n), len(BONES)), np.float32); W1[:, BI["head"]] = 1; co = n * (er + .0007) * w.head; s.part("lid", co + np.asarray(c) * w.head + s.ho, F, W1, "skin:" + w.skin, tint=np.zeros((len(n), 3)) + np.array([.12, .10 + .5 * 0, 0])); s.lids.append((len(s.parts) - 1, co, np.asarray(c) * w.head + s.ho))
         s.hair = []; hi = w.hi; HR = np.random.default_rng(w.seed + 3)
         for P, rad in ([] if w.hood and False else grow(w, v, fc, info, HR)):
             if w.hood: P = P[(P[:, 0, 2] - hairline(P[:, 0]) < .03) | (P[:, 0, 1] < -.055)]; P = P[P.min(1)[:, 1] < .0]
@@ -125,6 +131,8 @@ class Person:
         s.M, s.Q = M, Q; T = np.zeros((len(BONES), 3, 4), np.float32)
         for b, i in BI.items(): R = Rz @ M[b]; T[i, :, :3] = R; T[i, :, 3] = Rz @ Q[b] + O - R @ J[b]
         for k_, n_, c_ in s.eyes: s.parts[k_][1][:, :3] = n_ @ (rotz(gaze[1]) @ rotx(gaze[0])).T + c_
+        bt = (CLOCK[0] + s.bp[1]) % s.bp[0]; bl = math.sin(math.pi * bt / .20) if bt < .20 else 0.0; la = gaze[0] * .9 + (1.02 - gaze[0] * .9) * bl
+        for k_, n_, c_ in s.lids: s.parts[k_][1][:, :3] = n_ @ rotx(la).T + c_
         for me, v, i, ww in s.parts: X = np.einsum("nk,nkab,nb->na", ww, T[i], v, optimize=True); me.vertices.foreach_set("co", X.astype(np.float32).ravel()); me.update()
         h = BI["head"]; m = Matrix.Identity(4); off = T[h, :, :3] @ s.ho + T[h, :, 3]
         for a in range(3):

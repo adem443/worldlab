@@ -33,6 +33,7 @@ class N:
     def surface(s, sh):
         """Connects the shader; distance fades into haze for camera rays when the scene has air."""
         if AIR["on"]:
+            s.m.cycles.emission_sampling = "NONE"                                                 # haze is no lamp: otherwise every leaf becomes a light source
             d = s.n("ShaderNodeCameraData").outputs["View Distance"]; f = s.math("SUBTRACT", 1, s.math("EXPONENT", s.math("MULTIPLY", s.math("MAXIMUM", s.math("SUBTRACT", d, AIR["near"]), 0), -1.0 / AIR["far"]))); f = s.math("MULTIPLY", f, AIR["amount"])
             if AIR["low"]: f = s.math("MULTIPLY", f, s.ramp(s.n("ShaderNodeSeparateXYZ", {0: s.n("ShaderNodeNewGeometry").outputs["Position"]}).outputs[2], AIR["low"][0], AIR["low"][1], 1.0, .4))
             f = s.math("MULTIPLY", f, s.n("ShaderNodeLightPath").outputs["Is Camera Ray"]); e = s.n("ShaderNodeEmission", {0: rgba(AIR["col"]), 1: AIR["power"]}); sh = s.n("ShaderNodeMixShader", {0: f, 1: sh, 2: e.outputs[0]}).outputs[0]

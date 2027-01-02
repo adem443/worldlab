@@ -1,0 +1,90 @@
+{
+"v01": {
+"look": "dawn",
+"aerial": true,
+"mode": null,
+"fire": 0,
+"people": 0,
+"chop": 0
+},
+"v02": {
+"look": "gold",
+"aerial": false,
+"mode": "beach",
+"fire": 0,
+"people": 12,
+"chop": 0
+},
+"v03": {
+"look": "day",
+"aerial": false,
+"mode": null,
+"fire": 0,
+"people": 6,
+"chop": 1
+},
+"v04": {
+"look": "day",
+"aerial": true,
+"mode": null,
+"fire": 0,
+"people": 0,
+"chop": 0
+},
+"v05": {
+"look": "gold",
+"aerial": false,
+"mode": null,
+"fire": 0,
+"people": 5,
+"chop": 0
+},
+"v06": {
+"look": "day",
+"aerial": false,
+"mode": null,
+"fire": 0,
+"people": 0,
+"chop": 0
+},
+"v07": {
+"look": "day",
+"aerial": true,
+"mode": null,
+"fire": 0,
+"people": 0,
+"chop": 0
+},
+"v08": {
+"look": "day",
+"aerial": true,
+"mode": null,
+"fire": 0,
+"people": 0,
+"chop": 0
+},
+"v09": {
+"look": "day",
+"aerial": false,
+"mode": null,
+"fire": 0,
+"people": 16,
+"chop": 0
+},
+"v10": {
+"look": "day",
+"aerial": true,
+"mode": null,
+"fire": 0,
+"people": 0,
+"chop": 0
+},
+"v12": {
+"look": "gold",
+"aerial": true,
+"mode": null,
+"fire": 0,
+"people": 0,
+"chop": 0
+}
+}
